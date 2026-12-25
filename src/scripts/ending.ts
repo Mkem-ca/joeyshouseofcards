@@ -7,7 +7,7 @@ import type { journey } from './ride';
 import { roof, type Beat } from './roof';
 import { poolInView } from './route';
 
-type State = 'book' | 'dive' | 'below' | Beat | 'sink' | 'return';
+type State = 'book' | 'dive' | Beat | 'sink' | 'return';
 const length = { rise: 404, build: 1100, hold: 740, fall: 816, again: 925 };
 const next = { rise: 'build', build: 'hold', hold: 'fall', fall: 'flat', again: 'hold' } as const;
 
@@ -38,7 +38,7 @@ export function ending(
     hint = 0,
     hover = false,
     restoring = true;
-  const active = () => state !== 'book' && state !== 'dive' && state !== 'below' && state !== 'return';
+  const active = () => state !== 'book' && state !== 'dive' && state !== 'return';
 
   function enter(s: State, now: number) {
     const before = state;
@@ -115,19 +115,18 @@ export function ending(
       return;
     }
     seated ||= now;
-    if (y < Math.min(gate, bottom) - 48 * unit) {
+    if (y < gate - 48 * unit) {
       waiting = early = replay = false;
       if (reduced.matches) returnHome();
-      else if (state === 'dive' || state === 'below') enter('return', now - Math.max(0, 476 - time));
+      else if (state === 'dive') enter('return', now - Math.max(0, 476 - time));
       else if (active() && state !== 'sink') enter('sink', now);
       return;
     }
-    if (state === 'book' && down && !restoring && y >= Math.min(bottom, gate) - 1.5) request();
-    if (state === 'below' && y >= bottom - 36 * unit) schedule();
+    if (state === 'book' && down && !restoring && y >= gate - 1.5) request();
   }
 
   function request() {
-    if (state !== 'book' || ride.jumping || !ride.seated || previous < Math.min(bottom, gate) - 1.5) return;
+    if (state !== 'book' || ride.jumping || !ride.seated || previous < gate - 1.5) return;
     if (reduced.matches) start(performance.now());
     else {
       waiting = true;
@@ -136,14 +135,12 @@ export function ending(
   }
 
   function measure() {
-    const { about, narrow } = ride.geometry;
     bottom = poolInView();
     const book = document.querySelector('.album')!.getBoundingClientRect();
-    unit = book.width / (narrow ? 375.824 : 660.68);
-    const glimpse = book.top + scrollY + book.width * 0.52 - innerHeight;
-    gate = Math.max(about + (narrow ? 145 : 115) * unit, glimpse);
+    unit = book.width / (ride.geometry.narrow ? 375.824 : 660.68);
+    gate = Math.max(0, bottom - drawing.getBoundingClientRect().height * 0.18);
     previous = Math.min(bottom, scrollY);
-    if (state !== 'book' && previous < Math.min(gate, bottom) - 48 * unit) returnHome();
+    if (state !== 'book' && previous < gate - 48 * unit) returnHome();
     scroll();
   }
 
@@ -179,10 +176,6 @@ export function ending(
       time = t;
       exit(t);
       if (t < 476) return true;
-      enter('below', now);
-    }
-    if (state === 'below') {
-      if (previous < bottom - 36 * unit) return false;
       enter('rise', now);
       scene.under(0);
       t = 0;
