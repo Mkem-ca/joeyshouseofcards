@@ -12,17 +12,9 @@
     <ellipse cx="2" cy="2" rx="2.1" ry="2.1" fill="#008040"/>
     <ellipse cx="6" cy="6" rx="2.1" ry="2.1" fill="#008040"/>
   </pattern>
-  <pattern id="pink" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
-    <ellipse cx="2" cy="2" rx="2.6" ry="2.6" fill="#FA3919"/>
-    <ellipse cx="6" cy="6" rx="2.6" ry="2.6" fill="#FA3919"/>
-  </pattern>
   <pattern id="air" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
     <ellipse cx="2" cy="2" rx="0.83" ry="0.83" fill="#14223B"/>
     <ellipse cx="6" cy="6" rx="0.83" ry="0.83" fill="#14223B"/>
-  </pattern>
-  <pattern id="foam" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
-    <ellipse cx="2" cy="2" rx="1.6" ry="1.6" fill="#FFF9E6"/>
-    <ellipse cx="6" cy="6" rx="1.6" ry="1.6" fill="#FFF9E6"/>
   </pattern>
 </defs>
 <g id="house" transform="rotate(-5 352 400)">

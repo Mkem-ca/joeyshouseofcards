@@ -1,15 +1,27 @@
 # Where the cards come from
 
-The page shows the twelve listings with the highest price in the shop's eBay store, dearest first. The number is `count` in `src/data/site.ts`, and twelve is the most that the lines can hold. It fills every row: two cards on a phone, three from 700 pixels, four from 2,080. The same two widths are in `src/styles/prints.css`, `src/scripts/pegs.ts` and `src/scripts/route.ts`, and the 700 also in `src/scripts/ride.ts`. Titles are shown without emoji and prices without ".00" (`tidy` in `src/lib/feed.ts`).
+The page shows the twelve listings with the highest price in the shop's eBay store, dearest first. The number is `count` in `src/data/site.ts`, and twelve is the most that the lines can hold. It fills every row: two cards on a phone, three from 700 pixels, four from 2,080. The same two widths are in `src/styles/prints.css`, `src/scripts/pegs.ts` and `src/scripts/route.ts`, and the 700 also in `src/scripts/ride.ts`. Titles are shown without emoji and prices without ".00" (`tidy` in `src/lib/listing.ts`).
 
 Three more things come with eBay's answer: the number of listings and the lowest price for the button under the cards, "or best offer" in an open card whose listing takes offers, and the shop's feedback rating in the opening. An auction counts with its current bid. The button leaves the lowest price out when eBay didn't send every listing, for example when the store has more than 200.
+
+## Which file does what
+
+| In `src/lib/` | What it does |
+| --- | --- |
+| `store.ts` | What the page asks: the cards, the number of listings, the lowest price and the rating |
+| `sources.ts` | Asks eBay first, then Auction Nudge |
+| `ebay.ts`, `auction-nudge.ts` | The two sources |
+| `listing.ts` | What a listing is. Sorts listings, and tidies title and price |
+| `photos.ts` | Asks for each photo's size, and leaves out cards whose photo is missing |
+| `remember.ts` | Keeps the answer for a while |
+| `recorded.ts` | The recorded cards, instead of live ones |
 
 ## The two sources
 
 | Order | Source | Needs | Code |
 | --- | --- | --- | --- |
 | 1 | eBay's Browse API | `EBAY_APP_ID` and `EBAY_CERT_ID` | `src/lib/ebay.ts` |
-| 2 | Auction Nudge, a feed of a seller's listings | Nothing | `src/lib/listings.ts`, `src/lib/feed.ts` |
+| 2 | Auction Nudge, a feed of a seller's listings | Nothing | `src/lib/auction-nudge.ts` |
 
 The second one steps in when eBay refuses, takes longer than 8 seconds, or when there is no key. It knows neither how many listings there are nor which ones take offers, and it has no rating. Then the button reads "Shop all on eBay", and the other two are left out.
 
@@ -50,7 +62,7 @@ The time the page was made stands in `data-made` on `<html>`. The check starts o
 | `EBAY_APP_ID`, `EBAY_CERT_ID` | `.env` on your computer, environment variables on Vercel | The eBay key. The Cert ID is a password |
 | `DEV_HOST` | `.env` | Address for `npm run dev`, if it shouldn't be localhost. With an address of your own network you can open the page on a phone |
 | `STORE=recorded` | Before `npm run build`. `npm run build:recorded` sets it for you | Recorded cards instead of live ones |
-| `PICK=id,id` | Before `npm run build:recorded` | Chooses other recorded cards |
+| `PICK=id,id` | Before `npm run build:recorded` | Chooses other recorded cards. The ids are the names of the files in `tests/recorded/photos/` |
 
 `.env.example` shows the format. All of them are optional.
 

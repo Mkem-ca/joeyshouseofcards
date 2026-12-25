@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { highestPriced, readFeed, tidy } from '../src/lib/feed.ts';
+import { readFeed } from '../src/lib/auction-nudge.ts';
+import { highestPriced, tidy } from '../src/lib/listing.ts';
 
-const recorded = readFileSync(new URL('./recorded/feed-2026-12-24.txt', import.meta.url), 'utf8');
+const recorded = readFileSync(new URL('./recorded/auction-nudge-2026-12-24.txt', import.meta.url), 'utf8');
 
 test('shows the six most expensive listings of the store, dearest first', () => {
   const listings = readFeed(recorded);

@@ -2,23 +2,48 @@
 
 One page, made with Astro 7, for Vercel. Unknown addresses get `src/pages/404.astro`, a fixed page that answers "not found" and sends people to the front page.
 
+## Where things are
+
 | What | Where |
 | --- | --- |
 | Words and links | `src/data/site.ts` |
 | Page and its head | `src/pages/index.astro`, `src/layouts/Page.astro` |
-| The clothesline with its cards and pegs | `src/components/Prints.astro`, `src/components/Peg.astro` |
-| Drawings | `src/art/` |
-| When something moves | `src/scripts/interval.ts`: the first movement after 1.5 seconds, then one every 4. Both numbers are at the top |
-| How the monsters move | `src/scripts/`: `house.ts` and `poses.ts` (the opening), `pegs.ts`, `sill.ts` (the face in the slime), `binder.ts`, and `player.ts` and `draw.ts` for all of them |
-| A card up close | `src/components/Inspection.astro`, `src/styles/inspection.css`, `src/scripts/inspection.ts` (opening, closing, dragging) and `sleeve.ts` (the blue case and the sharp photo) |
-| The little one's ride down the page | `src/scripts/ride.ts` (the traveller), `route.ts` (measures the way) and `wire.ts` (the lines bend and swing) |
-| The ending | `src/scripts/ending.ts` (what happens when), `roof.ts` (the two cards and the fall) and `exit.ts` (out of the binder and back) |
-| How all of this plays together | `docs/motion.md` |
-| Asking for the listings | `src/lib/ebay.ts` (eBay, with the shop's key), `src/lib/listings.ts` (the order of the sources, and Auction Nudge), `src/lib/feed.ts` (reads Auction Nudge's answer, sorts and tidies), `src/lib/photos.ts` (asks each photo's size, and leaves out cards whose photo is missing), `src/lib/remember.ts` (keeps the answer for 14 minutes) |
-| The prints with their photo sizes | `src/lib/store.ts` |
+| The clothesline with its cards and pegs | `src/components/Prints.astro`, `src/components/Peg.astro`, `src/styles/prints.css` |
+| A card up close | `src/components/Inspection.astro`, `src/styles/inspection.css` |
+| Drawings | `src/art/`, see [Drawings](#drawings) |
+| What moves, and when | `src/scripts/`, see [motion.md](motion.md) |
+| Where the cards come from | `src/lib/`, see [listings.md](listings.md) |
 | The check that builds the site and draws the page | `tests/built/page.test.ts`, started by `npm run test:page` |
-| The daily look at the live site | `.github/workflows/cards.yml`, `tests/live/cards.ts`, see `docs/listings.md` |
-| Listings of 24 and 25 December 2026, for building and testing without the internet | `src/lib/recorded.ts`, `tests/recorded/` |
+| The daily look at the live site | `.github/workflows/cards.yml`, `tests/live/cards.ts`, see [listings.md](listings.md#when-the-cards-stop-coming) |
+| Recorded listings and photos, for building and testing without the internet | `tests/recorded/`, read by `src/lib/recorded.ts` |
+
+## Drawings
+
+All drawings are SVG inside the page, so scripts can move their parts. All words are HTML text.
+
+| In `src/art/` | What it is |
+| --- | --- |
+| `house.svg` | The house with Big and Little. The dot patterns at its top serve the other drawings too |
+| `burst.svg`, `burst-small.svg` | The burst behind the house and the slime below it, on a computer and on a phone |
+| `drip.svg`, `runlet.svg` | The slime on the fourth and on the ninth card |
+| `rider.svg` | Little on the way down the page |
+| `seam.svg` | The slime below the cards, with its face |
+| `album.svg` | The binder with Big and Little |
+| `wall.svg` | The drops that stay beside the binder after the two have dived |
+| `last-pool.svg` | The slime at the end, with the last two cards |
+| `impact.svg`, `impact-small.svg` | The burst behind an open card, on a computer and on a phone |
+| `pop.svg` | The flash at the peg when it opens |
+
+The pegs are in `Peg.astro`, the lines and the suits in `Prints.astro`. `Ink.astro` draws the outlines of buttons and cards: one on the edge and one around the base below. Both follow when the words inside wrap.
+
+## Layout
+
+- Below 800 pixels the opening and the binder stand in one column, from there on side by side. The clothesline has its own steps, see [listings.md](listings.md).
+- Everything grows with the width of the page, up to 1,560 pixels.
+- Sizes hang on the width of `body` (`cqw`). On a phone held sideways that leaves out the strips beside the camera, so nothing else has to know about them. 24 pixels of each strip are used all the same, because the page has that much air at its sides.
+- A card keeps its photo's shape free before the photo arrives. It gets as tall as photo and title need, and the next line hangs below the tallest card of the row. A short last row hangs in the middle of the same curve.
+- The yellow button grows to the right with its number. It stays when there are no cards.
+- A pressed button sinks into its base.
 
 ## Small things that are there for a reason
 
@@ -34,13 +59,13 @@ One page, made with Astro 7, for Vercel. Unknown addresses get `src/pages/404.as
 | Barlow in two files per weight, split by `unicode-range` in `page.css` | The first holds everything English needs, at two thirds of the size. The second, with letters such as č and ł, loads only when a title has one |
 | `Almost Barlow` and `Almost Lilita` in `page.css` | Until the real letters arrive, the browser shows Arial at the same width and height. The text neither wraps differently nor jumps when they take over |
 | `preload` in `Page.astro`, styles inside the page (`inlineStylesheets`) | Letters and styles start to load with the first bytes. On a slow phone the real letters came after 2.6 seconds, now after 0.7 |
-| The last lines of `house.ts` | The photos wait until letters and script have had their turn (`loading="lazy"`), then all twelve load at once, so none is missing after a quick scroll |
+| The last lines of `page.ts` | The photos wait until letters and script have had their turn (`loading="lazy"`), then all twelve load at once, so none is missing after a quick scroll |
 | `passthroughImageService` in `astro.config.mjs` | The page converts no pictures. Without this line Vercel's function carried a 19 MB image converter |
 | The slashes in `.vercelignore` | `/brand` keeps only the folder at the top away from Vercel. Without the slash the line also takes `public/brand`, and the logo is missing on the site. `tests/files.test.ts` watches this |
 | The shake in `wire.ts` starts from `pointermove`, not from `pointerenter` or `:hover` | Only a mouse that has really moved starts it, once, and not while the page scrolls. At a card's lower edge the shake used to push the card out from under the mouse and back, without end |
-| `at-the-foot` in `page.css`, set by the observer at the end of `house.ts`. It turns `html` and `body` lime, while `main` carries the sky | Safari shows that colour below the end of the page, behind the toolbar of an iPhone. Without it a blue band stood under the slime. On phones the body has to change as well, because its colour lies over the one of `html`. On wider screens it doesn't, or the bar at the top would turn green |
+| `at-the-foot` in `page.css`, set by the observer at the end of `page.ts`. It turns `html` and `body` lime, while `main` carries the sky | Safari shows that colour below the end of the page, behind the toolbar of an iPhone. Without it a blue band stood under the slime. On phones the body has to change as well, because its colour lies over the one of `html`. On wider screens it doesn't, or the bar at the top would turn green |
 | `body::after` in `page.css`, for windows from 600 pixels | On an iPad the page bounces at its end, and a navy strip flashed up under the slime. This paints 40% of the window's height in lime below the page. A shadow, because it doesn't make the page longer, and a real transform, because Safari cuts it off at the page's edge otherwise |
-| `on-the-line` in `page.css`, set right below it in `house.ts` | Safari tints its own bars with the colour of `body`. Behind the cards that colour is navy, otherwise a turquoise haze lay over them at the bars. Phones go by the middle of the window, wider screens by its top edge, where their bar is |
+| `on-the-line` in `page.css`, set right below it in `page.ts` | Safari tints its own bars with the colour of `body`. Behind the cards that colour is navy, otherwise a turquoise haze lay over them at the bars. Phones go by the middle of the window, wider screens by its top edge, where their bar is |
 | Every `:hover` colour stands in `@media (hover: hover)` | On a phone the buttons stayed yellow after a touch |
 | `quiet` in `inspection.ts` and `prints.css` | After a swipe Safari left the white focus ring round the card. The first key brings it back, so people who use the keyboard still see where they are |
 | `in-page` in `inspection.ts` and `inspection.css` | On an iPhone and iPad a card up close opens inside the page, not as a modal dialog. Safari draws nothing under its own bars that is fixed or modal, so the card and its burst were cut off in a straight line there. What a modal dialog does by itself is done by hand in this case: the rest of the page is `inert`, Escape closes, and the place follows when the phone is turned |
@@ -63,7 +88,7 @@ One page, made with Astro 7, for Vercel. Unknown addresses get `src/pages/404.as
 | What | In the browser | On Vercel |
 | --- | --- | --- |
 | `/fonts`, `/brand`, `social-card.jpg`, the script | A year, without asking again | Until the next deploy |
-| The page with the cards | Asks each time, and gets the finished page from Vercel's cache | 15 minutes, then it is made again in the background, see `docs/listings.md` |
+| The page with the cards | Asks each time, and gets the finished page from Vercel's cache | 15 minutes, then it is made again in the background, see [listings.md](listings.md#how-fresh-the-cards-are) |
 | `favicon.ico`, `robots.txt`, `sitemap.xml`, `404.html` | Vercel's default, because their names can't change | Until the next deploy |
 
 The first visit after a deploy waits two to four seconds, because the page doesn't exist yet. Open it once yourself after each one.

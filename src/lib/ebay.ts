@@ -1,7 +1,6 @@
-import type { Listing } from './feed.ts';
+import type { Listing, Shop } from './listing.ts';
 
 export type Key = { id?: string; secret?: string };
-export type Shop = { listings: Listing[]; total?: number; feedback?: string };
 
 type Money = { value: string; currency: string };
 type Item = {

@@ -1,4 +1,4 @@
-import { highestPriced, tidy, type Listing } from './feed.ts';
+import { highestPriced, tidy, type Listing } from './listing.ts';
 
 type Size = { width: number; height: number };
 export type Print = Listing & Size & { src: string; srcset?: string };

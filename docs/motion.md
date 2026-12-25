@@ -2,19 +2,22 @@
 
 Big is the large monster, Little the small one. A "print" is one card on the line: photo, title and price on their paper, the "mount". "The line" is the clothesline with the cards, "the binder" the drawing beside About Us, "the last pool" the slime at the end of the page.
 
-## The page
+## Which script does what
 
-The shop supplies the logo, the photographs and the listings. The house, pegs, mouths, ink around the links, pockets and last pool are inline SVG. The house holds the shared halftone patterns. All headings, buttons, prices, titles and paragraphs are HTML text. The opening and binder change from a stack to a spread at 800 CSS pixels. The line has two prints across below 700, three up to 2,080 and four from there. The desktop scale stops growing at 1,560. A short row centres itself on the same curve as a full one.
+| In `src/scripts/` | What it does |
+| --- | --- |
+| `page.ts` | Starts everything, and passes the pointer and the taps on. It also loads the photos and tells Safari's bars their colour |
+| `interval.ts` | Decides when something moves: first after 1.5 seconds, then every 4. Both numbers are at the top |
+| `monster.ts`, `poses.ts` | Big and Little in the house. `poses.ts` also has the curves that all movements run on |
+| `pegs.ts`, `wire.ts` | The pegs, and the lines that bend and swing |
+| `inspection.ts`, `sleeve.ts` | A card up close: opening, closing and dragging, and the blue case with the sharp photo |
+| `sill.ts` | The face in the slime below the cards |
+| `binder.ts` | Big and Little in the binder |
+| `ride.ts`, `route.ts` | Little's ride down the page, and the way it takes |
+| `ending.ts`, `exit.ts`, `roof.ts` | The ending: what happens when, out of the binder and back, and the two cards and their fall |
+| `player.ts`, `draw.ts`, `inking.ts` | Used by the others: playing a movement, moving eyes, mouths and bodies, and turning one outline into another |
 
-A phone held sideways shows the spread from edge to edge. `viewport-fit=cover` hands the page the full width, `body` keeps the content between the safe margins and `main` reaches back over them, so slime, lines and bursts run under the camera and words and prints don't. All sizes come from the width of `body` (`cqw`), so nothing else has to know about the margins. 24 pixels of each margin are given back, because the spread has that much air at its sides.
-
-The line takes the twelve highest prices available. A listing whose photo is missing gives its place to the next one. The page removes emoji from titles and drops .00 on whole dollar prices. Each mount reserves the incoming photo's aspect ratio. Grade and serial numbers stay together where they fit. The title pushes down the price, inverted suit and edge of the paper. The next wire follows the tallest mount in the row. The fourth and ninth mounts drip. The yellow shop link uses the store's total and grows to the right. It stays above the join even with no prints. A failed fetch preserves the 503 response.
-
-The scroll and animation frames read the window size and the scroll position before they draw or keep them from `measure()`. A read after a write makes phones lay out the page several times per frame.
-
-Safari tints its bars with the colour of `html` and `body`. `house.ts` sets that colour from the section behind them: sky, navy with `on-the-line` and, on phones, lime with `at-the-foot`. Phones go by the middle of the window, because they have a bar at both ends. Wider windows go by the top edge. Below the end of the page, `body::after` paints more slime for the bounce in Safari, which would otherwise show the colour of `body`. It needs a real transform: Safari cuts it off at the page's edge with `will-change` alone. `main` keeps its own sky, so nothing else on the page changes.
-
-`Ink.astro` draws a continuous stroke centred on the edge and another around the offset base. Both follow the link when the text wraps. Pressing a button sinks its face into the base. Hover colours apply only when the primary pointer can hover. With motion enabled, `ride.ts` switches on smooth scrolling for the About Us link and clears it when the trip ends or the visitor interrupts it. Reloads and history restores keep their usual scroll behaviour. The character code never drives the scrollbar.
+The monsters never scroll the page themselves. How the page is laid out, and why some lines look odd, is in [build.md](build.md).
 
 ## Taking a print down
 
@@ -44,7 +47,7 @@ The pair stay on the binder while people read. The dive starts when a third of t
 
 They come up at once: two bubbles, the cards and then the faces. Big props up the spade with the tongue. Little raises the heart card and tips the floating heart onto the ridge. The roof holds for 740 ms before it slips. Paper lands before the loose heart. Tap during assembly to release once the ridge meets, tap during the hold to let it slip or tap during the fall to queue one more try. Tap either face in the wreck to build again. Only a deliberate replay rebuilds the house.
 
-`ending.ts` handles the transitions. `exit.ts` returns the cards to the same pockets on the way back. `roof.ts` interpolates the projected corners, eyelids, contact poses and impact drawings. The 48-unit margin prevents a small reversal from restarting the scene. The pool adds 284 desktop or 170 phone units, limited to 45% of a shallow window. The footer stands below it on the same lime, and `poolInView` in `route.ts` gives the scroll position where the pool's lower edge meets the window's, so the footer delays neither the ride nor the ending. It scales around the bottom centre. The rim, halftone and green cutout in `last-pool.svg` follow the waves past both sides of a 3,440-point window, even when the height limit shrinks the scene. The page has a sky background on html, body and main. When 30% of the finale is visible, `house.ts` sets `at-the-foot`, which turns html lime, and on phones body as well. That carries the pool colour under the phone toolbar. On wider screens `body::after` carries it through the bounce.
+`ending.ts` handles the transitions. `exit.ts` returns the cards to the same pockets on the way back. `roof.ts` interpolates the projected corners, eyelids, contact poses and impact drawings. The 48-unit margin prevents a small reversal from restarting the scene. The pool adds 284 desktop or 170 phone units, limited to 45% of a shallow window. The footer stands below it on the same lime, and `poolInView` in `route.ts` gives the scroll position where the pool's lower edge meets the window's, so the footer delays neither the ride nor the ending. It scales around the bottom centre. The rim, halftone and green cutout in `last-pool.svg` follow the waves past both sides of a 3,440-point window, even when the height limit shrinks the scene.
 
 ## The interval
 

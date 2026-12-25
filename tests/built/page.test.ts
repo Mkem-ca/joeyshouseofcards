@@ -25,7 +25,7 @@ test('with an answer it shows the cards, and every file it asks for exists', asy
     if (host !== 'api.ebay.com') return new Response(file('tests/recorded/photos/407131916486.jpg'));
     return pathname.endsWith('/token')
       ? Response.json({ access_token: 'token' })
-      : new Response(file('tests/recorded/ebay-api-2026-12-25.json'));
+      : new Response(file('tests/recorded/ebay-2026-12-25.json'));
   });
   const response = await visit();
   assert.equal(response.status, 200);

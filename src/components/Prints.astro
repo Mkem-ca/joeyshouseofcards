@@ -5,6 +5,7 @@ import Peg from './Peg.astro';
 import Ink from './Ink.astro';
 import rider from '../art/rider.svg?raw';
 import drip from '../art/drip.svg?raw';
+import runlet from '../art/runlet.svg?raw';
 import '../styles/prints.css';
 
 interface Props {
@@ -118,15 +119,7 @@ function line(i: number, columns: 2 | 3 | 4) {
             </a>
             <Peg number={i + 1} />
             {i === 3 && <Fragment set:html={drip} />}
-            {i === 8 && (
-              <svg class="runlet" viewBox="0 0 124 88" aria-hidden="true">
-                <g id="mount-9-drips">
-                  <path d="M4 21Q7 4 29 10C49 17 49 0 71 6C87 12 101 -2 116 12Q125 25 115 33C99 38 115 68 103 69C88 72 104 32 89 32C72 33 92 81 71 83C49 84 73 28 55 33C43 36 55 49 42 50C30 51 41 23 24 29Q3 40 4 21Z" fill="#70ED28" stroke="#14223B" stroke-width="5" />
-                  <path d="M10 23Q19 14 37 22Q58 8 71 21Q86 8 106 16Q92 17 77 35Q68 19 57 27Q43 23 35 31Q31 18 10 23Z" fill="url(#sour)" />
-                  <path d="M68 70L69 75M101 59L102 62M86 12L95 11" fill="none" stroke="#FFF9E6" stroke-width="4" />
-                </g>
-              </svg>
-            )}
+            {i === 8 && <Fragment set:html={runlet} />}
           </div>
         </li>
       );

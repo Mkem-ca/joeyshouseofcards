@@ -1,12 +1,9 @@
-export type Listing = {
-  id: string;
-  title: string;
-  price: string;
-  cents: number;
-  href: string;
-  photo: string;
-  offers: boolean;
-};
+import type { Listing, Shop } from './listing.ts';
+
+const address =
+  'https://www.auctionnudge.app/feed/item/js/' +
+  'SellerID/joeys_little_house_of_cards/siteid/2/theme/details/lang/english/' +
+  'MaxEntries/100/page/init/img_size/400/sortOrder/PricePlusShippingHighest';
 
 const entities: Record<string, string> = {
   amp: '&',
@@ -53,21 +50,11 @@ export function readFeed(source: string): Listing[] {
   return listings;
 }
 
-const emoji = /\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F|[\u200D\uFE0F\u20E3]/gu;
-
-export function tidy(listing: Listing): Listing {
-  return {
-    ...listing,
-    title: listing.title.replace(emoji, ' ').replace(/\s+/g, ' ').trim(),
-    price: listing.price.replace(/\.00$/, ''),
-  };
-}
-
-export function highestPriced(listings: Listing[], count: number) {
-  return [...listings].sort((a, b) => b.cents - a.cents).slice(0, count);
-}
-
-export function lowestPrice(listings: Listing[], total?: number) {
-  if (!listings.length || listings.length !== total) return undefined;
-  return tidy(listings.reduce((low, next) => (next.cents < low.cents ? next : low))).price;
+export async function fromAuctionNudge(): Promise<Shop> {
+  const response = await fetch(address, {
+    headers: { 'User-Agent': 'Mozilla/5.0 (compatible; ShopListings/1.0)' },
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!response.ok) throw new Error(`Auction Nudge answered ${response.status}`);
+  return { listings: readFeed(await response.text()) };
 }
