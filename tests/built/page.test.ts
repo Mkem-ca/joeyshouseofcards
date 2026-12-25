@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { grabs } from '../../src/data/site.ts';
+import { problem } from '../live/cards.ts';
 
 process.env.EBAY_APP_ID = process.env.EBAY_CERT_ID = 'test';
 const file = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url));
@@ -30,6 +31,8 @@ test('with an answer it shows the cards, and every file it asks for exists', asy
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.equal(html.match(/class="print"/g)?.length, Math.min(grabs.count, 12));
+  assert.equal(problem(html), undefined);
+  assert.match(problem(html.replace(/data-made="[^"]+/, 'data-made="2026-12-01T00:00:00Z'))!, /old cards/);
   const asked = [...html.matchAll(/(?:href|src)="(\/[^"]+\.\w+)"|url\(["']?(\/[^"')]+)|https:\/\/joeyshouseofcards\.com(\/[^"]+\.\w+)"/g)];
   const files = asked.map(([, ...found]) => found.find(Boolean)).filter((path) => !path!.startsWith('/_vercel/'));
   assert.ok(files.length > 10);

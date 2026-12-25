@@ -30,6 +30,19 @@ A card needs its photo's width and height, so the page asks eBay's photo server 
 - eBay allows 5,000 searches and 1,000 tokens a day. While everything works, the site needs at most 96 of each, whatever the number of visitors. While both sources fail, Vercel tries again every 30 seconds, as long as visitors come.
 - If neither source answers, the page is sent with status 503 and without the cards. By Vercel's documentation such an answer is never kept, so visitors go on seeing the last good page. That page belongs to one deployment, and a new one starts without it: don't deploy while the cards are missing.
 
+## When the cards stop coming
+
+Visitors don't notice a failure: they get the reserve's cards, or the last good page, sold cards included. So GitHub opens the site every day (`.github/workflows/cards.yml`, `tests/live/cards.ts`). When something is wrong three times within 45 minutes, it opens an issue called "The cards have stopped coming" and assigns it to the maintainer. GitHub emails them about it, unless they have switched that off in their notification settings.
+
+| The issue says | Do this |
+| --- | --- |
+| eBay refuses | Sign in at developer.ebay.com with the account the key belongs to, and see whether the Production keyset is still active. Put a new Cert ID into Vercel's settings and deploy again |
+| Neither source has answered | Look at Vercel's log for the reason. If only the reserve works again, the rest is as above |
+| No cards | Nothing, if the shop is closed for a holiday |
+| It can't be opened | Open the site yourself. If it works for you, Vercel's bot protection may have stopped the check |
+
+The time the page was made stands in `data-made` on `<html>`. The check starts once the repository knows the address: `gh variable set SITE --body https://joeyshouseofcards.com/`. Do that after the domain shows this site. Without it, nothing runs. In a public repository GitHub switches a schedule off after 60 days without a change, so the check switches itself on again each time.
+
 ## Settings
 
 | Name | Where | What it does |

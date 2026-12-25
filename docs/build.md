@@ -17,6 +17,7 @@ One page, made with Astro 7, for Vercel. Unknown addresses get `src/pages/404.as
 | Asking for the listings | `src/lib/ebay.ts` (eBay, with the shop's key), `src/lib/listings.ts` (the order of the sources, and Auction Nudge), `src/lib/feed.ts` (reads Auction Nudge's answer, sorts and tidies), `src/lib/photos.ts` (asks each photo's size, and leaves out cards whose photo is missing), `src/lib/remember.ts` (keeps the answer for 14 minutes) |
 | The prints with their photo sizes | `src/lib/store.ts` |
 | The check that builds the site and draws the page | `tests/built/page.test.ts`, started by `npm run test:page` |
+| The daily look at the live site | `.github/workflows/cards.yml`, `tests/live/cards.ts`, see `docs/listings.md` |
 | Listings of 24 and 25 December 2026, for building and testing without the internet | `src/lib/recorded.ts`, `tests/recorded/` |
 
 ## Small things that are there for a reason
