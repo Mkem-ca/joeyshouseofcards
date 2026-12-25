@@ -7,8 +7,11 @@ export const site = {
   address: 'https://joeyshouseofcards.com/',
 };
 
+const email = 'info@mkem.ca';
+
 export const links = {
   store: 'https://www.ebay.ca/usr/joeys_little_house_of_cards',
+  feedback: 'https://www.ebay.ca/fdbk/feedback_profile/joeys_little_house_of_cards',
   instagram: 'https://www.instagram.com/joeyslittlehouseofcards/',
 };
 
@@ -21,9 +24,8 @@ export const menu = [
 export const hero = {
   headline: ['Little was', 'a while ago.'],
   sentence: {
-    text: 'A dad opened this shop to share his love of cards and comics with his daughter.',
-    wide: [8],
-    narrow: [9],
+    text: 'A dad opened this shop to share his love of sports cards and comics with his daughter.',
+    wide: [10],
   },
   store: { label: 'Visit eBay Store', href: links.store },
   instagram: { label: 'Follow on Instagram', href: links.instagram },
@@ -35,7 +37,11 @@ export const grabs = {
   count: 12,
   listing: 'See it on eBay',
   close: 'Close',
-  store: (total?: number) => ({ label: total ? `Shop all ${total} on eBay` : 'Shop all on eBay', href: links.store }),
+  offers: 'or best offer',
+  store: (total?: number, from?: string) => ({
+    label: from ? `Shop all ${total} from ${from.replace(' ', '\u00a0')}` : total ? `Shop all ${total} on eBay` : 'Shop all on eBay',
+    href: links.store,
+  }),
 };
 
 export const about = {
@@ -43,25 +49,25 @@ export const about = {
   opening: { text: 'I started this to connect with my daughter over the love of collectables.', wide: [6, 11] },
   paragraphs: [
     {
-      text: 'If you would like us to list your cards or collectibles for you just reach out to us to discuss commission rates.',
-      wide: [10, 19],
-      narrow: [10, 18],
+      text: "We're in Canada and buy, sell and trade modern and vintage sports cards and comics, with a focus on basketball.",
+      wide: [8, 15],
+      narrow: [8, 13],
     },
     {
-      text: "Also if there's something special you want us to keep an eye out for just let us know and we'll reach out to you if we come across it.",
-      wide: [8, 20],
-      narrow: [7, 19],
+      text: 'We can also list your cards for you on commission. Looking for something special? Email us or DM us on Instagram.',
+      wide: [10, 14],
+      narrow: [9, 14],
     },
     {
-      text: 'As we get new cards and sealed boxes in stock we typically post our favourites on Instagram.',
-      wide: [11],
-      narrow: [7, 14],
+      text: 'Not everything on our Instagram is on eBay, so if you like something there, just ask.',
+      wide: [8],
     },
   ],
   instagram: { label: '@joeyslittlehouseofcards', href: links.instagram },
+  email: { label: 'Email us', href: `mailto:${email}` },
 };
 
 export const footer = {
   owner: (year: number) => `© ${year} ${site.name}`,
-  email: 'info@mkem.ca',
+  email,
 };

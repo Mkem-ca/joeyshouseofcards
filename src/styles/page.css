@@ -305,6 +305,12 @@ h1 span + span { margin-left: calc(-9 * var(--u)); }
   font-size: max(14px, 17 * var(--u));
 }
 
+.feedback a, footer a {
+  padding-block: 15px;
+  text-decoration: underline 2px;
+  text-underline-offset: .2em;
+}
+
 .rider { position: absolute; left: 0; top: 0; width: 1px; height: 1px; }
 .prints h2 { z-index: 1; }
 
@@ -400,6 +406,19 @@ h1 span + span { margin-left: calc(-9 * var(--u)); }
 
 .details .button .arrow { width: 1.12em; right: .76em; }
 
+.contact {
+  display: flex;
+  gap: calc(18 * var(--u));
+  width: max-content;
+}
+
+.contact .button + .button {
+  width: calc(172 * var(--u));
+  --face: var(--paper);
+}
+
+@media (hover: hover) { .contact .button + .button:hover { --face: var(--gold); } }
+
 .wall {
   position: absolute;
   left: 0;
@@ -444,10 +463,9 @@ footer p {
   font-size: max(14px, 17 * var(--u));
 }
 
-footer a {
-  padding-block: 15px;
-  text-decoration: underline 2px;
-  text-underline-offset: .2em;
+@media (min-width: 800px) {
+  header, .opening, .prints h2 { --u: min(var(--full) / 1200, 1.3px, max(100svh / 655, .9px)); }
+  header, .opening { --spread: calc(1200 * var(--u)); }
 }
 
 @media (min-width: 800px) and (max-width: 960px) {
@@ -456,6 +474,7 @@ footer a {
   .details br { display: none; }
   .details p { text-wrap: pretty; }
   .details .button { width: 264px; }
+  .contact .button + .button { width: 140px; }
   .feedback { margin-top: calc(24 * var(--u)); }
 
   @container (max-width: 799.98px) { .actions .button { font-size: 13px; } }
@@ -616,6 +635,12 @@ footer a {
     font-size: calc(19 * var(--t));
   }
 
+  .contact { flex-direction: column; gap: 0; }
+  .contact .button + .button {
+    width: calc(170 * var(--t));
+    margin-top: calc(16 * var(--t));
+  }
+
   .wall {
     left: auto;
     width: calc(1200 * var(--t));
@@ -677,7 +702,8 @@ footer a {
   }
 
   .actions { margin-inline: 0; }
-  .actions a, .actions a + a, .details .button { width: 100%; }
+  .contact { width: auto; }
+  .actions a, .actions a + a, .details .button, .contact .button + .button { width: 100%; }
   .feedback {
     font-size: 1rem;
     line-height: 1.25;
@@ -686,6 +712,7 @@ footer a {
   .shop-end .button {
     justify-self: end;
     left: calc(-12 * var(--t));
+    max-width: calc(100% - 24 * var(--t));
     font-size: 1rem;
   }
 

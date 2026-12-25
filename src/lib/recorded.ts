@@ -1,10 +1,11 @@
-import feed from '../../tests/recorded/feed-2026-12-24.txt?raw';
+import answer from '../../tests/recorded/ebay-api-2026-12-25.json';
 import sizes from '../../tests/recorded/sizes-2026-12-24.json';
-import { highestPriced, readFeed, tidy, type Listing } from './feed.ts';
+import { read } from './ebay.ts';
+import { highestPriced, lowestPrice, tidy, type Listing } from './feed.ts';
 import type { Display } from './store.ts';
 
 export function recordedPrints(count: number): Display {
-  const listings = readFeed(feed);
+  const { listings, total, feedback } = read(answer);
   const chosen = __RECORDED_PICK__.length
     ? __RECORDED_PICK__.map((id) => listings.find((listing) => listing.id === id)).filter((listing): listing is Listing => Boolean(listing))
     : highestPriced(listings, count);
@@ -14,5 +15,5 @@ export function recordedPrints(count: number): Display {
     const srcset = `${src} ${width * .75}w, /recorded/large/${listing.id}.webp ${width}w`;
     return { ...tidy(listing), width, height, src, srcset };
   });
-  return { prints, total: listings.length, feedback: '100.0' };
+  return { prints, total, from: lowestPrice(listings, total), feedback };
 }

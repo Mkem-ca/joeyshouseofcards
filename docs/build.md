@@ -17,7 +17,7 @@ One page, made with Astro 7, for Vercel. Unknown addresses get `src/pages/404.as
 | Asking for the listings | `src/lib/ebay.ts` (eBay, with the shop's key), `src/lib/listings.ts` (the order of the sources, and Auction Nudge), `src/lib/feed.ts` (reads Auction Nudge's answer, sorts and tidies), `src/lib/photos.ts` (asks each photo's size, and leaves out cards whose photo is missing), `src/lib/remember.ts` (keeps the answer for 14 minutes) |
 | The prints with their photo sizes | `src/lib/store.ts` |
 | The check that builds the site and draws the page | `tests/built/page.test.ts`, started by `npm run test:page` |
-| Listings of 24 December 2026, for building and testing without the internet | `src/lib/recorded.ts`, `tests/recorded/` |
+| Listings of 24 and 25 December 2026, for building and testing without the internet | `src/lib/recorded.ts`, `tests/recorded/` |
 
 ## Small things that are there for a reason
 
@@ -47,6 +47,7 @@ One page, made with Astro 7, for Vercel. Unknown addresses get `src/pages/404.as
 | `follow` in `inspection.ts` | After pinching in on a card and out again, Safari had moved the page, and the card hung too low with its button behind the toolbar |
 | `.caption .button` sets its own line, corners and shadow | The card up close stands outside `main`, where the sizes of the other buttons come from. In low, wide windows the button had square corners |
 | The step that `inspection.ts` adds to the browser's history | Back closes an open card. Without the step it left the site. The address stays the same, so Vercel Analytics counts no second visit. When the page has to load again after eBay, `pageshow` takes a step that was left over away |
+| `100svh / 655` in `page.css` | On low laptop windows the opening shrinks until both buttons and the feedback line are in view, but never below nine tenths of a pixel per drawing unit. The heading above the cards shrinks with it, because it stands on the same slime |
 | The last block for windows under 350 pixels in `page.css` | Somebody who enlarges the page on a phone gets a narrower window, and sizes that hang on its width shrink at the same rate: the words stayed as small as before. In this block they have a size of their own, and the parts stand below each other |
 | `min-width: max-content` on `.button`, `min-height` on `.intro` and `flex-wrap` on `.actions` | Some people set wider letter spacing for all pages. The words ran out of the buttons and into the drawing |
 | `forced-colors` in `page.css` | In Windows' high contrast the ground turns black, and the dark upper line of the logo disappeared on it. The logo keeps its blue there |

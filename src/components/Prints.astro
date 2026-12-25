@@ -97,7 +97,7 @@ function line(i: number, columns: 2 | 3 | 4) {
             </svg>
           )}
           <div class="hanger">
-            <a class="print" href={print.href}>
+            <a class="print" href={print.href} data-terms={print.offers ? grabs.offers : undefined}>
               <Ink><rect class="trim" /></Ink>
               <svg class="suit" viewBox="-50 -50 100 100" aria-hidden="true"><path d={suit} /></svg>
               <img
