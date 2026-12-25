@@ -1,0 +1,75 @@
+---
+import Page from '../layouts/Page.astro';
+import Prints from '../components/Prints.astro';
+import Inspection from '../components/Inspection.astro';
+import ArrowLink from '../components/ArrowLink.astro';
+import Lines from '../components/Lines.astro';
+import { about, footer, grabs, hero, menu, site } from '../data/site.ts';
+import { highestPricedPrints, type Print } from '../lib/store.ts';
+import burst from '../art/burst.svg?raw';
+import smallBurst from '../art/burst-small.svg?raw';
+import rider from '../art/rider.svg?raw';
+import house from '../art/house.svg?raw';
+import seam from '../art/seam.svg?raw';
+import album from '../art/album.svg?raw';
+import wall from '../art/wall.svg?raw';
+import lastPool from '../art/last-pool.svg?raw';
+
+let prints: Print[] = [];
+let total: number | undefined;
+let feedback: string | undefined;
+try {
+  ({ prints, total, feedback } = await highestPricedPrints());
+} catch (error) {
+  console.error(error);
+  Astro.response.status = 503;
+}
+---
+<Page>
+  <header>
+    <a class="logo" href="/">
+      <img src="/brand/logo.svg" alt={site.name} width="2112" height="1071" fetchpriority="high" />
+    </a>
+    <nav aria-label="Main">
+      {menu.map(({ label, href }) => <a href={href}>{label}</a>)}
+    </nav>
+  </header>
+  <main>
+    <section class="opening">
+      <div class="intro">
+        <h1><span>{hero.headline[0]}</span>{' '}<span>{hero.headline[1]}</span></h1>
+        <p class="story"><Lines {...hero.sentence} /></p>
+        <div class="actions">
+          <ArrowLink {...hero.store} />
+          <ArrowLink {...hero.instagram} />
+        </div>
+        {feedback && <p class="feedback">{hero.feedback(feedback)}</p>}
+      </div>
+      <div class="illustration" aria-hidden="true" set:html={burst + smallBurst + house} />
+    </section>
+    {prints.length > 0 && <Prints prints={prints} />}
+    <div class="shop-end">
+      {!prints.length && <Fragment set:html={rider} />}
+      <Fragment set:html={seam} />
+      <ArrowLink {...grabs.store(total)} />
+    </div>
+    <section id="about">
+      <h2>{about.headline}</h2>
+      <p class="opening-line"><Lines {...about.opening} /></p>
+      <Fragment set:html={album} />
+      <div class="details">
+        {about.paragraphs.map((words) => <p><Lines {...words} /></p>)}
+        <ArrowLink {...about.instagram} />
+      </div>
+      <Fragment set:html={wall} />
+    </section>
+    <div class="finale" set:html={lastPool} />
+  </main>
+  <footer>
+    <p>{footer.owner(new Date().getFullYear())} <a href={`mailto:${footer.email}`}>{footer.email}</a></p>
+  </footer>
+  {prints.length > 0 && <Inspection />}
+  <script>
+    import '../scripts/house';
+  </script>
+</Page>

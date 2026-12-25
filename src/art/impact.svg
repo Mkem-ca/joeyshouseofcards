@@ -1,0 +1,15 @@
+<svg class="impact" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" preserveAspectRatio="none">
+<g id="impact-dots">
+<path d="M-23 197L231 266L105 19L352 210L405 8L511 169L740 35L1238 112L1091 311L1319 277L1157 403L1271 492L1115 520L1247 685L950 592L738 711L623 738L447 640L396 753L262 632L28 738L116 527L-10 593L114 409Z" fill="url(#teal)" />
+</g>
+<g id="impact">
+<path d="M-12 337L188 355L68 173L230 233L215 111L320 208L359 43L431 228L552 138L831 332L1242 184L1110 350L1298 373L1129 451L1276 563L1069 552L1194 657L954 582L727 621L589 731L511 586L239 732L266 606L14 666L163 494L3 523L159 424Z" fill="#FFCE2C" />
+<path d="M16 494L294 246L215 118L277 177L295 576L150 676L187 611L46 645L112 553Z" fill="url(#air)" />
+</g>
+<g id="impact-bolt" transform="translate(120 320) rotate(-32) scale(0.86)">
+<path d="M0 0 L-4 -35L-30 -21L-44 -86L-6 -94L-8 -55L20 -67Z" fill="#FFCE2C" stroke="#14223B" stroke-width="5" />
+</g>
+<g id="impact-marks" transform="translate(99 498) rotate(-34) scale(0.95)">
+<path d="M-6 -3L-56 -11L-51 -24Z M-5 3L-42 16L-45 6Z M-2 -9L-26 -37L-17 -42Z" fill="#FFF9E6" />
+</g>
+</svg>

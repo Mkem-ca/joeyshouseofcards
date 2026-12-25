@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 2288 1200 284" stroke-linejoin="round" stroke-linecap="round" role="img"><title>A strip of slime with a face</title><defs><pattern id="sour" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><ellipse cx="2" cy="2" rx="2.1" ry="2.1" fill="#008040"/><ellipse cx="6" cy="6" rx="2.1" ry="2.1" fill="#008040"/></pattern><pattern id="teal" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><ellipse cx="2" cy="2" rx="2.6" ry="2.6" fill="#01C6D7"/><ellipse cx="6" cy="6" rx="2.6" ry="2.6" fill="#01C6D7"/></pattern></defs>
+<defs>
+  <clipPath id="peek-water">
+    <path id="peek-surface" d="M250 2200H500V2520Q460 2515 388 2520T250 2520Z"></path>
+  </clipPath>
+</defs>
+<g id="peek">
+  <g id="peek-body">
+    <path fill="#70ED28" d="M-960 2436V2342C-895 2355 -858 2303 -785 2330C-738 2347 -693 2339 -636 2316C-562 2286 -518 2296 -450 2332C-318 2402 -148 2290 -4 2324C67 2325 40 2373 144 2355C202 2343 215 2362 254 2372C379 2404 366 2324 568 2328Q742 2317 789 2354C860 2417 900 2347 990 2353Q1039 2356 1074 2370Q1142 2398 1204 2315C1280 2236 1437 2414 1650 2320C1716 2291 1735 2351 1792 2344C1854 2336 1887 2309 1946 2337C2038 2381 2052 2301 2160 2327V2509Q2086 2493 2044 2512C1980 2541 2040 2444 1979 2481C1950 2499 1947 2465 1929 2486C1913 2504 1947 2559 1917 2556C1885 2552 1927 2472 1874 2494C1837 2509 1820 2482 1784 2499Q1767 2507 1767 2527C1765 2551 1740 2543 1744 2511C1749 2473 1695 2529 1650 2505Q1546 2450 1477 2498C1421 2533 1445 2449 1392 2491C1354 2515 1344 2477 1310 2491C1277 2503 1279 2562 1253 2524Q1236 2512 1204 2500Q1154 2474 1148 2523C1146 2576 1117 2564 1121 2526C1126 2478 1094 2478 1090 2495C1081 2521 1070 2522 1055 2503Q1005 2471 967 2489C935 2510 923 2483 896 2482Q854 2481 851 2512C847 2545 822 2536 824 2515C828 2462 800 2473 789 2491Q762 2515 745 2486Q701 2455 662 2483C601 2523 550 2476 513 2501C481 2522 464 2493 447 2499Q429 2502 426 2522C423 2548 397 2548 399 2524C404 2490 385 2483 362 2494Q339 2508 315 2490Q267 2467 220 2484C180 2498 167 2462 131 2482C96 2506 131 2537 105 2539C87 2541 106 2506 77 2508C53 2510 68 2561 42 2563C15 2565 57 2474 -4 2490C-143 2538 -165 2444 -255 2504C-311 2544 -390 2454 -450 2491C-503 2524 -481 2473 -531 2493C-563 2506 -572 2470 -594 2483Q-614 2495 -610 2521C-604 2574 -648 2569 -638 2519C-633 2492 -661 2480 -674 2509C-688 2537 -689 2463 -727 2497C-779 2544 -847 2455 -960 2503Z" stroke="#14223B" stroke-width="6"></path>
+    <path fill="url(#sour)" d="M-960 2409C-803 2371 -755 2432 -652 2390Q-563 2355 -450 2394C-282 2446 -210 2365 -12 2389C81 2400 65 2433 148 2403Q211 2382 272 2410Q344 2432 393 2404C468 2363 743 2375 833 2415C904 2440 957 2374 1032 2412C1114 2451 1178 2394 1208 2374Q1370 2364 1650 2408C1778 2428 1810 2381 1880 2395C1969 2413 2006 2380 2160 2395V2464Q2077 2440 2041 2478Q2010 2433 1910 2461Q1844 2444 1770 2472Q1703 2478 1650 2472Q1397 2439 1208 2459Q1144 2445 1135 2502Q1106 2440 1068 2483C1020 2446 964 2487 916 2460Q880 2440 844 2481C817 2444 789 2460 776 2468C744 2436 684 2444 654 2452C605 2475 550 2446 507 2476Q447 2458 416 2487Q389 2454 330 2468C262 2443 214 2471 179 2456Q122 2436 103 2489Q70 2459 49 2508Q38 2451 -15 2460Q-336 2444 -450 2460Q-584 2479 -622 2451Q-657 2471 -720 2456Q-843 2469 -960 2465Z"></path>
+    <g id="peek-drips">
+      <ellipse cx="-625" cy="2541" rx="5" ry="8" fill="#FFF9E6" transform="rotate(-8 -625 2541)"></ellipse>
+      <ellipse cx="1914" cy="2540" rx="4" ry="7" fill="#FFF9E6" transform="rotate(-17 1914 2540)"></ellipse>
+      <ellipse cx="1755" cy="2526" rx="3" ry="5" fill="#FFF9E6"></ellipse>
+      <ellipse cx="42" cy="2546" rx="5" ry="9" fill="#FFF9E6" transform="rotate(12 42 2546)"></ellipse>
+      <ellipse cx="104" cy="2527" rx="3" ry="6" fill="#FFF9E6" transform="rotate(0 104 2527)"></ellipse>
+      <ellipse cx="413" cy="2527" rx="4" ry="6" fill="#FFF9E6" transform="rotate(0 413 2527)"></ellipse>
+      <ellipse cx="837" cy="2522" rx="4" ry="6" fill="#FFF9E6" transform="rotate(0 837 2522)"></ellipse>
+      <ellipse cx="1132" cy="2542" rx="5" ry="10" fill="#FFF9E6" transform="rotate(-11 1132 2542)"></ellipse>
+      <ellipse cx="751" cy="2474" rx="12" ry="4" fill="#FFF9E6" transform="rotate(33 751 2474)"></ellipse>
+      <ellipse cx="324" cy="2476" rx="12" ry="4" fill="#FFF9E6" transform="rotate(17 324 2476)"></ellipse>
+    </g>
+  </g>
+  <g id="peek-bubble-1">
+    <ellipse cx="135" cy="2339" rx="10" ry="10" fill="#70ED28" stroke="#14223B" stroke-width="3"></ellipse>
+    <ellipse cx="132" cy="2336" rx="3" ry="3" fill="#FFF9E6"></ellipse>
+  </g>
+  <g id="peek-bubble-2">
+    <g id="peek-bead">
+    <ellipse cx="252" cy="2353" rx="10" ry="10" fill="#70ED28" stroke="#14223B" stroke-width="3"></ellipse>
+    <ellipse cx="249" cy="2350" rx="3" ry="3" fill="#FFF9E6"></ellipse>
+    </g>
+  </g>
+  <g id="peek-bubble-3">
+    <ellipse cx="897" cy="2359" rx="10" ry="10" fill="#70ED28" stroke="#14223B" stroke-width="3"></ellipse>
+    <ellipse cx="894" cy="2356" rx="3" ry="3" fill="#FFF9E6"></ellipse>
+  </g>
+  <g id="peek-bubble-4">
+    <ellipse cx="1090" cy="2349" rx="10" ry="10" fill="#70ED28" stroke="#14223B" stroke-width="3"></ellipse>
+    <ellipse cx="1087" cy="2346" rx="3" ry="3" fill="#FFF9E6"></ellipse>
+  </g>
+  <g id="peek-bubble-5">
+    <ellipse cx="1124" cy="2320" rx="10" ry="10" fill="#70ED28" stroke="#14223B" stroke-width="3"></ellipse>
+    <ellipse cx="1121" cy="2317" rx="3" ry="3" fill="#FFF9E6"></ellipse>
+  </g>
+  <rect id="peek-window" x="321" y="2315" width="134" height="166" fill="none"></rect>
+  <g clip-path="url(#peek-water)">
+  <g id="peek-face">
+    <g id="peek-eyes">
+      <g id="peek-left-eye" transform="translate(355 2377) rotate(-22) scale(1)">
+        <g id="peek-left-white">
+          <ellipse cx="0" cy="0" rx="32" ry="39" fill="#FFF9E6" stroke="#14223B" stroke-width="6"></ellipse>
+          <path fill="url(#teal)" d="M-26.88 16.38Q1.28 51.09 30.08 2.7300000000000004C24.0 43.68000000000001 -12.16 51.870000000000005 -26.88 16.38Z"></path>
+        </g>
+        <g id="peek-left-pupil">
+          <ellipse cx="11" cy="-9" rx="14.72" ry="20.67" fill="#14223B"></ellipse>
+          <ellipse cx="5.88" cy="-17.58" rx="3.584" ry="5.031" fill="#FFF9E6" transform="rotate(23 5.88 -17.58)"></ellipse>
+        </g>
+      </g>
+      <g id="peek-right-eye" transform="translate(417 2363) rotate(11) scale(1)">
+        <g id="peek-right-white">
+          <ellipse cx="0" cy="0" rx="33" ry="45" fill="#FFF9E6" stroke="#14223B" stroke-width="6"></ellipse>
+          <path fill="url(#teal)" d="M-27.72 18.9Q1.32 58.95 31.02 3.1500000000000004C24.75 50.400000000000006 -12.540000000000001 59.85 -27.72 18.9Z"></path>
+        </g>
+        <g id="peek-right-pupil">
+          <ellipse cx="6" cy="-10" rx="15.18" ry="23.85" fill="#14223B"></ellipse>
+          <ellipse cx="0.72" cy="-19.9" rx="3.696" ry="5.805" fill="#FFF9E6" transform="rotate(23 0.72 -19.9)"></ellipse>
+        </g>
+      </g>
+    </g>
+    <g id="peek-brows">
+      <path fill="#14223B" d="M349 2322Q331 2304 312 2324Q332 2290 349 2322Z M404 2309Q422 2282 446 2303Q427 2294 404 2309Z"></path>
+    </g>
+    <g id="peek-mouth">
+      <g id="peek-smile">
+        <path fill="#14223B" d="M370 2423Q413 2432 438 2398Q442 2426 422 2443H377Z M376 2441H423Q395 2466 378 2443Z"></path>
+      </g>
+      <g id="peek-teeth">
+        <g id="peek-tooth-1">
+          <path fill="#FFF9E6" d="M390 2425L403 2423L398 2439Z"></path>
+        </g>
+      </g>
+      <g id="peek-tongue">
+        <path d="M388 2444Q402 2435 420 2441C444 2447 423 2480 455 2470C437 2492 414 2482 411 2467Q409 2454 388 2444Z" fill="#FA3919" stroke="#14223B" stroke-width="4.5"></path>
+        <path d="M412 2443Q422 2445 420 2462Z" fill="#14223B"></path>
+        <ellipse cx="428" cy="2456" rx="2.3" ry="6" fill="#FFF9E6" transform="rotate(-16 428 2456)"></ellipse>
+      </g>
+    </g>
+  </g>
+  </g>
+</g>
+</svg>

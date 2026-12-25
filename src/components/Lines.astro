@@ -1,0 +1,17 @@
+---
+interface Props {
+  text: string;
+  wide?: number[];
+  narrow?: number[];
+}
+
+const { text, wide = [], narrow = wide } = Astro.props;
+const words = text.split(' ');
+const cuts = [...new Set([...wide, ...narrow])].sort((a, b) => a - b);
+---
+{[0, ...cuts].map((start, i) => (
+  <>
+    {start > 0 && <br class:list={{ wide: !narrow.includes(start), narrow: !wide.includes(start) }} />}
+    {words.slice(start, cuts[i]).join(' ')}{i < cuts.length && ' '}
+  </>
+))}

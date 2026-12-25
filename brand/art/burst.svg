@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-15.7 -8.4 774.8 641.2" stroke-linejoin="round" stroke-linecap="round" role="img"><title>The yellow burst with halftone dots</title><defs><pattern id="air" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><ellipse cx="2" cy="2" rx="0.83" ry="0.83" fill="#14223B"/><ellipse cx="6" cy="6" rx="0.83" ry="0.83" fill="#14223B"/></pattern></defs>
+<g id="burst-settle">
+  <path d="M20 467L63 379L-2 363L86 295L33 244L154 190L106 94L252 158L293 32L351 122L485 16L497 209L671 108L619 289L745 259L634 364L731 429L565 466L566 570L470 508L394 619L241 551L130 589L108 499L22 539Z" fill="url(#air)"></path>
+  <path d="M-1 412L73 348L21 319L143 284L61 207L238 235L196 83L301 150L367 6L375 134L490 76L479 209L682 117L606 256L712 233L613 339L692 365L617 412L708 516L542 459L567 552L452 494L358 581L202 505L95 566L108 480L0 510L69 425Z" fill="#FFCE2C"></path>
+  </g>
+</svg>

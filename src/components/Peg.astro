@@ -1,0 +1,96 @@
+---
+interface Props {
+  number: number;
+}
+
+const { number } = Astro.props;
+const [turn, leftX, leftY, rightX, rightY] = [
+  [-9, -6, -15, 14, -12],
+  [4, -8, -10, 12, -13],
+  [12, -14, -13, 6, -10],
+  [-6, -10, -10, 10, -13],
+  [-13, -7, -15, 13, -12],
+  [4, -12, -12, 8, -15],
+  [10, -6, -19, 13, -15],
+  [-4, -14, -21, 6, -17],
+  [-11, -13, -13, 7, -11],
+  [7, -8, -12, 8, -10],
+  [-15, -6, -22, 14, -17],
+  [13, -14, -18, 6, -13],
+][number - 1];
+const handles: [string, string, number, number][] = [
+  ['M-11 -13L-17 -61Q-17 -70 -9 -71L6 -68L10 -16Z', 'M-10 -62L-8 -51M-8 -46L-8 -45', 12, 15],
+  ['M-11 -13L-13 -71L-5 -68L-2 -72L8 -70L9 -16Z', 'M-7 -60L-6 -45', 15, 11],
+  ['M-11 -14L-18 -66L-12 -70L5 -73Q9 -73 8 -65L9 -15Z', 'M-12 -61L-10 -52M-10 -48L-10 -46', 13, 15],
+  ['M-13 -12L-16 -65Q-15 -74 -4 -71L5 -69L11 -16Z', 'M-9 -63L-8 -49', 15, 13],
+  ['M-12 -14L-14 -69L-8 -72L0 -69L6 -72L10 -16Z', 'M-8 -64L-7 -55M-7 -48L-7 -46', 12, 14],
+  ['M-12 -14L-17 -62L-14 -68L2 -72L7 -67L8 -15Z', 'M-10 -60L-9 -45', 15, 12],
+];
+const [lever, shine, leftTip, rightTip] = handles[number - 7] ?? ['M-12 -13L-16 -67L-9 -70L5 -70L9 -16Z', 'M-8 -61L-6 -46', 14, 14];
+---
+<svg class="peg" viewBox="-50 -80 100 110" aria-hidden="true">
+  <g id={`peg-${number}`} transform={`rotate(${turn})`}>
+    <g id={`peg-${number}-body`}>
+      <g id={`peg-${number}-back`}>
+        <path fill="#FFCE2C" d="M-15 17L-12 -57L-5 -64L12 -65L19 -59L12 12Z" stroke="#14223B" stroke-width="4"/>
+      </g>
+      <g id={`peg-${number}-lever`}>
+        <path fill="#70ED28" d={lever} stroke="#14223B" stroke-width="4"/>
+        <path fill="none" d={shine} stroke="#FFF9E6" stroke-width="3"/>
+      </g>
+      <g id={`peg-${number}-spring`}>
+        <path fill="#FFF9E6" d="M-15 -36L12 -38L15 -29L-15 -26Z" stroke="#14223B" stroke-width="3"/>
+        <path fill="none" d="M-13 -32L12 -34" stroke="#14223B" stroke-width="2"/>
+      </g>
+      <g id={`peg-${number}-jaw`}>
+        <path fill="#70ED28" d="M-17 10Q-22 3 -20 -12Q-19 -26 -9 -22L11 -23Q21 -21 21 -8Q20 7 15 11Z" stroke="#14223B" stroke-width="3.6"/>
+      </g>
+      <g id={`peg-${number}-mouth`}>
+        <g id={`peg-${number}-bite`}>
+          <path fill="#14223B" d="M-16 1Q-3 -4 18 -1L14 16L-11 16Z" stroke="#14223B" stroke-width="2"/>
+        </g>
+        <g id={`peg-${number}-open`} opacity="0">
+          <path fill="#14223B" stroke="#14223B" stroke-width="2" d="M-17 1Q-3 -5 18 -1Q26 33 3 33Q-14 33 -17 1Z"/>
+          <path fill="#FA3919" d="M-9 24Q-1 19 2 24Q8 18 16 24Q4 39 -9 24Z"/>
+        </g>
+        <g id={`peg-${number}-teeth`}>
+          <g id={`peg-${number}-tooth-1`}>
+            <path fill="#FFF9E6" d={`M-12 1L-3 1L-6 ${leftTip}Z`}/>
+          </g>
+          <g id={`peg-${number}-tooth-2`}>
+            <path fill="#FFF9E6" d={`M5 1L15 1L9 ${rightTip}Z`}/>
+          </g>
+        </g>
+      </g>
+      <g id={`peg-${number}-eyes`}>
+        <g id={`peg-${number}-left-eye`}>
+          <g id={`peg-${number}-left-white`}>
+            <ellipse cx="-10" cy="-19" rx="10.5" ry="13" fill="#FFF9E6" stroke="#14223B" stroke-width="3" transform="rotate(-14 -10 -19)"/>
+          </g>
+          <g id={`peg-${number}-left-pupil`}>
+            <ellipse cx={leftX} cy={leftY} rx="4.6" ry="4.6" fill="#14223B"/>
+          </g>
+          <g id={`peg-${number}-left-lid`} transform="translate(-10 -19) rotate(-14) scale(1)" opacity="0">
+            <ellipse cx="0" cy="0" rx="10.5" ry="13" fill="#70ED28" stroke="#14223B" stroke-width="3" transform="rotate(0 0 0)"/>
+            <path d="M-9.03 1.56Q-1.05 -5.46 9.03 1.56" fill="none" stroke="#14223B" stroke-width="2.82"/>
+          </g>
+        </g>
+        <g id={`peg-${number}-right-eye`}>
+          <g id={`peg-${number}-right-white`}>
+            <ellipse cx="10" cy="-16" rx="10.5" ry="13" fill="#FFF9E6" stroke="#14223B" stroke-width="3" transform="rotate(12 10 -16)"/>
+          </g>
+          <g id={`peg-${number}-right-pupil`}>
+            <ellipse cx={rightX} cy={rightY} rx="4.6" ry="4.6" fill="#14223B"/>
+          </g>
+          <g id={`peg-${number}-right-lid`} transform="translate(10 -16) rotate(12) scale(1)" opacity="0">
+            <ellipse cx="0" cy="0" rx="10.5" ry="13" fill="#70ED28" stroke="#14223B" stroke-width="3" transform="rotate(0 0 0)"/>
+            <path d="M-9.03 1.56Q-1.05 -5.46 9.03 1.56" fill="none" stroke="#14223B" stroke-width="2.82"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g id={`peg-${number}-snap`} opacity={[1, 5, 8, 12].includes(number) ? 1 : 0}>
+      <path fill="none" d="M-26 -2L-38 -6M-26 6L-34 9M25 1L34 -3" stroke="#FFCE2C" stroke-width="3"/>
+    </g>
+  </g>
+</svg>

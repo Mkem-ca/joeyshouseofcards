@@ -1,0 +1,55 @@
+# Where the cards come from
+
+The page shows the twelve listings with the highest price in the shop's eBay store, dearest first. The number is `count` in `src/data/site.ts`, and twelve is the most that the lines can hold. It fills every row: two cards on a phone, three from 700 pixels, four from 2,080. The same two widths are in `src/styles/prints.css`, `src/scripts/pegs.ts` and `src/scripts/route.ts`, and the 700 also in `src/scripts/ride.ts`. Titles are shown without emoji and prices without ".00" (`tidy` in `src/lib/feed.ts`).
+
+The button under the cards gives the number of listings in the store, and the line in the opening gives the shop's feedback rating. Both come with eBay's answer.
+
+## The two sources
+
+| Order | Source | Needs | Code |
+| --- | --- | --- | --- |
+| 1 | eBay's Browse API | `EBAY_APP_ID` and `EBAY_CERT_ID` | `src/lib/ebay.ts` |
+| 2 | Auction Nudge, a feed of a seller's listings | Nothing | `src/lib/listings.ts`, `src/lib/feed.ts` |
+
+The second one steps in when eBay refuses, takes longer than 8 seconds, or when there is no key. Then the button reads "Shop all on eBay" and the rating is left out, because nobody has confirmed either number.
+
+- eBay gets two requests: one for a token, then one search for all listings of the seller, up to 200.
+- `category_ids=0` isn't in eBay's documentation. It returns everything a seller has. If that ever stops, ask once per top category: 1, 212, 24409, 263076, 50116, 51, 63 and 64482.
+- An answer counts only if at least 90% of the listings belong to `joeys_little_house_of_cards`, are priced in Canadian dollars and have a photo. Otherwise the second source is asked. Single listings that can't be used are left out, and their numbers are written into the log.
+- An auction without a fixed price shows its current bid.
+- The shop counts as empty only when both sources say so, for example while it is closed for a holiday. Then the page shows no cards. If only one says so, it counts as a failure.
+
+## Photos
+
+A card needs its photo's width and height, so the page asks eBay's photo server for the sixteen dearest and shows the first twelve that answer within 8 seconds. One broken photo costs one card, not the page. If more than half are missing, visitors keep the page from before.
+
+## How fresh the cards are
+
+- Vercel keeps the finished page for 15 minutes. The first visitor after that still gets the old page while the new one is made. After a quiet night the first visitor can therefore see a card that was sold in the evening.
+- `src/lib/remember.ts` also keeps the answer inside the running function, for 14 minutes. Requests that don't get the page from Vercel's cache then don't cost a search each. It is one minute less than the page, or a new page could be made from an old answer.
+- eBay allows 5,000 searches and 1,000 tokens a day. While everything works, the site needs at most 96 of each, whatever the number of visitors. While both sources fail, Vercel tries again every 30 seconds, as long as visitors come.
+- If neither source answers, the page is sent with status 503 and without the cards. By Vercel's documentation such an answer is never kept, so visitors go on seeing the last good page. That page belongs to one deployment, and a new one starts without it: don't deploy while the cards are missing.
+
+## Settings
+
+| Name | Where | What it does |
+| --- | --- | --- |
+| `EBAY_APP_ID`, `EBAY_CERT_ID` | `.env` on your computer, environment variables on Vercel | The eBay key. The Cert ID is a password |
+| `DEV_HOST` | `.env` | Address for `npm run dev`, if it shouldn't be localhost. With an address of your own network you can open the page on a phone |
+| `STORE=recorded` | Before `npm run build`. `npm run build:recorded` sets it for you | Recorded cards instead of live ones |
+| `PICK=id,id` | Before `npm run build:recorded` | Chooses other recorded cards |
+
+`.env.example` shows the format. All of them are optional.
+
+## Recorded cards
+
+`npm run build:recorded` makes a plain folder, `dist`, with the listings of 24 December 2026 from `tests/recorded/`. It needs no internet, and it looks the same every time, which helps when you compare two versions. `STORE=recorded npx astro preview` then shows it at http://localhost:4330.
+
+Put a choice before the build to see special cases:
+
+| Before `npm run build:recorded` | Shows |
+| --- | --- |
+| `PICK=0` | No cards at all |
+| `PICK=407122667041` | One card with a long title in capitals |
+| `PICK=407099856165,406942182583` | A long title and a photo in landscape |
+| `PICK=407131916486,407258574358,407258565377,406915432670,406915441314` | Five cards. Add `407099850359,407102558883` for seven |

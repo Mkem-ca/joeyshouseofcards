@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="443 496.1 276.5 173.5" stroke-linejoin="round" stroke-linecap="round" role="img"><title>Little, the small slime monster</title><defs><pattern id="sour" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><ellipse cx="2" cy="2" rx="2.1" ry="2.1" fill="#008040"/><ellipse cx="6" cy="6" rx="2.1" ry="2.1" fill="#008040"/></pattern><pattern id="teal" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><ellipse cx="2" cy="2" rx="2.6" ry="2.6" fill="#01C6D7"/><ellipse cx="6" cy="6" rx="2.6" ry="2.6" fill="#01C6D7"/></pattern></defs>
+<g transform="rotate(-5 352 400)"><g id="little">
+    <g id="little-body">
+      <g id="little-skin">
+        <path fill="#70ED28" d="M431 650C429 633 452 628 456 611C463 581 475 560 508 564C520 526 566 521 582 557C594 571 599 595 596 603C612 592 646 619 636 634C678 636 674 670 646 668C629 679 613 651 601 662Q578 679 556 664C528 685 501 661 480 665C454 674 423 673 431 650Z" stroke="#14223B" stroke-width="6"></path>
+        <path fill="url(#sour)" d="M442 651Q462 644 469 626Q462 675 497 630C491 649 528 654 550 633Q575 658 590 639Q603 628 609 650Q630 640 641 656Q624 653 605 653Q576 670 556 659Q534 675 502 658Q443 673 442 651Z"></path>
+      </g>
+      <g id="little-eyes">
+        <g id="little-left-eye" transform="translate(493 581) rotate(-21) scale(1)">
+          <g id="little-left-white">
+            <ellipse cx="0" cy="0" rx="30" ry="38" fill="#FFF9E6" stroke="#14223B" stroke-width="6"></ellipse>
+            <path fill="url(#teal)" d="M-25.2 15.959999999999999Q1.2 49.78 28.2 2.66C22.5 42.56 -11.4 50.540000000000006 -25.2 15.959999999999999Z"></path>
+          </g>
+          <g id="little-left-pupil">
+            <ellipse cx="6" cy="-10" rx="13.8" ry="20.14" fill="#14223B"></ellipse>
+            <ellipse cx="1.2" cy="-18.36" rx="3.36" ry="4.902" fill="#FFF9E6" transform="rotate(23 1.2 -18.36)"></ellipse>
+          </g>
+        </g>
+        <g id="little-right-eye" transform="translate(552 568) rotate(17) scale(1)">
+          <g id="little-right-white">
+            <ellipse cx="0" cy="0" rx="37" ry="45" fill="#FFF9E6" stroke="#14223B" stroke-width="6"></ellipse>
+            <path fill="url(#teal)" d="M-31.08 18.9Q1.48 58.95 34.78 3.1500000000000004C27.75 50.400000000000006 -14.06 59.85 -31.08 18.9Z"></path>
+          </g>
+          <g id="little-right-pupil">
+            <ellipse cx="-13" cy="-11" rx="17.02" ry="23.85" fill="#14223B"></ellipse>
+            <ellipse cx="-18.92" cy="-20.9" rx="4.144" ry="5.805" fill="#FFF9E6" transform="rotate(23 -18.92 -20.9)"></ellipse>
+          </g>
+        </g>
+      </g>
+      <g id="little-mouth">
+        <g id="little-smile">
+          <path fill="#14223B" d="M503 621Q532 642 577 605Q553 656 503 621Z" stroke="#14223B" stroke-width="3"></path>
+        </g>
+        <g id="little-teeth">
+          <g id="little-tooth-1">
+            <path fill="#FFF9E6" d="M547 623L556 634L559 617Z"></path>
+          </g>
+        </g>
+      </g>
+      <g id="little-freckles">
+        <g transform="translate(609 622) rotate(0) scale(0.7)">
+          <path fill="#008040" d="M-9 4C-11 -12 9 -14 11 -2Q6 9 -9 4Z"></path>
+          <path fill="none" d="M-10 0Q-8 -13 4 -10" stroke="#14223B" stroke-width="2.6"></path>
+          <ellipse cx="0" cy="-6" rx="4" ry="2" fill="#FFF9E6" transform="rotate(-25 0 -6)"></ellipse>
+        </g>
+        <g transform="translate(622 631) rotate(0) scale(0.45)">
+          <path fill="#008040" d="M-9 4C-11 -12 9 -14 11 -2Q6 9 -9 4Z"></path>
+          <path fill="none" d="M-10 0Q-8 -13 4 -10" stroke="#14223B" stroke-width="2.6"></path>
+          <ellipse cx="0" cy="-6" rx="4" ry="2" fill="#FFF9E6" transform="rotate(-25 0 -6)"></ellipse>
+        </g>
+        <ellipse cx="477" cy="624" rx="9" ry="4" fill="#FFF9E6" transform="rotate(-25 477 624)"></ellipse>
+      </g>
+    </g>
+    <g id="little-drip">
+      <g transform="translate(659 613) rotate(68) scale(0.68)">
+        <path fill="#70ED28" d="M0 0C-5 -19 -21 -33 -16 -45 C-8 -63 14 -57 15 -43 C17 -32 10 -22 0 0Z" stroke="#14223B" stroke-width="5"></path>
+        <path fill="#FFF9E6" d="M-11 -41Q-7 -53 2 -49Q6 -47 1 -45Q-5 -42 -8 -37Q-11 -34 -11 -41Z"></path>
+      </g>
+    </g>
+  </g></g>
+</svg>

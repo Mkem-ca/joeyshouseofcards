@@ -1,0 +1,17 @@
+---
+import Ink from './Ink.astro';
+
+interface Props {
+  href: string;
+  label: string;
+}
+
+const { href, label } = Astro.props;
+---
+<a class="button" href={href}>
+  <Ink />
+  {label}
+  <svg class="arrow" viewBox="-2 -10 21 20" aria-hidden="true">
+    <path d="M0 0h17m-8 -8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.2" />
+  </svg>
+</a>

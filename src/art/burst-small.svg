@@ -1,0 +1,28 @@
+<svg class="burst-small" aria-hidden="true" viewBox="0 390 390 374" xmlns="http://www.w3.org/2000/svg">
+<path d="M-4 686V543L59 574L21 479L124 536L100 431L210 500L293 410L298 522L396 447L386 650L392 745H-5Z" fill="url(#air)"/>
+<path d="M-6 602L60 615L33 562L95 594L41 486L127 531L129 485L209 606L270 500L308 462L305 532L395 475L345 566L406 524L374 606L399 589L374 646L407 653V749H-8Z" fill="#FFCE2C"/>
+<g id="mobile-sill-drips">
+  <path d="M-9 715Q16 695 55 731L341 716Q362 696 403 689V815Q385 802 384 836C382 863 367 855 366 843C365 830 373 799 360 799C351 799 356 817 346 817C332 817 352 774 328 783Q312 802 300 789C286 769 276 790 256 782Q244 776 225 780C196 790 185 770 165 781C138 791 132 776 111 787Q101 792 93 787C65 771 69 802 57 798C40 794 49 829 34 828C18 826 42 788 22 790C6 793 31 853 12 856C-4 857 4 823 -11 824Z" fill="#70ED28" stroke="#14223B" stroke-width="4"/>
+  <path d="M-3 732L391 718V790Q366 777 357 787Q350 775 342 801Q347 762 314 779C287 769 268 768 252 772L150 763L81 781Q61 768 38 804Q32 768 10 782L-3 778Z" fill="url(#sour)"/>
+  <ellipse cx="12" cy="846" rx="2.8" ry="5.2" fill="#FFF9E6" transform="rotate(0 12 846)"/>
+  <ellipse cx="35" cy="818" rx="2.4" ry="4.8" fill="#FFF9E6" transform="rotate(24 35 818)"/>
+  <ellipse cx="375" cy="844" rx="2.8" ry="6" fill="#FFF9E6" transform="rotate(-8 375 844)"/>
+  <ellipse cx="346" cy="808" rx="2" ry="4" fill="#FFF9E6" transform="rotate(0 346 808)"/>
+</g>
+<g id="mobile-sill-bubble-1" transform="translate(17 699) rotate(0) scale(1)">
+  <ellipse cx="0" cy="0" rx="6" ry="6" fill="#70ED28" stroke="#14223B" stroke-width="2.5" transform="rotate(0 0 0)"/>
+  <ellipse cx="-1.62" cy="-1.92" rx="1.98" ry="1.08" fill="#FFF9E6" transform="rotate(-40 -1.62 -1.92)"/>
+</g>
+<g id="mobile-sill-bubble-2" transform="translate(28 687) rotate(0) scale(1)">
+  <ellipse cx="0" cy="0" rx="3" ry="3" fill="#70ED28" stroke="#14223B" stroke-width="2.5" transform="rotate(0 0 0)"/>
+  <ellipse cx="-0.81" cy="-0.96" rx="0.99" ry="0.54" fill="#FFF9E6" transform="rotate(-40 -0.81 -0.96)"/>
+</g>
+<g id="mobile-sill-bubble-3" transform="translate(376 685) rotate(0) scale(1)">
+  <ellipse cx="0" cy="0" rx="5" ry="5" fill="#70ED28" stroke="#14223B" stroke-width="2.5" transform="rotate(0 0 0)"/>
+  <ellipse cx="-1.35" cy="-1.6" rx="1.65" ry="0.9" fill="#FFF9E6" transform="rotate(-40 -1.35 -1.6)"/>
+</g>
+<g id="mobile-sill-bubble-4" transform="translate(362 669) rotate(0) scale(1)">
+  <ellipse cx="0" cy="0" rx="3" ry="3" fill="#70ED28" stroke="#14223B" stroke-width="2.5" transform="rotate(0 0 0)"/>
+  <ellipse cx="-0.81" cy="-0.96" rx="0.99" ry="0.54" fill="#FFF9E6" transform="rotate(-40 -0.81 -0.96)"/>
+</g>
+</svg>

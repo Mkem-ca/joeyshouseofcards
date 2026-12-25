@@ -1,0 +1,103 @@
+<svg class="rider" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" >
+<defs>
+<g id="ride-skid"><path d="M-60 1C-56 -16 -48.5 -26.75 -38.62 -30.62C-28.75 -34.5 -16.5 -31.5 -3 -21C3.17 -29.83 9.29 -36.54 15.38 -41.12C21.46 -45.71 27.5 -48.17 33.5 -48.5C45.5 -49.17 57.33 -41.33 69 -25C85 -46 114 -27 151 -47C184 -64 197 -36 174 -20C135 3 144 28 189 23C220 25 201 62 164 59C122 55 133 84 79 83C58.33 95.67 36.67 97 14 87C-16 100 -32 79 -52 88C-72 99 -112 84 -89 62C-70 46 -75 13 -60 1Z"/><path d="M-87 72C-65 76.67 -44.67 73.33 -26 62C-16 70.67 -4.92 74.67 7.25 74C19.42 73.33 32.67 68 47 58C58.33 68.67 79 67 109 53C119 45 133 43 151 47C133.67 50.33 120.33 56.33 111 65C86.33 79.67 67 84 53 78C33.67 89.33 19.67 90.67 11 82C-9.67 90.67 -29 90.33 -47 81C-64.33 87 -77.67 84 -87 72Z"/></g>
+<g id="ride-sit"><path d="M-67 36C-63.5 21 -58.75 8.25 -50.75 -0.25C-42.75 -8.75 -31.5 -13 -15 -11C-12 -20.5 -6.88 -27.94 -0.62 -33.19C5.62 -38.44 13 -41.5 20.5 -42.25C35.5 -43.75 51 -36 59 -18C71 -4 76 20 73 28C81 22.5 93.5 26.5 102.75 33.75C112 41 118 51.5 113 59C155 61 151 95 123 93C106 104 90 76 78 87C62.67 98.33 47.67 99 33 89C5 110 -22 86 -43 90C-69 99 -100 98 -92 75C-94 58 -71 53 -67 36Z"/><path d="M-81 76C-67.67 71.33 -58.67 63 -54 51C-58.67 83.67 -49.33 85 -26 55C-32 74 5 79 27 58C43.67 74.67 57 76.67 67 64C75.67 56.67 82 60.33 86 75C100 68.33 110.67 70.33 118 81C106.67 79 94.67 78 82 78C62.67 89.33 46.33 91.33 33 84C18.33 94.67 0.33 94.33 -21 83C-60.33 93 -80.33 90.67 -81 76Z"/></g>
+<g id="ride-roll"><path d="M-68 -3C-68 -15.25 -64.12 -25.88 -57.61 -34.55C-51.09 -43.22 -41.94 -49.94 -31.38 -54.38C-20.81 -58.81 -8.84 -60.97 3.3 -60.52C9.37 -60.29 15.48 -59.41 21.48 -57.84C27.48 -56.27 33.38 -54 39 -51C54.5 -41 66.25 -26 71.62 -6.62C74.31 3.06 75.41 13.84 74.58 25.64C73.75 37.44 71 50.25 66 64C61.67 77 54.5 86.17 44.5 91.5C39.5 94.17 33.79 95.88 27.38 96.62C20.96 97.38 13.83 97.17 6 96C-12 103.5 -33.75 101.5 -51 90.75C-68.25 80 -81 60.5 -81 33C-81 17 -76.67 5 -68 -3Z"/><path d="M-74 46C-66.67 57.33 -58.83 64.58 -50.5 67.75C-42.17 70.92 -33.33 70 -24 65C-11.67 70 1.33 71.67 15 70C28.67 68.33 43 63.33 58 55C56 66 50.58 74.42 41.75 80.25C32.92 86.08 20.67 89.33 5 90C-5.83 91.83 -15.6 92.29 -24.31 91.38C-33.02 90.46 -40.67 88.17 -47.25 84.5C-53.83 80.83 -59.35 75.79 -63.81 69.38C-68.27 62.96 -71.67 55.17 -74 46Z"/></g>
+<g id="ride-hang"><path d="M-62 9C-88 -45 -44 -73 -38 -107C-32 -141 -54 -152 -31 -171C-9 -189 3 -160 -2 -137C-7 -113 14 -89 22 -111C30 -138 63 -126 50 -96C40 -71 55 -48 65 -28C73 -12 74.25 -3 75.12 5.75C76 14.5 76.5 23 83 38C93 57.5 90 71.5 81.88 79.25C73.75 87 60.5 88.5 50 83C33 111 4 90 -6 95C-28 105 -69 90 -64 73C-81 73.5 -91.25 65 -91.88 52.62C-92.5 40.25 -83.5 24 -62 9Z"/><path d="M-78 48C-64 57.33 -51.67 61 -41 59C-34.33 77.67 -24.33 82 -11 72C1 78.67 18 75.33 40 62C47.33 72.67 60 69.33 78 52C76.67 72 66.33 80.33 47 77C43 83.67 36.83 87.83 28.5 89.5C20.17 91.17 9.67 90.33 -3 87C-16 91 -27.08 91.17 -36.25 87.5C-45.42 83.83 -52.67 76.33 -58 65C-70.67 68.33 -77.33 62.67 -78 48Z"/></g>
+<clipPath id="drain-cut"><path id="drain-surface" d="M-170 -1000H180V0H-170Z"/></clipPath>
+</defs>
+<g id="drain-slot" clip-path="url(#drain-cut)"></g>
+<g id="drain-ring" display="none">
+  <path d="M-104 -8C-69 4 -33 -6 -15 -2C20 4 53 -9 97 -4C79 -3 60 0 49 3C17 13 -6 2 -33 7C-71 12 -92 5 -104 -8Z" fill="#008040"/>
+  <path d="M-94 -5Q-78 0 -54 -1Q-83 7 -94 -5ZM27 1Q61 -11 99 -5Q66 -6 27 1Z" fill="#14223B"/>
+  <path d="M-44 3Q-29 -4 -12 1Q-29 8 -44 3Z" fill="#FFF9E6"/>
+  <ellipse cx="66" cy="-7" rx="8" ry="3" fill="#FFF9E6"/>
+</g>
+<g id="tell" display="none">
+  <g id="tell-left"><circle r="9" fill="#70ED28" stroke="#14223B" stroke-width="3"/><ellipse cx="-3" cy="-3" rx="3" ry="2" fill="#FFF9E6"/></g>
+  <g id="tell-right"><circle r="15" fill="#70ED28" stroke="#14223B" stroke-width="4"/><ellipse cx="-4" cy="-5" rx="5" ry="3" fill="#FFF9E6"/></g>
+</g>
+<g id="traveller" display="none">
+<rect id="ride-window" x="-61" y="-40" width="122" height="112" fill="none"/>
+<g id="ride-wake"><g id="ride-rush" transform="translate(278 -62) rotate(-6) scale(0.96)">
+<path d="M0 0Q-67 -33 -169 0Q-62 -24 0 0Z M-17 -14Q-56 -32 -118 -23Q-51 -26 -17 -14Z" fill="#FFF9E6" />
+</g><g id="ride-little-drip" transform="translate(143 -50) rotate(49) scale(0.72)">
+<path d="M0 0C-5 -19 -21 -33 -16 -45C-8 -63 14 -57 15 -43C17 -32 10 -22 0 0Z" fill="#70ED28" stroke="#14223B" stroke-width="5" />
+<path d="M-11 -41Q-7 -53 2 -49Q6 -47 1 -45Q-5 -42 -8 -37Q-11 -34 -11 -41Z" fill="#FFF9E6" />
+</g><g id="ride-little-drip-2" transform="translate(161 -30) rotate(74) scale(0.39)">
+<path d="M0 0C-5 -19 -21 -33 -16 -45C-8 -63 14 -57 15 -43C17 -32 10 -22 0 0Z" fill="#70ED28" stroke="#14223B" stroke-width="5" />
+<path d="M-11 -41Q-7 -53 2 -49Q6 -47 1 -45Q-5 -42 -8 -37Q-11 -34 -11 -41Z" fill="#FFF9E6" />
+</g><g id="ride-little-bead" transform="translate(223 2)">
+<ellipse cx="0" cy="0" rx="10" ry="10" fill="#70ED28" stroke="#14223B" stroke-width="2.0"/>
+<ellipse cx="-2.9" cy="-3.4" rx="3.4" ry="2.0" fill="#FFF9E6" transform="rotate(-35 -2.9 -3.4)"/>
+</g></g>
+<g id="ride-skin">
+<path d="M-67 36C-63.5 21 -58.75 8.25 -50.75 -0.25C-42.75 -8.75 -31.5 -13 -15 -11C-12 -20.5 -6.88 -27.94 -0.62 -33.19C5.62 -38.44 13 -41.5 20.5 -42.25C35.5 -43.75 51 -36 59 -18C71 -4 76 20 73 28C81 22.5 93.5 26.5 102.75 33.75C112 41 118 51.5 113 59C155 61 151 95 123 93C106 104 90 76 78 87C62.67 98.33 47.67 99 33 89C5 110 -22 86 -43 90C-69 99 -100 98 -92 75C-94 58 -71 53 -67 36Z" fill="#70ED28" stroke="#14223B" stroke-width="6"/><path d="M-81 76C-67.67 71.33 -58.67 63 -54 51C-58.67 83.67 -49.33 85 -26 55C-32 74 5 79 27 58C43.67 74.67 57 76.67 67 64C75.67 56.67 82 60.33 86 75C100 68.33 110.67 70.33 118 81C106.67 79 94.67 78 82 78C62.67 89.33 46.33 91.33 33 84C18.33 94.67 0.33 94.33 -21 83C-60.33 93 -80.33 90.67 -81 76Z" fill="url(#sour)"/>
+<g id="ride-reflections"><ellipse cx="124" cy="-20" rx="16" ry="5" fill="#FFF9E6" transform="rotate(-6 124 -20)"/><ellipse cx="152" cy="-29" rx="7" ry="4" fill="#FFF9E6"/></g>
+<g id="ride-little-hook">
+<path d="M-39 -125C-48 -141 -52 -173 -29 -177C-8 -186 10 -158 -4 -147Q-16 -138 -23 -153Q-21 -126 -39 -125Z" fill="#70ED28" stroke="#14223B" stroke-width="5" />
+<ellipse cx="-30" cy="-168" rx="8" ry="3" fill="#FFF9E6" transform="rotate(-29 -30 -168)"/>
+</g>
+</g>
+<g transform="translate(-523 -575)"><g id="ride-little-eyes">
+        <g id="ride-little-left-eye" transform="translate(493 581) rotate(-21) scale(1)">
+          <g id="ride-little-left-white">
+            <ellipse cx="0" cy="0" rx="30" ry="38" fill="#FFF9E6" stroke="#14223B" stroke-width="6"/>
+            <path fill="url(#teal)" d="M-25.2 15.959999999999999Q1.2 49.78 28.2 2.66C22.5 42.56 -11.4 50.540000000000006 -25.2 15.959999999999999Z"/>
+          </g>
+          <g id="ride-little-left-pupil" transform="translate(-9.823 3.7326)">
+<ellipse cx="0" cy="0" rx="13.8" ry="20.14" fill="#14223B"/>
+<ellipse cx="-4.8" cy="-8.36" rx="3.36" ry="4.902" fill="#FFF9E6" transform="rotate(23 -4.8 -8.36)"/>
+</g>
+
+          <g id="ride-little-left-lid" transform="translate(0 0) rotate(0) scale(1)" opacity="0">
+            <ellipse cx="0" cy="0" rx="30" ry="38" fill="#70ED28" stroke="#14223B" stroke-width="6" transform="rotate(0 0 0)"/>
+            <path d="M-25.8 4.56Q-3 -15.96 25.8 4.56" fill="none" stroke="#14223B" stroke-width="5.64"/>
+            <ellipse cx="-8.4" cy="-17.48" rx="7.8" ry="2.698" fill="#FFF9E6" transform="rotate(-15 -8.4 -17.48)"/>
+          </g>
+        </g>
+        <g id="ride-little-right-eye" transform="translate(552 568) rotate(17) scale(1)">
+          <g id="ride-little-right-white">
+            <ellipse cx="0" cy="0" rx="37" ry="45" fill="#FFF9E6" stroke="#14223B" stroke-width="6"/>
+            <path fill="url(#teal)" d="M-31.08 18.9Q1.48 58.95 34.78 3.1500000000000004C27.75 50.400000000000006 -14.06 59.85 -31.08 18.9Z"/>
+          </g>
+          <g id="ride-little-right-pupil" transform="translate(-9.3644 12.9765)">
+<ellipse cx="0" cy="0" rx="17.02" ry="23.85" fill="#14223B"/>
+<ellipse cx="-5.92" cy="-9.9" rx="4.144" ry="5.805" fill="#FFF9E6" transform="rotate(23 -5.92 -9.9)"/>
+</g>
+
+          <g id="ride-little-right-lid" transform="translate(0 0) rotate(0) scale(1)" opacity="0">
+            <ellipse cx="0" cy="0" rx="37" ry="45" fill="#70ED28" stroke="#14223B" stroke-width="6" transform="rotate(0 0 0)"/>
+            <path d="M-31.82 5.4Q-3.7 -18.9 31.82 5.4" fill="none" stroke="#14223B" stroke-width="5.64"/>
+            <ellipse cx="-10.36" cy="-20.7" rx="9.62" ry="3.195" fill="#FFF9E6" transform="rotate(-15 -10.36 -20.7)"/>
+          </g>
+        </g>
+      </g></g>
+<g id="ride-mouth"><g id="ride-little-mouth">
+<g id="ride-little-smile">
+<path d="M-34 43C-11.33 49.67 16.33 45.67 49 31C35 87 -17 84 -34 43Z" fill="#14223B" stroke="#14223B" stroke-width="3" />
+<path d="M-14 65Q-5 54 5 60Q11 51 26 62Q10 77 -14 65Z" fill="#FA3919" />
+</g>
+<g id="ride-little-teeth">
+<g id="ride-little-tooth-1">
+<path d="M18 43L31 39L29 54Z" fill="#FFF9E6" />
+</g>
+</g>
+</g><g id="ride-o" display="none">
+<path d="M-6 54C-11 31 14 20 20 48C26 74 0 76 -6 54Z" fill="#14223B"/>
+<path d="M-1 61Q3 54 7 58Q12 55 17 59Q11 71 -1 61Z" fill="#FA3919" />
+</g></g>
+<g id="ride-cheeks"><ellipse cx="-55" cy="38" rx="8" ry="4" fill="#FFF9E6" transform="rotate(-28 -55 38)"/><ellipse cx="49" cy="39" rx="6" ry="4" fill="#008040"/><ellipse cx="58" cy="45" rx="4" ry="3" fill="#008040"/></g>
+<g id="ride-hit" transform="translate(81 54) rotate(164) scale(0.77)">
+<path d="M-6 -3L-56 -11L-51 -24Z M-5 3L-42 16L-45 6Z M-2 -9L-26 -37L-17 -42Z" fill="#FFCE2C" />
+</g>
+<g id="ride-fling" transform="translate(71 -31) rotate(84) scale(0.82)">
+<path d="M0 0C-5 -19 -21 -33 -16 -45C-8 -63 14 -57 15 -43C17 -32 10 -22 0 0Z" fill="#70ED28" stroke="#14223B" stroke-width="5" />
+<path d="M-11 -41Q-7 -53 2 -49Q6 -47 1 -45Q-5 -42 -8 -37Q-11 -34 -11 -41Z" fill="#FFF9E6" />
+</g>
+<g id="ride-bead" transform="translate(104 -71)">
+<ellipse cx="0" cy="0" rx="8" ry="8" fill="#70ED28" stroke="#14223B" stroke-width="1.6"/>
+<ellipse cx="-2.32" cy="-2.72" rx="2.72" ry="1.6" fill="#FFF9E6" transform="rotate(-35 -2.32 -2.72)"/>
+</g>
+</g>
+</svg>

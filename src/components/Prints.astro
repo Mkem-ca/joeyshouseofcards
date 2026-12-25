@@ -1,0 +1,135 @@
+---
+import { grabs } from '../data/site.ts';
+import type { Print } from '../lib/store.ts';
+import Peg from './Peg.astro';
+import Ink from './Ink.astro';
+import rider from '../art/rider.svg?raw';
+import drip from '../art/drip.svg?raw';
+import '../styles/prints.css';
+
+interface Props {
+  prints: Print[];
+}
+
+const together = /(\d+-\d+|\b(?:BGS|CGC|CSG|PSA|SGC|Auto) \d+(?:\.\d+)?|\/ ?\d+)/i;
+const suits = [
+  'M0 48 C-6 31 -52 8 -50 -19 C-48 -49 -14 -54 0 -29 C16 -55 48 -49 50 -20 C53 5 9 32 0 48Z',
+  'M0 -54C-8 -31 -52 -12 -50 13C-48 40 -16 40 -6 23Q-9 40 -24 49H24Q9 38 6 23C15 41 47 40 50 12C52 -11 13 -33 0 -54Z',
+  'M0 -54 Q18 -22 43 0Q18 24 0 54Q-17 25 -43 0Q-16 -26 0 -54Z',
+  'M-8 23C-14 45 -53 40 -52 11C-51 -6 -36 -15 -22 -10C-41 -27 -23 -54 0 -54C22 -54 39 -28 21 -10C39 -15 53 -4 52 12C52 39 15 44 7 23Q9 41 23 49H-24Q-11 41 -8 23Z',
+];
+const tilts = [2.4, -1, -2.7, -3, 1.7, 2.4, 1.85, -1.45, -2.1, -2.45, 1.12, 2.85];
+const phoneTilts = [0.98, -1.06, -0.8, 1.32, 0.86, -0.95, -1.16, .77, 1.03, -1.27, -.68, 1.14];
+const prints = Astro.props.prints.slice(0, tilts.length);
+
+const lines = [
+  [33.106, 99.75, 0],
+  [36.716, 109.2, 0],
+  [34.5, 88, -6],
+  [43, 105, 8],
+];
+const cords = [
+  [3.5, 27.5, 0],
+  [3.5, 27.5, 0],
+  [3.5, 27.5, 0],
+  [7, 28, 4],
+  [10, 33, -5],
+  [5, 23, 2],
+];
+const ropes = [
+  [46, 100, 0],
+  [54, 104, 4],
+  [58, 108, -6],
+];
+
+function line(i: number, columns: 2 | 3 | 4) {
+  const narrow = columns === 2;
+  const row = Math.floor(i / columns);
+  const [middle, sag, slant] = { 2: cords, 3: lines, 4: ropes }[columns][row];
+  const spacing = narrow ? 189 : 380;
+  const half = { 2: 200, 3: 616, 4: 806 }[columns];
+  const slope = slant / (narrow ? spacing / 2 : spacing);
+  const height = (x: number) => middle + slope * x - sag * (x / half) ** 2;
+  const count = Math.min(columns, prints.length - row * columns);
+  const offset = (i % columns - (count - 1) / 2) * spacing;
+  const drop = height(offset) + (narrow ? 2.7 : 5);
+  const start = height(-half);
+  const end = height(half);
+  const right = 2 * half - 16;
+  const path = narrow
+    ? `M-5 ${start} Q195 ${middle + sag} 395 ${end}`
+    : `M-16 ${start} Q${half - 16} ${middle + sag} ${right} ${end} L${right + 944} ${end + 944 * (slope - 2 * sag / half)} M-16 ${start} L-960 ${start - 944 * (slope + 2 * sag / half)}`;
+  return { path: i % columns === 0 ? path : null, drop: drop < .5 ? 0 : drop.toFixed(3) };
+}
+---
+<section class="prints">
+  <h2>{grabs.headline}</h2>
+  <Fragment set:html={rider} />
+  <ul role="list">
+    {prints.map((print, i) => {
+      const cord = line(i, 2);
+      const wire = line(i, 3);
+      const rope = line(i, 4);
+      const sources = print.srcset?.split(', ') ?? [];
+      const sharpest = sources.pop()?.split(' ')[0];
+      const suit = suits[i % suits.length];
+      return (
+        <li style={`--tilt:${tilts[i]}deg;--phone-tilt:${phoneTilts[i]}deg;--drop:${wire.drop};--phone-drop:${cord.drop};--far-drop:${rope.drop}`}>
+          {wire.path && (
+            <svg class="wire" viewBox="0 -90 1200 150" aria-hidden="true">
+              <path d={wire.path} stroke="var(--ink)" stroke-width="15" />
+              <path d={wire.path} stroke="var(--paper)" stroke-width="8" />
+              <path d={wire.path} stroke="var(--sky)" stroke-width="7" stroke-dasharray="9 10" stroke-linecap="butt" />
+            </svg>
+          )}
+          {rope.path && (
+            <svg class="rope" viewBox="0 -90 1580 150" aria-hidden="true">
+              <path d={rope.path} stroke="var(--ink)" stroke-width="15" />
+              <path d={rope.path} stroke="var(--paper)" stroke-width="8" />
+              <path d={rope.path} stroke="var(--sky)" stroke-width="7" stroke-dasharray="9 10" stroke-linecap="butt" />
+            </svg>
+          )}
+          {cord.path && (
+            <svg class="cord" viewBox="0 -30 390 50" aria-hidden="true">
+              <path d={cord.path} stroke="var(--ink)" stroke-width="10" />
+              <path d={cord.path} stroke="var(--paper)" stroke-width="6" />
+              <path d={cord.path} stroke="var(--sky)" stroke-width="5" stroke-dasharray="6 7" stroke-linecap="butt" />
+            </svg>
+          )}
+          <div class="hanger">
+            <a class="print" href={print.href}>
+              <Ink><rect class="trim" /></Ink>
+              <svg class="suit" viewBox="-50 -50 100 100" aria-hidden="true"><path d={suit} /></svg>
+              <img
+                src={print.src}
+                srcset={sources.join(', ') || undefined}
+                data-large={sharpest}
+                sizes="(max-width: 699px) 39vw, (max-width: 1560px) 24.17vw, 377px"
+                width={print.width}
+                height={print.height}
+                style={`--ratio:${print.width / print.height}`}
+                alt=""
+                loading="lazy"
+                fetchpriority="low"
+              />
+              <span>{print.title.split(together).map((part, i) => i % 2 ? <i>{part}</i> : part)}</span>
+              <strong class:list={{ long: print.price.length >= 11 }}>{print.price}</strong>
+              <svg class="suit" viewBox="-50 -50 100 100" aria-hidden="true"><path d={suit} /></svg>
+            </a>
+            <Peg number={i + 1} />
+            {i === 3 && <Fragment set:html={drip} />}
+            {i === 8 && (
+              <svg class="runlet" viewBox="0 0 124 88" aria-hidden="true">
+                <g id="mount-9-drips">
+                  <path d="M4 21Q7 4 29 10C49 17 49 0 71 6C87 12 101 -2 116 12Q125 25 115 33C99 38 115 68 103 69C88 72 104 32 89 32C72 33 92 81 71 83C49 84 73 28 55 33C43 36 55 49 42 50C30 51 41 23 24 29Q3 40 4 21Z" fill="#70ED28" stroke="#14223B" stroke-width="5" />
+                  <path d="M10 23Q19 14 37 22Q58 8 71 21Q86 8 106 16Q92 17 77 35Q68 19 57 27Q43 23 35 31Q31 18 10 23Z" fill="url(#sour)" />
+                  <path d="M68 70L69 75M101 59L102 62M86 12L95 11" fill="none" stroke="#FFF9E6" stroke-width="4" />
+                </g>
+              </svg>
+            )}
+          </div>
+        </li>
+      );
+    })}
+  </ul>
+</section>

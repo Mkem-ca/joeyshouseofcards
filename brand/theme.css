@@ -1,0 +1,88 @@
+@font-face {
+  font-family: 'Lilita One';
+  src: url('fonts/LilitaOne.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Barlow;
+  font-weight: 700;
+  src: url('fonts/Barlow-Bold.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Barlow;
+  font-weight: 800;
+  src: url('fonts/Barlow-ExtraBold.ttf') format('truetype');
+  font-display: swap;
+}
+
+:root {
+  --ink: #14223b;
+  --paper: #fff9e6;
+  --lime: #70ed28;
+  --sky: #01c6d7;
+  --gold: #ffce2c;
+  --red: #fa3919;
+  --display: 'Lilita One', sans-serif;
+  --text: Barlow, sans-serif;
+}
+
+.joey {
+  background: var(--sky);
+  color: var(--ink);
+  font: 700 20px/1.35 var(--text);
+}
+
+.joey.dark {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.joey .headline {
+  width: fit-content;
+  margin: 0;
+  font: 400 max(min(17vw, 66px), min(8.7vw, 104px))/1 var(--display);
+  transform: rotate(-3deg);
+}
+
+.joey .button {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  height: 62px;
+  padding: 0 30px .155em;
+  border: 4px solid var(--ink);
+  border-radius: 19px;
+  background: var(--lime);
+  box-shadow: 3px 5px 0 var(--ink);
+  color: var(--ink);
+  font: 800 19px/1 var(--text);
+  text-decoration: none;
+}
+
+.joey .button.second { background: var(--paper); }
+.joey .button:active { background: var(--paper); box-shadow: none; translate: 3px 5px; }
+.joey .button:focus-visible { outline: 3px solid currentcolor; outline-offset: 7px; }
+.joey.dark .button:focus-visible { outline-color: var(--paper); }
+@media (hover: hover) { .joey .button:hover:not(:active) { background: var(--gold); } }
+
+.joey .paper {
+  --edge: var(--red);
+  width: fit-content;
+  padding: 30px;
+  border: 5px solid var(--ink);
+  border-radius: 22.5px;
+  outline: 2.3px solid var(--red);
+  outline-offset: -12.65px;
+  background: var(--paper);
+  box-shadow: 7px 7px 0 -5px var(--edge), 7px 7px 0 var(--ink);
+  color: var(--ink);
+  transform: rotate(-2deg);
+}
+
+.joey .paper.blue {
+  --edge: var(--sky);
+  outline-color: var(--ink);
+}

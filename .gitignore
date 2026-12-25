@@ -1,0 +1,11 @@
+.DS_Store
+.playwright-mcp/
+.venv/
+.astro/
+.vercel/
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+/design/

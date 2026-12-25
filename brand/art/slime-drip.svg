@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-207.4 -12.9 139.5 140.6" stroke-linejoin="round" stroke-linecap="round" role="img"><title>Dripping slime</title><defs><pattern id="sour" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><ellipse cx="2" cy="2" rx="2.1" ry="2.1" fill="#008040"/><ellipse cx="6" cy="6" rx="2.1" ry="2.1" fill="#008040"/></pattern></defs>
+<g id="mount-4-drips">
+  <g transform="rotate(-4)">
+    <path fill="#70ED28" d="M-197 0C-192 -18 -169 -27 -152 -12C-129 7 -128 -14 -104 -9C-80 -6 -72 3 -75 21C-76 31 -85 28 -89 36C-94 48 -76 94 -96 97C-123 100 -98 50 -118 47C-134 45 -112 71 -137 74C-152 74 -140 37 -153 34C-181 31 -149 111 -177 110C-215 111 -164 46 -193 38Q-213 33 -197 0Z" stroke="#14223B" stroke-width="5"></path>
+    <path fill="url(#sour)" d="M-193 19Q-182 31 -165 19Q-157 34 -141 29Q-122 36 -109 23Q-89 24 -87 12Q-88 32 -111 35Q-133 41 -153 34Q-176 26 -179 50Q-175 35 -193 19Z"></path>
+    <ellipse cx="-182" cy="95" rx="4" ry="8" fill="#FFF9E6" transform="rotate(12 -182 95)"></ellipse>
+    <ellipse cx="-97" cy="81" rx="3" ry="6" fill="#FFF9E6" transform="rotate(1 -97 81)"></ellipse>
+    <ellipse cx="-135" cy="10" rx="9" ry="4" fill="#FFF9E6" transform="rotate(-13 -135 10)"></ellipse>
+  </g>
+</g>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="404.3 96.5 92.2 90.1" stroke-linejoin="round" stroke-linecap="round" role="img"><title>The red heart</title><defs><pattern id="shade" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><ellipse cx="2" cy="2" rx="1.42" ry="1.42" fill="#14223B"/><ellipse cx="6" cy="6" rx="1.42" ry="1.42" fill="#14223B"/></pattern></defs>
+<g id="album-heart" transform="translate(447 143) rotate(13) scale(0.83)">
+    <path d="M0 48 C-6 31 -52 8 -50 -19 C-48 -49 -14 -54 0 -29 C16 -55 48 -49 50 -20 C53 5 9 32 0 48Z" fill="#FA3919" stroke="#14223B" stroke-width="6"></path>
+    <path d="M-40 -23Q-29 -45 -16 -34Q-14 -30 -22 -28Q-30 -27 -33 -18Q-41 -13 -40 -23Z" fill="#FFF9E6"></path>
+    <path d="M-21 17Q16 19 47 -17Q37 4 1 44Z" fill="url(#shade)"></path>
+  </g>
+</svg>

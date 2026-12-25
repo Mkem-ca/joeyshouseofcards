@@ -1,0 +1,14 @@
+<svg class="wall" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" >
+<g id="wall-plunge" transform="translate(1001 702) rotate(179) scale(0.98)">
+<path d="M0 0C-5 -19 -21 -33 -16 -45C-8 -63 14 -57 15 -43C17 -32 10 -22 0 0Z" fill="#70ED28" stroke="#14223B" stroke-width="5" />
+<path d="M-11 -41Q-7 -53 2 -49Q6 -47 1 -45Q-5 -42 -8 -37Q-11 -34 -11 -41Z" fill="#FFF9E6" />
+</g>
+<g id="wall-bead" transform="translate(990 803)">
+<ellipse cx="0" cy="0" rx="10" ry="10" fill="#70ED28" stroke="#14223B" stroke-width="2.0"/>
+<ellipse cx="-2.9" cy="-3.4" rx="3.4" ry="2.0" fill="#FFF9E6" transform="rotate(-35 -2.9 -3.4)"/>
+</g>
+<g id="wall-wake" transform="translate(1019 765)">
+<ellipse cx="0" cy="0" rx="6" ry="6" fill="#70ED28" stroke="#14223B" stroke-width="1.6"/>
+<ellipse cx="-1.74" cy="-2.04" rx="2.04" ry="1.2" fill="#FFF9E6" transform="rotate(-35 -1.74 -2.04)"/>
+</g>
+</svg>

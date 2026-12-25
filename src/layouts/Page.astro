@@ -1,0 +1,62 @@
+---
+import Analytics from '@vercel/analytics/astro';
+import { footer, links, site } from '../data/site.ts';
+import '../styles/page.css';
+
+const fonts = ['lilita-one', 'barlow-700-latin', 'barlow-800-latin'];
+const names = { name: site.name, alternateName: site.otherNames, url: site.address };
+const business = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'OnlineStore',
+      '@id': `${site.address}#shop`,
+      ...names,
+      description: site.description,
+      email: footer.email,
+      logo: `${site.address}brand/logo-512.png`,
+      image: `${site.address}social-card.jpg`,
+      sameAs: [links.store, links.instagram],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site.address}#website`,
+      ...names,
+      inLanguage: 'en-CA',
+      publisher: { '@id': `${site.address}#shop` },
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{site.title}</title>
+    <meta name="description" content={site.description} />
+    <link rel="canonical" href={site.address} />
+    {fonts.map((name) => <link rel="preload" href={`/fonts/${name}.woff2`} as="font" type="font/woff2" crossorigin />)}
+    <meta name="color-scheme" content="only light" />
+    <meta name="theme-color" content="#01c6d7" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={site.title} />
+    <meta property="og:description" content={site.description} />
+    <meta property="og:url" content={site.address} />
+    <meta property="og:image" content={`${site.address}social-card.jpg`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Joey's Little House of Cards logo beside a house of playing cards. A green slime monster sticks out its tongue from the roof while a smaller one looks up." />
+    <meta property="og:locale" content="en_CA" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(business)} />
+  </head>
+  <body>
+    <slot />
+    {!__RECORDED_STORE__ && <Analytics />}
+  </body>
+</html>
