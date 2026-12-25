@@ -1,5 +1,5 @@
-import { curve, ease } from './poses';
-import type { clothesline } from './pegs';
+import { curve, ease } from './poses.ts';
+import type { clothesline } from './pegs.ts';
 
 const shake = 780;
 const drop = (t: number) => curve(t, 0, 0, 92, 1, 195, 0.23, 369, -0.46, 565, 0.105, shake, 0);

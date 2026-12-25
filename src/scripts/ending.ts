@@ -1,11 +1,11 @@
-import type { binder } from './binder';
-import { part } from './draw';
-import { departure } from './exit';
-import type { Station } from './player';
-import { ease, type Point } from './poses';
-import type { journey } from './ride';
-import { roof, type Beat } from './roof';
-import { poolInView } from './route';
+import type { binder } from './binder.ts';
+import { part } from './draw.ts';
+import { departure } from './exit.ts';
+import type { Station } from './player.ts';
+import { ease, type Point } from './poses.ts';
+import type { journey } from './ride.ts';
+import { roof, type Beat } from './roof.ts';
+import { poolInView } from './route.ts';
 
 type State = 'book' | 'dive' | Beat | 'sink' | 'return';
 const length = { rise: 404, build: 1100, hold: 740, fall: 816, again: 925 };

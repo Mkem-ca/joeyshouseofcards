@@ -19,7 +19,7 @@ const suits = [
   'M-8 23C-14 45 -53 40 -52 11C-51 -6 -36 -15 -22 -10C-41 -27 -23 -54 0 -54C22 -54 39 -28 21 -10C39 -15 53 -4 52 12C52 39 15 44 7 23Q9 41 23 49H-24Q-11 41 -8 23Z',
 ];
 const tilts = [2.4, -1, -2.7, -3, 1.7, 2.4, 1.85, -1.45, -2.1, -2.45, 1.12, 2.85];
-const phoneTilts = [0.98, -1.06, -0.8, 1.32, 0.86, -0.95, -1.16, .77, 1.03, -1.27, -.68, 1.14];
+const phoneTilts = [0.98, -1.06, -0.8, 1.32, 0.86, -0.95, -1.16, 0.77, 1.03, -1.27, -0.68, 1.14];
 const prints = Astro.props.prints.slice(0, tilts.length);
 
 const lines = [
@@ -59,7 +59,7 @@ function line(i: number, columns: 2 | 3 | 4) {
   const path = narrow
     ? `M-5 ${start} Q195 ${middle + sag} 395 ${end}`
     : `M-16 ${start} Q${half - 16} ${middle + sag} ${right} ${end} L${right + 944} ${end + 944 * (slope - 2 * sag / half)} M-16 ${start} L-960 ${start - 944 * (slope + 2 * sag / half)}`;
-  return { path: i % columns === 0 ? path : null, drop: drop < .5 ? 0 : drop.toFixed(3) };
+  return { path: i % columns === 0 ? path : null, drop: drop < 0.5 ? 0 : drop.toFixed(3) };
 }
 ---
 <section class="prints">

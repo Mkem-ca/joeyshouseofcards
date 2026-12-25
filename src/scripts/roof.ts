@@ -1,6 +1,6 @@
-import { eye, gaze, move, part, pivot, translate } from './draw';
-import { fade, show } from './inking';
-import { curve, ease } from './poses';
+import { eye, gaze, move, part, pivot, translate } from './draw.ts';
+import { fade, show } from './inking.ts';
+import { curve, ease } from './poses.ts';
 
 export type Beat = 'rise' | 'build' | 'hold' | 'fall' | 'flat' | 'again';
 

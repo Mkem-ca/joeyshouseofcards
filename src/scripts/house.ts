@@ -1,13 +1,13 @@
-import { gaze, keepInk, puppeteer } from './draw';
-import { clothesline } from './pegs';
-import { ending } from './ending';
-import { journey } from './ride';
-import { inspection } from './inspection';
-import { sill } from './sill';
-import { binder } from './binder';
-import { programme } from './interval';
-import type { Station } from './player';
-import { approach, channels, ease, idle, jump, raspberry, rest, type Actor, type Point, type Pose } from './poses';
+import { gaze, keepInk, puppeteer } from './draw.ts';
+import { clothesline } from './pegs.ts';
+import { ending } from './ending.ts';
+import { journey } from './ride.ts';
+import { inspection } from './inspection.ts';
+import { sill } from './sill.ts';
+import { binder } from './binder.ts';
+import { programme } from './interval.ts';
+import type { Station } from './player.ts';
+import { approach, channels, ease, idle, jump, raspberry, rest, type Actor, type Point, type Pose } from './poses.ts';
 
 const svg = document.querySelector<SVGSVGElement>('.house')!;
 const house = svg.querySelector<SVGGElement>('#house')!;
@@ -28,7 +28,7 @@ function follow(point: Point, target: Point, elapsed: number, delay: number) {
   const amount = 1 - Math.exp(-elapsed / delay);
   point.x += (target.x - point.x) * amount;
   point.y += (target.y - point.y) * amount;
-  if (Math.hypot(target.x - point.x, target.y - point.y) < .12) {
+  if (Math.hypot(target.x - point.x, target.y - point.y) < 0.12) {
     Object.assign(point, target);
     return false;
   }
@@ -69,7 +69,7 @@ class Monster {
   private start(action: Action, now: number, offset = 0) {
     this.from = this.pose;
     this.carry = { ...this.velocity };
-    this.interrupted = this.action !== 'still' && channels.some(k => this.from[k] !== rest[k]);
+    this.interrupted = this.action !== 'still' && channels.some((k) => this.from[k] !== rest[k]);
     if (!this.previous || now - this.previous > 64) for (const k of channels) this.carry[k] = 0;
     this.action = action;
     this.started = (this.paused || now) - offset;
@@ -193,7 +193,7 @@ const upstairsEyes = gaze('big');
 const big = new Monster('big');
 const little = new Monster('little');
 const pair = [big, little];
-const opening = pair.map(actor => {
+const opening = pair.map((actor) => {
   const body = svg.querySelector<SVGGElement>('#' + actor.name + '-body')!;
   const bounds = body.getBBox();
   const view = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
@@ -209,9 +209,9 @@ const opening = pair.map(actor => {
 const line = clothesline(schedule);
 const pool = sill(schedule);
 const album = binder(schedule);
-const viewing = inspection(line,reduced,schedule,visibility);
-const ride = journey(viewing?.wire,schedule,reduced,album.station,opening,visibility);
-const foot = ending(ride,album,reduced,schedule,visibility);
+const viewing = inspection(line, reduced, schedule, visibility);
+const ride = journey(viewing?.wire, schedule, reduced, album.station, opening, visibility);
+const foot = ending(ride, album, reduced, schedule, visibility);
 const scenes = [opening, line.stations, [ride.station], [pool.station], [album.station], [foot.station]];
 const cast: Station[] = scenes.flat();
 const curtain = programme(scenes, reduced);
@@ -223,13 +223,15 @@ function paint() {
   const now = performance.now();
   if (viewing?.dialog.open) return;
   if (viewing?.wire.paint(now)) schedule();
-  if (foot.tick(now,pointer ?? finger)) schedule();
+  if (foot.tick(now, pointer ?? finger)) schedule();
   for (const station of cast) {
     if (ride.available(station) && station.actor.tick(now)) schedule();
   }
   const seen = pointer ?? finger;
   if (ride.available(opening[0]) && big.visible && upstairsEyes.tick(now, seen)) schedule();
-  if (!ride.available(opening[0]) && !foot.active() && album.station.actor.visible && !document.getElementById('album-big-seat')!.hasAttribute('display') && album.look.tick(now, seen)) schedule();
+  const reading = !ride.available(opening[0]) && !foot.active() && album.station.actor.visible
+    && !document.getElementById('album-big-seat')!.hasAttribute('display');
+  if (reading && album.look.tick(now, seen)) schedule();
 }
 
 function proximity() {
@@ -261,7 +263,7 @@ function leave() {
   proximity();
 }
 
-document.addEventListener('pointermove', event => {
+document.addEventListener('pointermove', (event) => {
   if (reduced.matches || !fine.matches || event.pointerType === 'touch' || !event.isPrimary) return;
   pointer = { x: event.clientX, y: event.clientY };
   proximity();
@@ -296,7 +298,7 @@ window.addEventListener('scroll', () => {
 window.addEventListener('resize', proximity);
 
 let press: { station: Station; x: number; y: number; id: number } | null = null;
-document.addEventListener('pointerdown', event => {
+document.addEventListener('pointerdown', (event) => {
   press = null;
   if (reduced.matches || !event.isPrimary || event.button !== 0 || !(event.target instanceof Element)) return;
   if (event.pointerType === 'touch' && pointer) leave();
@@ -308,13 +310,13 @@ document.addEventListener('pointerdown', event => {
     const center = new DOMPoint(actor.big ? 441 : 522, actor.big ? 271 : 584).matrixTransform(body.getScreenCTM()!);
     return Math.abs(event.clientX - center.x) <= 22 && Math.abs(event.clientY - center.y) <= 22;
   }) : line.hit(target, event.clientX, event.clientY)
-    ?? foot.hit(target,event.clientX,event.clientY)
+    ?? foot.hit(target, event.clientX, event.clientY)
     ?? pool.hit(target, event.clientX, event.clientY)
     ?? (ride.available(album.station) ? album.hit(target, event.clientX, event.clientY) : undefined);
   if (station) press = { station, x: event.clientX, y: event.clientY, id: event.pointerId };
 });
 document.addEventListener('pointercancel', () => { press = null; });
-document.addEventListener('pointerup', event => {
+document.addEventListener('pointerup', (event) => {
   if (press && press.id === event.pointerId && Math.hypot(press.x - event.clientX, press.y - event.clientY) < 9) {
     curtain.tap(press.station, press.x);
   }
@@ -322,32 +324,32 @@ document.addEventListener('pointerup', event => {
 });
 
 const inFrame = new Set<Element>();
-const threshold = .45;
+const threshold = 0.45;
 
 function visibility() {
   for (const { actor } of cast) actor.pause(!actor.visible || document.hidden || !!viewing?.dialog.open);
   if (!big.visible) upstairsEyes.reset();
   if (!album.station.actor.visible) album.look.reset();
-  const onStage = cast.filter(s => inFrame.has(s.view) && ride.available(s) && (s!==foot.station || foot.atRest()));
-  curtain.update(viewing?.dialog.open ? new Set() : new Set(onStage.map(s=>s.view)));
+  const onStage = cast.filter((s) => inFrame.has(s.view) && ride.available(s) && (s !== foot.station || foot.atRest()));
+  curtain.update(viewing?.dialog.open ? new Set() : new Set(onStage.map((s) => s.view)));
 }
 
 ride.begin();
 foot.begin();
-const observer = new IntersectionObserver(entries => {
+const observer = new IntersectionObserver((entries) => {
   for (const entry of entries) {
-    const { actor } = cast.find(station => station.view === entry.target)!;
+    const { actor } = cast.find((station) => station.view === entry.target)!;
     actor.visible = entry.isIntersecting && entry.intersectionRatio > 0;
     if (entry.intersectionRatio >= threshold) inFrame.add(entry.target);
     else inFrame.delete(entry.target);
   }
   visibility();
   if (pointer) proximity();
-}, { threshold: [0, .01, threshold] });
+}, { threshold: [0, 0.01, threshold] });
 for (const { view } of cast) observer.observe(view);
 new IntersectionObserver((entries) => {
-  document.documentElement.classList.toggle('at-the-foot', entries.at(-1)!.intersectionRatio >= .3);
-}, { threshold: .3 }).observe(document.querySelector('.finale')!);
+  document.documentElement.classList.toggle('at-the-foot', entries.at(-1)!.intersectionRatio >= 0.3);
+}, { threshold: 0.3 }).observe(document.querySelector('.finale')!);
 const prints = document.querySelector('.prints');
 if (prints)
   new IntersectionObserver((entries) => {
@@ -363,6 +365,6 @@ reduced.addEventListener('change', () => {
 });
 
 const photos = document.querySelectorAll<HTMLImageElement>('.print img');
-const fetchAll = () => photos.forEach(photo => { photo.loading = 'eager'; });
+const fetchAll = () => photos.forEach((photo) => { photo.loading = 'eager'; });
 if (document.readyState === 'complete') fetchAll();
 else window.addEventListener('load', fetchAll, { once: true });

@@ -1,14 +1,14 @@
-import { ease, type Actor, type Point, type Pose } from './poses';
+import { ease, type Actor, type Point, type Pose } from './poses.ts';
 
-const part = (id: string) => document.getElementById(id)!;
-const move = (el: Element, value: string) => el.setAttribute('transform', value);
-const translate = (x: number, y: number) => 'translate(' + x + ' ' + y + ')';
+export const part = (id: string) => document.getElementById(id)!;
+export const move = (el: Element, value: string) => el.setAttribute('transform', value);
+export const translate = (x: number, y: number) => 'translate(' + x + ' ' + y + ')';
 
-function pivot(el: Element, x: number, y: number, dx: number, dy: number, turn: number, w: number, h: number) {
+export function pivot(el: Element, x: number, y: number, dx: number, dy: number, turn: number, w: number, h: number) {
   move(el, translate(x + dx, y + dy) + ' rotate(' + turn + ') scale(' + w + ' ' + h + ') ' + translate(-x, -y));
 }
 
-function eye(id: string) {
+export function eye(id: string) {
   const pupil = part(id + '-pupil');
   const lid = part(id + '-lid');
   const [outline, edge, shine] = lid.children;
@@ -32,15 +32,15 @@ function eye(id: string) {
     if (close <= 0) return;
     const gap = 1 - Math.min(1, close);
     const line = (dy: number) => {
-      const end = h * (.12 + dy);
-      const mid = h * (-.42 + dy);
-      return 'M' + (-1.16 * w) + ' ' + end + 'Q' + (-.1 * w) + ' ' + mid + ' ' + (1.16 * w) + ' ' + end;
+      const end = h * (0.12 + dy);
+      const mid = h * (-0.42 + dy);
+      return 'M' + (-1.16 * w) + ' ' + end + 'Q' + (-0.1 * w) + ' ' + mid + ' ' + (1.16 * w) + ' ' + end;
     };
     edge.setAttribute('d', line(-1.25 * gap) + 'V' + (-2 * h) + 'H' + (-1.16 * w) + 'Z'
       + line(1.34 * gap) + 'V' + (2 * h) + 'H' + (-1.16 * w) + 'Z');
     if (shine) {
-      shine.setAttribute('opacity', String(ease((close - .55) / .38)));
-      move(shine, translate(0, -gap * h * .8) + ' ' + glint);
+      shine.setAttribute('opacity', String(ease((close - 0.55) / 0.38)));
+      move(shine, translate(0, -gap * h * 0.8) + ' ' + glint);
     }
   };
 }
@@ -53,7 +53,7 @@ export function gaze(name: 'big' | 'album-big' | 'foot-big') {
     const pupil = part(id + '-pupil');
     const white = part(id + '-white').firstElementChild!;
     const dot = pupil.firstElementChild!;
-    const range = (attr: string) => .88 * (Number(white.getAttribute(attr)) - Number(dot.getAttribute(attr)));
+    const range = (attr: string) => 0.88 * (Number(white.getAttribute(attr)) - Number(dot.getAttribute(attr)));
     const w = range('rx'), h = range('ry');
     const offsetX = Number(dot.getAttribute('cx')), offsetY = Number(dot.getAttribute('cy'));
     const initial = pupil.getAttribute('transform')?.match(/translate\(([^ ]+) ([^)]+)\)/);
@@ -70,7 +70,7 @@ export function gaze(name: 'big' | 'album-big' | 'foot-big') {
         if (!previous) { x = homeX; y = homeY; }
         let tx = homeX, ty = homeY;
         const matrix = pointer && socket.getScreenCTM();
-        if (pointer && matrix && Math.abs(matrix.a*matrix.d-matrix.b*matrix.c) > .000001) {
+        if (pointer && matrix && Math.abs(matrix.a * matrix.d - matrix.b * matrix.c) > 0.000001) {
           const target = new DOMPoint(pointer.x, pointer.y).matrixTransform(matrix.inverse());
           const scale = Math.max(1, Math.hypot(target.x / w, target.y / h));
           tx = target.x / scale - offsetX;
@@ -78,7 +78,7 @@ export function gaze(name: 'big' | 'album-big' | 'foot-big') {
         }
         x += (tx - x) * amount;
         y += (ty - y) * amount;
-        if (Math.hypot(tx - x, ty - y) < .08) {
+        if (Math.hypot(tx - x, ty - y) < 0.08) {
           x = tx;
           y = ty;
         }
@@ -112,7 +112,7 @@ export function gaze(name: 'big' | 'album-big' | 'foot-big') {
   };
 }
 
-function bend(el: Element, influence: (x: number, y: number) => { x?: number[]; y?: number[] }) {
+export function bend(el: Element, influence: (x: number, y: number) => { x?: number[]; y?: number[] }) {
   const d = el.getAttribute('d')!;
   const parts = d.split(/(-?\d+(?:\.\d+)?)/);
   const weights: { index: number; base: number; factors: number[] }[] = [];
@@ -136,9 +136,9 @@ export function skin(actor: Actor, prefix = '') {
   const paths = Array.from(part(prefix + actor + '-skin').children);
   if (actor === 'little') {
     const tail = (x: number) => Math.max(0, (x - 568) / 100);
-    const curves = paths.map(path => bend(path, (x, y) => ({
+    const curves = paths.map((path) => bend(path, (x, y) => ({
       x: [0, tail(x)],
-      y: [ease((y - 600) / 65) * (.15 + .85 * Math.cos((x - 544) * .022))],
+      y: [ease((y - 600) / 65) * (0.15 + 0.85 * Math.cos((x - 544) * 0.022))],
     })));
     const freckles = Array.from(part(prefix + 'little-freckles').querySelectorAll('g'), (spot, i) => {
       const base = spot.getAttribute('transform');
@@ -146,14 +146,14 @@ export function skin(actor: Actor, prefix = '') {
     });
     return (p: Pick<Pose, 'width' | 'sag'>) => {
       const fold = -Math.max(0, p.width - 1) * 131 / p.width;
-      curves.forEach(update => update(p.sag, fold));
-      freckles.forEach(update => update(fold));
+      curves.forEach((update) => update(p.sag, fold));
+      freckles.forEach((update) => update(fold));
     };
   }
   const centers = [262, 332, 395, 544];
-  const curves = paths.map(path => bend(path, (x, y) => {
+  const curves = paths.map((path) => bend(path, (x, y) => {
     const low = ease((y - 375) / 52);
-    return { y: [low, ...centers.map(cx => low * ease(1 - Math.abs(x - cx) / 42) * .07)] };
+    return { y: [low, ...centers.map((cx) => low * ease(1 - Math.abs(x - cx) / 42) * 0.07)] };
   }));
   const drops = centers.map((_, i) => {
     const bead = part(prefix + 'big-drip-' + (i + 1));
@@ -163,12 +163,12 @@ export function skin(actor: Actor, prefix = '') {
     const low = ease((Number(spot.getAttribute('cy')) - 375) / 52);
     return (sag: number, length: number) => {
       move(bead, translate(0, sag + length) + ' ' + placement);
-      move(spot, translate(0, low * (sag + length * .07)) + ' ' + glint);
+      move(spot, translate(0, low * (sag + length * 0.07)) + ' ' + glint);
     };
   });
   return (p: Pick<Pose, 'sag' | 'drop1' | 'drop2' | 'drop3' | 'drop4'>) => {
     const lengths = [p.drop1, p.drop2, p.drop3, p.drop4];
-    curves.forEach(update => update(p.sag, ...lengths));
+    curves.forEach((update) => update(p.sag, ...lengths));
     drops.forEach((update, i) => update(p.sag, lengths[i]));
   };
 }
@@ -177,10 +177,10 @@ export function tongue(prefix = '') {
   const tongue = part(prefix + 'big-tongue');
   const point = tongue.querySelector('ellipse')!;
   const arch = (y: number) => Math.sin(Math.PI * Math.max(0, Math.min(1, (y - 357) / 152)));
-  const paths = Array.from(tongue.querySelectorAll('path'), path => bend(path, (_, y) => ({ x: [arch(y)] })));
+  const paths = Array.from(tongue.querySelectorAll('path'), (path) => bend(path, (_, y) => ({ x: [arch(y)] })));
   return (p: Pick<Pose, 'swing' | 'breadth' | 'length' | 'curl'>) => {
     pivot(tongue, 448, 357, 0, 0, p.swing, p.breadth, p.length);
-    paths.forEach(update => update(p.curl));
+    paths.forEach((update) => update(p.curl));
     move(point, translate(arch(435) * p.curl, 0));
   };
 }
@@ -214,11 +214,9 @@ export function puppeteer(actor: Actor, look?: ReturnType<typeof gaze>) {
   };
 }
 
-export { part, move, translate, pivot, eye, bend };
-
 export function keepInk(house: SVGSVGElement, selector = '#big-body [stroke-width], #little-body [stroke-width]', factor = 1) {
   const ink = house.querySelectorAll<SVGGeometryElement>(selector);
-  const widths = Array.from(ink, path => {
+  const widths = Array.from(ink, (path) => {
     let width = Number(path.getAttribute('stroke-width')) * factor;
     for (let group = path.parentElement; group && !group.id.endsWith('-body'); group = group.parentElement) {
       const factor = group.getAttribute('transform')?.match(/scale\(([\d.]+)\)/);

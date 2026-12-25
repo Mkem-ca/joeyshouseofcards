@@ -12,7 +12,7 @@ export function recordedPrints(count: number): Display {
   const prints = chosen.map((listing) => {
     const [width, height] = (sizes as Record<string, number[]>)[listing.id];
     const src = `/recorded/${listing.id}.jpg`;
-    const srcset = `${src} ${width * .75}w, /recorded/large/${listing.id}.webp ${width}w`;
+    const srcset = `${src} ${width * 0.75}w, /recorded/large/${listing.id}.webp ${width}w`;
     return { ...tidy(listing), width, height, src, srcset };
   });
   return { prints, total, from: lowestPrice(listings, total), feedback };

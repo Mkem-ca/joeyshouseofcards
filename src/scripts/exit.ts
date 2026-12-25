@@ -1,7 +1,7 @@
-import { move, part, translate } from './draw';
-import { show, fade } from './inking';
-import { curve, ease } from './poses';
-import type { binder } from './binder';
+import { move, part, translate } from './draw.ts';
+import { show, fade } from './inking.ts';
+import { curve, ease } from './poses.ts';
+import type { binder } from './binder.ts';
 
 export function departure(album: ReturnType<typeof binder>) {
   const big = part('album-big-seat'),
