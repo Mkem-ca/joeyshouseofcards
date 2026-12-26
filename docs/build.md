@@ -14,7 +14,7 @@ One page, made with Astro 7, for Vercel. Unknown addresses get `src/pages/404.as
 | What moves, and when | `src/scripts/`, see [motion.md](motion.md) |
 | Where the cards come from | `src/lib/`, see [listings.md](listings.md) |
 | The check that builds the site and draws the page | `tests/built/page.test.ts`, started by `npm run test:page` |
-| The daily look at the live site | `.github/workflows/cards.yml`, `tests/live/cards.ts`, see [listings.md](listings.md#when-the-cards-stop-coming) |
+| The look at the live site, daily and after each deploy | `.github/workflows/cards.yml`, `tests/live/cards.ts`, see [listings.md](listings.md#when-the-cards-stop-coming) |
 | Recorded listings and photos, for building and testing without the internet | `tests/recorded/`, read by `src/lib/recorded.ts` |
 
 ## Drawings
@@ -104,7 +104,7 @@ The letters are the ones after `unicode-range` in `page.css`, without the spaces
 | The photos of the cards | A year | A year, also after a deploy |
 | `favicon.ico`, `robots.txt`, `sitemap.xml`, `404.html` | Vercel's default, because their names can't change | Until the next deploy |
 
-The first visit after a deploy waits two to four seconds, because the page doesn't exist yet. Open it once yourself after each one.
+The first visit after a deploy waits two to four seconds, because the page doesn't exist yet. GitHub makes that visit, see [listings.md](listings.md#when-the-cards-stop-coming). Until the repository knows the address, open the page once yourself after each deploy.
 
 To check on the live site: `curl -sI https://joeyshouseofcards.com/brand/logo.svg | grep -iE "^(age|cache-control)"` should show `max-age=31536000, immutable`.
 
