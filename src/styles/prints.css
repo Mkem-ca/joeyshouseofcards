@@ -200,6 +200,7 @@
   padding-right: calc(34 * var(--unit));
   font: 400 max(21px, 30 * var(--unit))/1 var(--display);
   margin-top: calc(21 * var(--unit));
+  overflow-wrap: normal;
 }
 
 .drip {
@@ -295,7 +296,7 @@
     margin-top: calc(13.833 * var(--unit));
   }
 
-  .print strong.long { font-size: clamp(16px, 19.5 * var(--unit), 30px); }
+  .print strong.long { font-size: clamp(min(16px, 29 * var(--unit)), 19.5 * var(--unit), 30px); }
 
   .drip {
     top: calc(100% - 15.7 * var(--unit));
