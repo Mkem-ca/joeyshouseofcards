@@ -1,6 +1,6 @@
-import { bend, eye, keepInk, part, pivot } from './draw';
-import { curve, ease, type Point } from './poses';
-import { Player, type Station } from './player';
+import { bend, eye, keepInk, part, pivot } from './draw.ts';
+import { curve, ease, type Point } from './poses.ts';
+import { Player, type Station } from './player.ts';
 
 const rest = {
   lx: 0, ly: 0, rx: 0, ry: 0, left: 0, right: 0,
@@ -31,8 +31,8 @@ function peg(svg: SVGSVGElement, schedule: () => void, inward: () => number) {
   function draw(p: typeof rest) {
     pivot(body, 0, 4, 0, p.sink, p.angle, p.width, p.height);
     pivot(lever, -2, -29, 0, 0, p.lever, 1, 1);
-    back(Math.max(0, p.lever) * .56, Math.min(0, p.jaw - 1) * 19);
-    pivot(spring, 0, -32, 0, p.spring, -p.lever * .15, 1, 1 - .12 * p.spring);
+    back(Math.max(0, p.lever) * 0.56, Math.min(0, p.jaw - 1) * 19);
+    pivot(spring, 0, -32, 0, p.spring, -p.lever * 0.15, 1, 1 - 0.12 * p.spring);
     pivot(mouth, 0, 0, 0, p.lift, 0, p.mouth, p.jaw);
     left(p.lx, p.ly, p.left);
     right(p.rx, p.ry, p.right);
@@ -45,21 +45,21 @@ function peg(svg: SVGSVGElement, schedule: () => void, inward: () => number) {
     const pose = look(1, side * 3.5, 5);
     draw({ ...pose, angle, lever: pull, left: blink, right: blink, jaw, snap, flash: 1.25 });
     open.setAttribute('opacity', gap ? '1' : '0');
-    pivot(open, 0, 0, 0, 0, 0, 1, .45 + gap * .55);
+    pivot(open, 0, 0, 0, 0, 0, 1, 0.45 + gap * 0.55);
   }
 
   function look(amount: number, x: number, y: number) {
     return {
       ...still,
-      lx: (x + .8 - l.x) * amount, ly: (y - l.y) * amount,
-      rx: (x - .8 - r.x) * amount, ry: (y - r.y) * amount,
+      lx: (x + 0.8 - l.x) * amount, ly: (y - l.y) * amount,
+      rx: (x - 0.8 - r.x) * amount, ry: (y - r.y) * amount,
     };
   }
 
   function wink(side: number, echo: boolean) {
-    actor.play('idle', 720, t => {
+    actor.play('idle', 720, (t) => {
       const gaze = echo ? curve(t, 181, 0, 262, 1, 508, 1, 720, 0) : curve(t, 0, 0, 74, 1, 294, 1, 435, 0);
-      const p = look(gaze, side * 4, curve(t, 85, 1.3, 272, .65, 435, 1.17));
+      const p = look(gaze, side * 4, curve(t, 85, 1.3, 272, 0.65, 435, 1.17));
       const lid = curve(t - (echo ? 307 : 0), 73, 0, 128, 1, 164, 1, 224, 0);
       if (side > 0) p.right = lid;
       else p.left = lid;
@@ -70,25 +70,25 @@ function peg(svg: SVGSVGElement, schedule: () => void, inward: () => number) {
   let answering = false;
   function bite(side: number, echo: boolean) {
     answering = echo;
-    actor.play('tap', 650, time => {
+    actor.play('tap', 650, (time) => {
       const t = time - (echo ? 154 : 0);
-      const cock = curve(t, 58, 0, 134, 1, 154, .93, 218, 0);
-      const snap = curve(t, 157, 0, 218, 1, 230, .98, 292, 0);
+      const cock = curve(t, 58, 0, 134, 1, 154, 0.93, 218, 0);
+      const snap = curve(t, 157, 0, 218, 1, 230, 0.98, 292, 0);
       const rebound = curve(t, 228, 0, 370, 1, echo ? 496 : 650, 0);
       const watch = curve(t, 0, 0, 61, 1, 149, 1, 212, 0);
       const p = look(watch + rebound, side * (rebound ? 4 : 2.2), echo || rebound ? -1.3 : 5);
       p.angle = side * (echo ? -5 * cock + 6 * snap - 1.7 * rebound : -8 * cock + 5 * snap - 3 * rebound);
       p.sink = -2 * cock + snap;
-      p.width = 1 + .02 * cock + (echo ? .09 : .11) * snap - .05 * rebound;
-      p.height = 1 - .02 * cock - (echo ? .11 : .14) * snap + .04 * rebound;
+      p.width = 1 + 0.02 * cock + (echo ? 0.09 : 0.11) * snap - 0.05 * rebound;
+      p.height = 1 - 0.02 * cock - (echo ? 0.11 : 0.14) * snap + 0.04 * rebound;
       p.lever = side * curve(t, echo ? 12 : 53, 0, echo ? 64 : 134, echo ? -15 : -18, 205, 0, 240, 4, 322, -1.7, 411, 0);
-      p.spring = curve(t, 80, 0, 153, -.8, 225, 1.6, 283, -.54, 376, 0);
-      p.jaw = 1 + (echo ? .15 : .29) * cock - (echo ? .35 : .36) * snap;
-      p.mouth = 1 - .05 * snap;
+      p.spring = curve(t, 80, 0, 153, -0.8, 225, 1.6, 283, -0.54, 376, 0);
+      p.jaw = 1 + (echo ? 0.15 : 0.29) * cock - (echo ? 0.35 : 0.36) * snap;
+      p.mouth = 1 - 0.05 * snap;
       p.lift = -2 * cock;
       p.left = p.right = curve(t, 160, 0, 211, 1, 244, 1, 296, 0);
       p.snap = curve(t, 10, still.snap, 110, 0, 190, 0, 218, 1, 249, 1, 298, 0, 390, 0, echo ? 496 : 635, still.snap);
-      p.flash = curve(t, 179, 1, 199, .91, 230, 1.19, 302, 1);
+      p.flash = curve(t, 179, 1, 199, 0.91, 230, 1.19, 302, 1);
       return p;
     });
   }
@@ -100,7 +100,7 @@ function peg(svg: SVGSVGElement, schedule: () => void, inward: () => number) {
       const p = look(ease(t / 60), side * 4, 4.4);
       p.angle = side * curve(t, 60, 0, 116, 2, 206, 10, 320, 6);
       p.lever = side * curve(t, 60, 0, 116, -7, 206, -12, 320, -6);
-      p.jaw = curve(t, 60, 1, 116, .69, 206, 1.18, 320, 1);
+      p.jaw = curve(t, 60, 1, 116, 0.69, 206, 1.18, 320, 1);
       p.snap = 0;
       return p;
     }
@@ -120,9 +120,11 @@ function peg(svg: SVGSVGElement, schedule: () => void, inward: () => number) {
   const actor = new Player(schedule, still, draw, near, 328, 135);
   const center = () => {
     const box = svg.getBoundingClientRect();
-    return { x: box.left + box.width / 2, y: box.top + box.width * .8, scale: box.width / 100 };
+    return { x: box.left + box.width / 2, y: box.top + box.width * 0.8, scale: box.width / 100 };
   };
-  return { actor, grip, hint: (side: number) => { paperSide = side; }, view: svg, center, wink, bite, pending: () => answering && actor.action === 'tap' && actor.elapsed < 372 };
+  const hint = (side: number) => { paperSide = side; };
+  const pending = () => answering && actor.action === 'tap' && actor.elapsed < 372;
+  return { actor, grip, hint, view: svg, center, wink, bite, pending };
 }
 
 export function clothesline(schedule: () => void) {
@@ -143,7 +145,7 @@ export function clothesline(schedule: () => void) {
     const count = columns();
     const first = i - i % count;
     const end = Math.min(pegs.length, first + count) - 1;
-    const right = pointer === undefined ? Math.random() > .5 : pointer >= pegs[i].center().x;
+    const right = pointer === undefined ? Math.random() > 0.5 : pointer >= pegs[i].center().x;
     const side = i === first ? 1 : i === end || !right ? -1 : 1;
     return { side, other: end === first ? undefined : pegs[i + side] };
   }
@@ -169,7 +171,7 @@ export function clothesline(schedule: () => void) {
 
   function aim(pointer: Point | null) {
     pointerX = pointer?.x;
-    const i = hint >= 0 || !pointer ? -1 : pegs.findIndex(peg => {
+    const i = hint >= 0 || !pointer ? -1 : pegs.findIndex((peg) => {
       if (!peg.actor.visible) return false;
       const { x, y, scale } = peg.center();
       const dx = Math.max(0, Math.abs(pointer.x - x) - 20 * scale);
@@ -180,7 +182,7 @@ export function clothesline(schedule: () => void) {
     pegs.forEach((peg, index) => {
       peg.hint(index === hint ? direction : 0);
       if (index === hint) {
-        peg.actor.aim({ x: direction*28, y: 22 });
+        peg.actor.aim({ x: direction * 28, y: 22 });
       } else if (pointer && (index === i || peg === peer) && peg.actor.visible) {
         const { x, y, scale } = peg.center();
         peg.actor.aim({ x: (pointer.x - x) / scale, y: (pointer.y - y) / scale }, peg === peer);
@@ -192,7 +194,7 @@ export function clothesline(schedule: () => void) {
   }
 
   function hit(target: Element, x: number, y: number) {
-    const i = pegs.findIndex(peg => {
+    const i = pegs.findIndex((peg) => {
       if (peg.view.contains(target)) return true;
       if (!peg.actor.visible) return false;
       const center = peg.center();

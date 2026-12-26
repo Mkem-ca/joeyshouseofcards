@@ -1,4 +1,4 @@
-import { curve, ease } from './poses';
+import { curve, ease } from './poses.ts';
 
 export function displayCase(dialog: HTMLDialogElement) {
   const find = <T extends HTMLElement = HTMLElement>(selector: string) => dialog.querySelector<T>(selector)!;

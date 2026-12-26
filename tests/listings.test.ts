@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { highestPriced, lowestPrice } from '../src/lib/feed.ts';
-import { fetchListings } from '../src/lib/listings.ts';
+import { highestPriced, lowestPrice } from '../src/lib/listing.ts';
 import { withPhotos } from '../src/lib/photos.ts';
 import { remember } from '../src/lib/remember.ts';
+import { fetchListings } from '../src/lib/sources.ts';
 
 const recorded = (name: string) => readFileSync(new URL(`./recorded/${name}`, import.meta.url), 'utf8');
-const store = recorded('ebay-api-2026-12-25.json');
-const feed = recorded('feed-2026-12-24.txt');
+const store = recorded('ebay-2026-12-25.json');
+const feed = recorded('auction-nudge-2026-12-24.txt');
 const key = { id: 'id', secret: 'secret' };
 const refused = () => new Response('', { status: 503 });
 

@@ -24,16 +24,17 @@ The website of a small Canadian shop for sports cards and comics, https://joeysh
 - `src/data/site.ts`: every word and link on the page. `wide` and `narrow` beside a text say after how many words a line breaks, on a computer and on a phone. After a changed sentence, count again or leave them out. The buttons have fixed widths in `src/styles/page.css`, measured for their present words. After a new word, look at the gap before the arrow at 390, 800 and 1440 pixels
 - `src/pages/index.astro`, `src/layouts/Page.astro`, `src/components/`: the page
 - `src/styles/`: `page.css`, `prints.css` (the cards on the line), `inspection.css` (a card up close)
-- `src/art/`: the drawings of the page. `src/scripts/`: how they move
+- `src/art/`: the drawings of the page. `src/scripts/`: how they move, started by `page.ts`
 - `src/lib/`: where the cards come from
 - `public/`: files that are served as they are
+- `tests/`: `npm test` runs the files at the top. `built/` needs a finished build, `live/` is the daily look at the real site, and `recorded/` holds the shop's listings and photos of 24 and 25 December 2026
 - `brand/`: logo, artwork, fonts and colours for use outside the page. The site doesn't load anything from it
 
 ## Rules
 
 - The logo, Big and Little, all other drawings and the colours are final. Don't redraw, regenerate or restyle them. If a task needs that, stop and ask.
 - Never invent a price, a number, a review or a claim. Cards appear only in the shop's own photos.
-- Browsers keep `public/fonts`, `public/brand` and `public/social-card.jpg` for a year. A changed file needs a new name. Change it everywhere in `src/`, because some files are named twice, and put it with its checksum into `tests/recorded/kept-for-a-year.json`. `npm test` and `npm run test:page` fail until both are done.
+- Browsers keep `public/fonts`, `public/brand` and `public/social-card.jpg` for a year. A changed file needs a new name. Change it everywhere in `src/`, because some files are named twice, and put it with its checksum into `tests/kept-for-a-year.json`. `npm test` and `npm run test:page` fail until both are done.
 - Keys belong in `.env` or in Vercel's settings. Never commit, print or log them, and never send them to the browser. The page has to work without them.
 - In a scroll or animation frame, read sizes first and write after. Move elements only with `transform` and `opacity`. Only the outlines of the monsters and the lines are redrawn, by `draw.ts`, `inking.ts`, `wire.ts` and `inspection.ts`.
 - Everything works with a mouse, by touch and with a keyboard, and stands still for people who prefer reduced motion.

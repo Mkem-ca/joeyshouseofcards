@@ -1,5 +1,5 @@
-import { curve } from './poses';
-import type { rigging } from './wire';
+import { curve } from './poses.ts';
+import type { rigging } from './wire.ts';
 
 export type Shape = 'sit' | 'skid' | 'roll' | 'hang';
 type Waypoint = {

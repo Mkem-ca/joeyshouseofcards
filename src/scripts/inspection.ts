@@ -1,6 +1,6 @@
-import { curve, ease } from './poses';
-import { displayCase } from './sleeve';
-import { rigging, type Line } from './wire';
+import { curve, ease } from './poses.ts';
+import { displayCase } from './sleeve.ts';
+import { rigging, type Line } from './wire.ts';
 
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const plain = (e: MouseEvent) => !e.button && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey;

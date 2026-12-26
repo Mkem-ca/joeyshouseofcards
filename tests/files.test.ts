@@ -21,8 +21,8 @@ test('a file that browsers keep for a year gets a new name when it changes, and 
     .sort();
   assert.deepEqual(
     Object.fromEntries(files.map((name) => [name, createHash('sha256').update(read(`public/${name}`)).digest('hex')])),
-    JSON.parse(String(read('tests/recorded/kept-for-a-year.json'))),
-    'Give a changed file a new name, and put that name with its checksum into tests/recorded/kept-for-a-year.json',
+    JSON.parse(String(read('tests/kept-for-a-year.json'))),
+    'Give a changed file a new name, and put that name with its checksum into tests/kept-for-a-year.json',
   );
   const code = list('src')
     .filter((name) => /\.(astro|css|ts)$/.test(name))
@@ -35,6 +35,6 @@ test('Vercel gets every file the site is made of', () => {
   const root = fileURLToPath(new URL('../', import.meta.url));
   const git = (args: string[], input = '') => spawnSync('git', args, { cwd: root, input, encoding: 'utf8' }).stdout;
   const files = git(['ls-files', '-co', '--exclude-standard', 'src', 'public', 'tests/recorded']);
-  assert.match(files, /^src\/scripts\/house\.ts$/m);
+  assert.match(files, /^src\/scripts\/page\.ts$/m);
   assert.equal(git(['-c', `core.excludesFile=${root}.vercelignore`, 'check-ignore', '--no-index', '--stdin'], files), '');
 });

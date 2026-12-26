@@ -189,7 +189,14 @@ html.inspecting body { width: min(100%, 100vw - var(--gutter)); }
   bottom: calc(33 * var(--s) + max(2.4rem, 51 * var(--s)));
 }
 .caption.cramped .inverted { display: none; }
-.caption.cramped .button { min-width: 0; white-space: normal; text-align: center; height: auto; min-height: max(44px, 2.5em); padding-block: .4em; }
+.caption.cramped .button {
+  min-width: 0;
+  white-space: normal;
+  text-align: center;
+  height: auto;
+  min-height: max(44px, 2.5em);
+  padding-block: .4em;
+}
 .caption.cramped i { white-space: normal; }
 
 .rails {
@@ -225,10 +232,13 @@ html.inspecting body { width: min(100%, 100vw - var(--gutter)); }
   cursor: pointer;
 }
 .put-back svg { width: 100%; }
-.stacked .put-back { top: max(12px, 18 * var(--s), env(safe-area-inset-top)); right: max(12px, 15 * var(--s), env(safe-area-inset-right)); }
+.stacked .put-back {
+  top: max(12px, 18 * var(--s), env(safe-area-inset-top));
+  right: max(12px, 15 * var(--s), env(safe-area-inset-right));
+}
 .stacked .put-back svg { width: 94.5%; margin: auto; }
 @media (hover: hover) { .put-back:hover g circle { fill: var(--lime); } }
-.put-back:active g { transform: translate(2px,4px); }
+.put-back:active g { transform: translate(2px, 4px); }
 .inspection :focus-visible { outline: 3px solid var(--paper); outline-offset: 8px; }
 .inspection .button:focus-visible { outline-color: var(--ink); outline-offset: 6px; box-shadow: none; }
 .inspection.pointer-take .button:focus { outline: none; box-shadow: none; }

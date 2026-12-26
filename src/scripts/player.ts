@@ -1,4 +1,4 @@
-import { ease, type Point } from './poses';
+import { ease, type Point } from './poses.ts';
 
 export function local(svg: SVGSVGElement, point: Point) {
   const matrix = svg.getScreenCTM()!;
@@ -133,7 +133,7 @@ export class Player<P extends Pose> implements Actor {
         const amount = 1 - Math.exp(-Math.min(36, dt) / (point === this.eyes ? 23 : 57));
         point.x += (this.target.x - point.x) * amount;
         point.y += (this.target.y - point.y) * amount;
-        if (Math.hypot(this.target.x - point.x, this.target.y - point.y) < .08) Object.assign(point, this.target);
+        if (Math.hypot(this.target.x - point.x, this.target.y - point.y) < 0.08) Object.assign(point, this.target);
         else moving = true;
       }
     }

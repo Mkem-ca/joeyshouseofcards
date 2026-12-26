@@ -4,6 +4,8 @@ export const site = {
   title: "Joey's Little House of Cards | Sports Cards and Comics",
   description:
     'Sports cards, comics and collectables from a dad who shares the hobby with his daughter. Shop on eBay, priced in Canadian dollars, or follow on Instagram.',
+  picture:
+    "Joey's Little House of Cards logo beside a house of playing cards. A green slime monster sticks out its tongue from the roof while a smaller one looks up.",
   address: 'https://joeyshouseofcards.com/',
 };
 

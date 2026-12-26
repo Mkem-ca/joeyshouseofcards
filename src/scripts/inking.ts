@@ -1,4 +1,4 @@
-import { part } from './draw';
+import { part } from './draw.ts';
 
 const number = /-?\d+(?:\.\d+)?/g;
 

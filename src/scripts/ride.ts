@@ -1,9 +1,9 @@
-import { eye, move, part, pivot, translate } from './draw';
-import { outlines, show } from './inking';
-import { curve, ease } from './poses';
-import { Player, type Station } from './player';
-import { route, type Shape } from './route';
-import type { rigging } from './wire';
+import { eye, move, part, pivot, translate } from './draw.ts';
+import { outlines, show } from './inking.ts';
+import { curve, ease } from './poses.ts';
+import { Player, type Station } from './player.ts';
+import { route, type Shape } from './route.ts';
+import type { rigging } from './wire.ts';
 
 const forms: Shape[] = ['skid', 'sit', 'roll', 'hang'];
 const resting = { left: 0, right: 0, look: 0, puff: 0, bead: 0, bob: 0, tip: 0 };

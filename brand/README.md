@@ -35,8 +35,6 @@ A single file: `https://raw.githubusercontent.com/Mkem-ca/joeyshouseofcards/main
 
 Without git: open a file on GitHub and press the download arrow, or take everything with Code, then Download ZIP.
 
-If GitHub answers "not found", the repository is private and you need access first.
-
 ## Name
 
 Always **Joey's Little House of Cards**, with the apostrophe. The website is joeyshouseofcards.com, Instagram is @joeyslittlehouseofcards and the eBay store is joeys_little_house_of_cards.

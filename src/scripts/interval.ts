@@ -1,10 +1,10 @@
-import type { Station } from './player';
+import type { Station } from './player.ts';
 
 const first = 1500;
 const interval = 4000;
 
 export function programme(groups: Station[][], reduced: MediaQueryList) {
-  const scenes = groups.map(members => ({ members, index: 0, quiet: false }));
+  const scenes = groups.map((members) => ({ members, index: 0, quiet: false }));
   const cast = groups.flat();
   let visible: Station[] = [];
   let next = scenes[0];
@@ -14,7 +14,7 @@ export function programme(groups: Station[][], reduced: MediaQueryList) {
     const index = scenes.indexOf(next);
     for (let offset = 1; offset <= scenes.length; offset++) {
       const scene = scenes[(index + offset) % scenes.length];
-      if (scene.members.some(member => visible.includes(member))) {
+      if (scene.members.some((member) => visible.includes(member))) {
         next = scene;
         return;
       }
@@ -44,19 +44,19 @@ export function programme(groups: Station[][], reduced: MediaQueryList) {
 
   function update(inFrame: Set<Element>) {
     const before = visible;
-    visible = reduced.matches || document.hidden ? [] : cast.filter(member => inFrame.has(member.view));
+    visible = reduced.matches || document.hidden ? [] : cast.filter((member) => inFrame.has(member.view));
     if (!visible.length) {
       clearTimeout(timer);
       return;
     }
-    const entered = scenes.filter(scene => scene.members.some(m => visible.includes(m))
-      && !scene.members.some(m => before.includes(m) && visible.includes(m)));
+    const entered = scenes.filter((scene) => scene.members.some((m) => visible.includes(m))
+      && !scene.members.some((m) => before.includes(m) && visible.includes(m)));
     for (const scene of entered) {
       scene.index = 0;
       scene.quiet = false;
     }
-    if (!entered.length && next.members.some(m => visible.includes(m))) return;
-    next = entered[0] ?? scenes.find(scene => scene.members.some(m => visible.includes(m)))!;
+    if (!entered.length && next.members.some((m) => visible.includes(m))) return;
+    next = entered[0] ?? scenes.find((scene) => scene.members.some((m) => visible.includes(m)))!;
     clearTimeout(timer);
     timer = window.setTimeout(() => {
       beat();
@@ -67,7 +67,7 @@ export function programme(groups: Station[][], reduced: MediaQueryList) {
   function tap(station: Station, x: number) {
     clearTimeout(timer);
     station.tap(x);
-    const scene = scenes.find(s => s.members.includes(station))!;
+    const scene = scenes.find((s) => s.members.includes(station))!;
     scene.index = (scene.members.indexOf(station) + 1) % scene.members.length;
     scene.quiet = scene !== scenes[0] || scene.index === 0;
     next = scene;
