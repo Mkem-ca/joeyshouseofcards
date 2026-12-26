@@ -27,7 +27,7 @@ The website of a small Canadian shop for sports cards and comics, https://joeysh
 - `src/art/`: the drawings of the page. `src/scripts/`: how they move, started by `page.ts`
 - `src/lib/`: where the cards come from
 - `public/`: files that are served as they are
-- `tests/`: `npm test` runs the files at the top. `built/` needs a finished build, `live/` is the daily look at the real site, and `recorded/` holds the shop's listings and photos of 24 and 25 December 2026
+- `tests/`: `npm test` runs the files at the top. `built/` needs a finished build, `live/` is the look at the real site, daily and after each deploy, and `recorded/` holds the shop's listings and photos of 24 and 25 December 2026
 - `brand/`: logo, artwork, fonts and colours for use outside the page. The site doesn't load anything from it
 
 ## Rules

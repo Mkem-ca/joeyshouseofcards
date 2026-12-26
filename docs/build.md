@@ -70,7 +70,7 @@ The letters are the ones after `unicode-range` in `page.css`, without the spaces
 | `headers` in `vercel.json` and `tests/files.test.ts` | See "What is kept for how long". A changed file needs a new name, and the test fails without one |
 | Each font in two files, split by `unicode-range` in `page.css` | See [Fonts](#fonts) |
 | `Almost Barlow` and `Almost Lilita` in `page.css` | Until the real letters arrive, the browser shows Arial at the same width and height. The text neither wraps differently nor jumps when they take over |
-| `preload` in `Page.astro`, styles inside the page (`inlineStylesheets`) | Letters and styles start to load with the first bytes. On a slow phone the real letters came after 2.6 seconds, now after 0.7 |
+| `preload` in `Page.astro`, styles inside the page (`inlineStylesheets`) | Letters and styles start to load with the first bytes. On a slow phone the real letters came after 2.6 seconds, now after 0.6 |
 | The last lines of `page.ts` | The photos wait until letters and script have had their turn (`loading="lazy"`), then all twelve load at once, so none is missing after a quick scroll |
 | `passthroughImageService` in `astro.config.mjs` | The page itself converts no pictures. Vercel does it outside, see [listings.md](listings.md#photos). Without this line the page's function carried a 19 MB image converter |
 | The slashes in `.vercelignore` | `/brand` keeps only the folder at the top away from Vercel. Without the slash the line also takes `public/brand`, and the logo is missing on the site. `tests/files.test.ts` watches this |
@@ -112,18 +112,18 @@ To check on the live site: `curl -sI https://joeyshouseofcards.com/brand/logo.sv
 
 ## Speed
 
-Measured on 25 December 2026 with live cards, compressed and over HTTP/2. A change shouldn't make any of these clearly worse.
+Measured on 25 December 2026 over HTTP/2, compressed, with a local stand-in for Vercel that sends the photos as AVIF. A change shouldn't make any of these clearly worse.
 
 | On a slow phone (slow 4G, processor slowed down four times) | Milliseconds after the first byte |
 | --- | --- |
-| First view | 272 |
-| The real letters | 709 |
-| The script: monsters move, cards come up close | 1,553 |
-| First photo | 1,860 |
-| All twelve photos | 3,771 |
+| First view | 251 |
+| The real letters | 550 |
+| First photo | 986 |
+| The script: monsters move, cards come up close | 1,167 |
+| All twelve photos | 2,148 |
 
 Links work from the first view on, because they need no script.
 
-- **Lighthouse:** 100 in every category on a computer. On a phone 100 for access, best practices and search, and 96 for speed.
-- **Weight:** 122 KB for the page with letters, logo and script. The twelve photos come on top, 570 to 840 KB on a phone.
+- **Lighthouse**, before the photos came from Vercel: 100 in every category on a computer. On a phone 100 for access, best practices and search, and 96 for speed.
+- **Weight:** 114 KB for the page with letters, logo and script. The twelve photos come on top, 220 to 290 KB on a phone.
 - **Work per frame:** the goal is under 5 ms. On a computer nine of ten frames need less than 3.
