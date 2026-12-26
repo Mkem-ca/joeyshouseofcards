@@ -150,6 +150,6 @@ The name, the logo and the artwork belong to Joey's Little House of Cards. All r
 
 - **Work for the shop:** if you make something that the shop asked for, use everything here.
 - **Everybody:** you may show the unchanged logo to write about the shop or to link to it.
-- **Anything else** needs written permission: info@mkem.ca.
+- **Anything else** needs written permission: mikey@mkem.ca.
 
 The full text is in [`LICENSE-CONTENT.md`](../LICENSE-CONTENT.md). The fonts have their own free licences.

@@ -30,4 +30,4 @@ Then open http://localhost:4330. You need Node 24 or newer, and no key.
 
 The code is under the [MIT licence](LICENSE). The name, logo, characters, artwork, photographs and website texts are not open source: all rights reserved, see [`LICENSE-CONTENT.md`](LICENSE-CONTENT.md).
 
-MKEM builds and looks after this website for the shop, and answers questions about the code and the artwork: info@mkem.ca.
+MKEM builds and looks after this website for the shop, and answers questions about the code and the artwork: mikey@mkem.ca.

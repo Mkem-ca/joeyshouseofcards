@@ -27,7 +27,7 @@ You find them mainly in `brand/`, `public/brand/`, `public/social-card-2.jpg`, `
 
 If you reuse the code for your own site, take the artwork, the photographs, the texts and the name out first.
 
-Write to info@mkem.ca for permission.
+Write to mikey@mkem.ca for permission.
 
 ## What belongs to others
 

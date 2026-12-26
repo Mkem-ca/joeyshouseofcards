@@ -36,4 +36,4 @@ The site is then at http://localhost:4330, with the shop's real cards. You don't
 
 ## Something is broken
 
-Open an issue with the page's address, your device and browser, and what you expected. If it's about security, don't open an issue. Write to info@mkem.ca.
+Open an issue with the page's address, your device and browser, and what you expected. If it's about security, don't open an issue. Write to mikey@mkem.ca.
