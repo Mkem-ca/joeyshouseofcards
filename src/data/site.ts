@@ -31,7 +31,7 @@ export const hero = {
   },
   store: { label: 'Visit eBay Store', href: links.store },
   instagram: { label: 'Follow on Instagram', href: links.instagram },
-  feedback: (rating: string) => `${Number(rating)}% positive feedback on eBay`,
+  feedback: 'positive feedback on\u00a0eBay',
 };
 
 export const grabs = {

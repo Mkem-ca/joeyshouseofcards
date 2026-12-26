@@ -36,8 +36,8 @@
   <ellipse cx="136.03" cy="683.12" rx="2.16" ry="2.16" fill="#FFF9E6"/>
 </g>
 <g id="sill-bubble-2">
-  <ellipse cx="117" cy="662" rx="5" ry="5" fill="#70ED28" stroke="#14223B" stroke-width="2"/>
-  <ellipse cx="115.35" cy="660.4" rx="1.2" ry="1.2" fill="#FFF9E6"/>
+  <ellipse cx="170" cy="677" rx="5" ry="5" fill="#70ED28" stroke="#14223B" stroke-width="2"/>
+  <ellipse cx="168.35" cy="675.4" rx="1.2" ry="1.2" fill="#FFF9E6"/>
 </g>
 <g id="sill-bubble-3">
   <ellipse cx="387" cy="664" rx="8" ry="8" fill="#70ED28" stroke="#14223B" stroke-width="2.16"/>
