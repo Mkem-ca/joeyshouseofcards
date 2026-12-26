@@ -1,6 +1,6 @@
 # Joey's Little House of Cards
 
-The website of a small Canadian shop for sports cards and comics, https://joeyshouseofcards.com. One page, made with Astro and TypeScript, hosted on Vercel. The cards on it come live from the shop's eBay store.
+The website of a small Canadian shop for sports cards and comics, https://joeyshouseofcards.com. One page, made with Astro and TypeScript for Vercel. The cards on it come live from the shop's eBay store. It isn't online yet: the address still shows the previous site.
 
 ## Read first
 
@@ -10,6 +10,7 @@ The website of a small Canadian shop for sports cards and comics, https://joeysh
 | The cards and prices, the eBay key, limits | `docs/listings.md` |
 | How the monsters and the cards move | `docs/motion.md` |
 | Styles, caching, speed, or a line that looks odd | `docs/build.md` |
+| Putting the site online, the domain, Vercel's settings | `docs/launch.md` |
 | Sending a change | `CONTRIBUTING.md` |
 
 ## Commands
@@ -21,7 +22,7 @@ The website of a small Canadian shop for sports cards and comics, https://joeysh
 
 ## Where things are
 
-- `src/data/site.ts`: every word and link on the page. `wide` and `narrow` beside a text say after how many words a line breaks, on a computer and on a phone. After a changed sentence, count again or leave them out. `more` beside a button's label holds the words that phones leave out. The buttons have fixed widths in `src/styles/page.css`, measured for their present words. After a new word, look at the gap before the arrow at 390, 800 and 1440 pixels
+- `src/data/site.ts`: every word and link on the page. `wide` and `narrow` beside a text say after how many words a line breaks, on a computer and on a phone. Without `narrow`, phones use `wide` too. After a changed sentence, count again or leave them out. `more` beside a button's label holds the words that phones leave out. The buttons have fixed widths in `src/styles/page.css`, and the one in an open card in `inspection.css`, measured for their present words. The yellow one and the gold strip grow by themselves. After a new word, look at the gap before the arrow at 390, 800 and 1440 pixels
 - `src/pages/index.astro`, `src/layouts/Page.astro`, `src/components/`: the page
 - `src/styles/`: `page.css`, `prints.css` (the cards on the line), `inspection.css` (a card up close)
 - `src/art/`: the drawings of the page. `src/scripts/`: how they move, started by `page.ts`

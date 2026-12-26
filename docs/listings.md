@@ -1,8 +1,8 @@
 # Where the cards come from
 
-The page shows the twelve listings with the highest price in the shop's eBay store, dearest first. The number is `count` in `src/data/site.ts`, and twelve is the most that the lines can hold. It fills every row: two cards on a phone, three from 700 pixels, four from 2,080. The same two widths are in `src/styles/prints.css`, `src/scripts/pegs.ts` and `src/scripts/route.ts`, and the 700 also in `src/scripts/ride.ts`. Titles are shown without emoji, and prices as "$8,500 CAD", without ".00" (`tidy` in `src/lib/listing.ts`).
+The page shows the twelve listings with the highest price in the shop's eBay store, dearest first. The number is `count` in `src/data/site.ts`, and twelve is the most that the lines can hold. It fills every row: two cards on a phone, three from 700 pixels, four from 2,080. The same two widths are in `src/styles/prints.css`, `src/scripts/pegs.ts` and `src/scripts/route.ts`, and the 700 also in `src/scripts/ride.ts` and in `sizes` in `src/components/Prints.astro`. Titles are shown without emoji, and prices as "$8,500 CAD", without ".00" (`tidy` in `src/lib/listing.ts`).
 
-Three more things come with eBay's answer: the number of listings and the lowest price for the button under the cards, "or best offer" in an open card whose listing takes offers, and the shop's feedback rating in the opening. An auction counts with its current bid. The button leaves the lowest price out on phones, and when eBay didn't send every listing, for example when the store has more than 200.
+Three more things come with eBay's answer: the number of listings and the lowest price for the button under the cards, "or best offer" in an open card whose listing takes offers, and the shop's feedback rating on the gold strip in the opening. An auction counts with its current bid. The button leaves the lowest price out on phones, and when not every listing came or could be used, for example when the store has more than 200.
 
 ## Which file does what
 
@@ -23,13 +23,13 @@ Three more things come with eBay's answer: the number of listings and the lowest
 | 1 | eBay's Browse API | `EBAY_APP_ID` and `EBAY_CERT_ID` | `src/lib/ebay.ts` |
 | 2 | Auction Nudge, a feed of a seller's listings | Nothing | `src/lib/auction-nudge.ts` |
 
-The second one steps in when eBay refuses, takes longer than 8 seconds, or when there is no key. It knows neither how many listings there are nor which ones take offers, and it has no rating. Then the button reads "Shop all on eBay", and the other two are left out.
+The second one steps in when eBay refuses, takes longer than 8 seconds for one of its two requests, or when there is no key. It knows neither how many listings there are nor which ones take offers, and it has no rating. Then the button reads "Shop all on eBay", and "or best offer" and the gold strip are left out.
 
 - eBay gets two requests: one for a token, then one search for all listings of the seller, up to 200.
 - `category_ids=0` isn't in eBay's documentation. It returns everything a seller has. If that ever stops, ask once per top category: 1, 212, 24409, 263076, 50116, 51, 63 and 64482.
 - An answer counts only if at least 90% of the listings belong to `joeys_little_house_of_cards`, are priced in Canadian dollars and have a photo. Otherwise the second source is asked. Single listings that can't be used are left out, and their numbers are written into the log.
 - An auction without a fixed price shows its current bid.
-- The shop counts as empty only when both sources say so, for example while it is closed for a holiday. Then the page shows no cards. If only one says so, it counts as a failure.
+- The shop counts as empty only when both sources say so, for example while it is closed for a holiday. Then the page shows no cards. If only one says so, the cards of the other are shown. If the other fails, the whole answer counts as a failure.
 
 ## Photos
 
@@ -44,13 +44,13 @@ Visitors load the photos from Vercel, not from eBay. Vercel takes eBay's largest
 ## How fresh the cards are
 
 - Vercel keeps the finished page for 15 minutes. The first visitor after that still gets the old page while the new one is made. After a quiet night the first visitor can therefore see a card that was sold in the evening.
-- `src/lib/remember.ts` also keeps the answer inside the running function, for 14 minutes. Requests that don't get the page from Vercel's cache then don't cost a search each. It is one minute less than the page, or a new page could be made from an old answer.
+- `src/lib/remember.ts` also keeps the answer inside the running function, for 14 minutes (set in `store.ts`). Requests that don't get the page from Vercel's cache then don't cost a search each. It is one minute less than the page, or a new page could be made from an old answer.
 - eBay allows 5,000 searches and 1,000 tokens a day. While everything works, the site needs at most 96 of each, whatever the number of visitors. While both sources fail, Vercel tries again every 30 seconds, as long as visitors come.
 - If neither source answers, the page is sent with status 503 and without the cards. By Vercel's documentation such an answer is never kept, so visitors go on seeing the last good page. That page belongs to one deployment, and a new one starts without it: don't deploy while the cards are missing.
 
 ## When the cards stop coming
 
-Visitors don't notice a failure: they get the reserve's cards, or the last good page, sold cards included. So GitHub opens the site every day, and each time a new version goes live (`.github/workflows/cards.yml`, `tests/live/cards.ts`). It also asks for every photo once, so Vercel has them ready before a visitor comes. When something is wrong three times within 45 minutes, it opens an issue called "The cards have stopped coming" and assigns it to the maintainer. GitHub emails them about it, unless they have switched that off in their notification settings.
+Visitors don't notice a failure: they get the reserve's cards, or the last good page, sold cards included. So GitHub opens the site every day, and each time a new version goes live (`.github/workflows/cards.yml`, `tests/live/cards.ts`). It also asks for every photo in every width, so Vercel has them ready before a visitor comes. When something is wrong three times within 45 minutes, it opens an issue called "The cards have stopped coming" and assigns it to the maintainer. GitHub emails them about it, unless they have switched that off in their notification settings.
 
 | The issue says | Do this |
 | --- | --- |
@@ -58,9 +58,9 @@ Visitors don't notice a failure: they get the reserve's cards, or the last good 
 | Neither source has answered | Look at Vercel's log for the reason. If only the reserve works again, the rest is as above |
 | No cards | Nothing, if the shop is closed for a holiday |
 | Vercel doesn't deliver a photo | Visitors see eBay's own meanwhile. Status 402: the free plan's 5,000 conversions are used up, see Image Optimization in Vercel. Status 400: Vercel's settings don't allow the address, see `conversion` in `photos.ts`. Status 502: Vercel didn't get the photo from eBay, so see whether it still exists |
-| It can't be opened | Open the site yourself. If it works for you, Vercel's bot protection may have stopped the check |
+| It can't be opened | With status 503, neither source has answered since this version went live, and there is no older page to show instead: do the same as for "Neither source has answered". Otherwise open the site yourself. If it works for you, Vercel's bot protection may have stopped the check |
 
-The time the page was made stands in `data-made` on `<html>`. The check starts once the repository knows the address: `gh variable set SITE --body https://joeyshouseofcards.com/`. Do that after the domain shows this site. Without it, nothing runs. The visit after a deploy also needs the Vercel project to be connected to this repository, because Vercel then tells GitHub that a new version is live. In a public repository GitHub switches a schedule off after 60 days without a change, so the check switches itself on again each time.
+The time the page was made stands in `data-made` on `<html>`. The check starts once the repository knows the address: `gh variable set SITE --body https://joeyshouseofcards.com/`. Do that after the domain shows this site, see [launch.md](launch.md#5-afterwards). Without it, nothing runs. The visit after a deploy also needs the Vercel project to be connected to this repository, because Vercel then tells GitHub that a new version is live. In a public repository GitHub switches a schedule off after 60 days without a change, so the check switches itself on again each time.
 
 ## Settings
 
