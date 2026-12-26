@@ -42,7 +42,7 @@ The pegs are in `Peg.astro`, the lines and the suits in `Prints.astro`. `Ink.ast
 - Everything grows with the width of the page, up to 1,560 pixels.
 - Sizes hang on the width of `body` (`cqw`). On a phone held sideways that leaves out the strips beside the camera, so nothing else has to know about them. 24 pixels of each strip are used all the same, because the page has that much air at its sides.
 - A card keeps its photo's shape free before the photo arrives. It gets as tall as photo and title need, and the next line hangs below the tallest card of the row. A short last row hangs in the middle of the same curve.
-- The yellow button grows to the right with its number. On a phone it only has the room between the monster's eyes and the edge of the screen, so a longer label, for example with "$12.99 CAD", breaks before the price. On a phone enlarged to 200% the words need the whole width, and the button covers the eyes. It stays when there are no cards.
+- The yellow button grows to the right with its number. Below 800 pixels it leaves out the price, because a phone only has the room between the monster's eyes and the edge of the screen. It stays when there are no cards.
 - A pressed button sinks into its base.
 
 ## Fonts

@@ -21,7 +21,7 @@ The website of a small Canadian shop for sports cards and comics, https://joeysh
 
 ## Where things are
 
-- `src/data/site.ts`: every word and link on the page. `wide` and `narrow` beside a text say after how many words a line breaks, on a computer and on a phone. After a changed sentence, count again or leave them out. The buttons have fixed widths in `src/styles/page.css`, measured for their present words. After a new word, look at the gap before the arrow at 390, 800 and 1440 pixels
+- `src/data/site.ts`: every word and link on the page. `wide` and `narrow` beside a text say after how many words a line breaks, on a computer and on a phone. After a changed sentence, count again or leave them out. `more` beside a button's label holds the words that phones leave out. The buttons have fixed widths in `src/styles/page.css`, measured for their present words. After a new word, look at the gap before the arrow at 390, 800 and 1440 pixels
 - `src/pages/index.astro`, `src/layouts/Page.astro`, `src/components/`: the page
 - `src/styles/`: `page.css`, `prints.css` (the cards on the line), `inspection.css` (a card up close)
 - `src/art/`: the drawings of the page. `src/scripts/`: how they move, started by `page.ts`
