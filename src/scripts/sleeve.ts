@@ -4,6 +4,7 @@ export function displayCase(dialog: HTMLDialogElement) {
   const find = <T extends HTMLElement = HTMLElement>(selector: string) => dialog.querySelector<T>(selector)!;
   const caption = find('.caption'),
     price = find('#listing-price'),
+    terms = find('#listing-terms'),
     title = find('#listing-name');
   const action = find<HTMLAnchorElement>('.button');
   const sleeve = find<HTMLAnchorElement>('.sleeve');
@@ -28,6 +29,7 @@ export function displayCase(dialog: HTMLDialogElement) {
     const image = print.querySelector('img')!;
     title.replaceChildren(...Array.from(print.querySelector('span')!.childNodes, (n) => n.cloneNode(true)));
     price.textContent = print.querySelector('strong')!.textContent;
+    terms.textContent = print.dataset.terms ?? '';
     const path = print.querySelector('.suit path')!;
     dialog.querySelectorAll('.rank path').forEach((el) => el.setAttribute('d', path.getAttribute('d')!));
     dialog.style.setProperty('--rim', getComputedStyle(path).fill);

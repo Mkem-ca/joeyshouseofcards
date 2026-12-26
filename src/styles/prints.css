@@ -7,9 +7,9 @@
 
 .prints h2 {
   position: absolute;
-  top: calc(70 * var(--unit));
+  top: calc(70 * var(--u));
   width: 100%;
-  font-size: calc(109 * var(--unit));
+  font-size: calc(109 * var(--u));
   color: var(--paper);
   paint-order: stroke fill;
   -webkit-text-stroke: .105em var(--ink);

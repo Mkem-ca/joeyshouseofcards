@@ -11,7 +11,9 @@ type Item = {
   currentBidPrice?: Money;
   image?: { imageUrl?: string };
   seller?: { username: string; feedbackPercentage: string };
+  buyingOptions?: string[];
 };
+type Answer = { itemSummaries?: Item[]; total: number };
 
 const seller = 'joeys_little_house_of_cards';
 const search = new URLSearchParams({
@@ -34,8 +36,20 @@ function listing(item: Item): Listing[] {
       cents: Math.round(amount * 100),
       href: `https://www.ebay.ca/itm/${item.legacyItemId}`,
       photo: `https://i.ebayimg.com/${photo}`,
+      offers: item.buyingOptions?.includes('BEST_OFFER') ?? false,
     },
   ];
+}
+
+export function read({ itemSummaries = [], total }: Answer): Shop {
+  const listings = itemSummaries.flatMap(listing);
+  if (total !== 0 && (!listings.length || listings.length < itemSummaries.length * 0.9))
+    throw new Error(`Only ${listings.length} of ${itemSummaries.length} listings from eBay could be used`);
+  const usable = new Set(listings.map(({ id }) => id));
+  const dropped = itemSummaries.map(({ legacyItemId }) => legacyItemId).filter((id) => !usable.has(id));
+  if (dropped.length) console.warn(`Listings from eBay that could not be used: ${dropped.join(', ')}`);
+  const own = itemSummaries.find((item) => item.seller?.username === seller);
+  return { listings, total, feedback: own?.seller?.feedbackPercentage };
 }
 
 async function ask(path: string, options: RequestInit) {
@@ -51,16 +65,9 @@ export async function fromEbay({ id, secret }: Key): Promise<Shop> {
     headers: { Authorization: `Basic ${btoa(`${id}:${secret}`)}` },
     body: new URLSearchParams({ grant_type: 'client_credentials', scope: 'https://api.ebay.com/oauth/api_scope' }),
   });
-  const { itemSummaries = [], total }: { itemSummaries?: Item[]; total: number } = await ask(
-    `/buy/browse/v1/item_summary/search?${search}`,
-    { headers: { Authorization: `Bearer ${access_token}`, 'X-EBAY-C-MARKETPLACE-ID': 'EBAY_CA' } },
+  return read(
+    await ask(`/buy/browse/v1/item_summary/search?${search}`, {
+      headers: { Authorization: `Bearer ${access_token}`, 'X-EBAY-C-MARKETPLACE-ID': 'EBAY_CA' },
+    }),
   );
-  const listings = itemSummaries.flatMap(listing);
-  if (total !== 0 && (!listings.length || listings.length < itemSummaries.length * 0.9))
-    throw new Error(`Only ${listings.length} of ${itemSummaries.length} listings from eBay could be used`);
-  const usable = new Set(listings.map(({ id }) => id));
-  const dropped = itemSummaries.map(({ legacyItemId }) => legacyItemId).filter((id) => !usable.has(id));
-  if (dropped.length) console.warn(`Listings from eBay that could not be used: ${dropped.join(', ')}`);
-  const own = itemSummaries.find((item) => item.seller?.username === seller);
-  return { listings, total, feedback: own?.seller?.feedbackPercentage };
 }

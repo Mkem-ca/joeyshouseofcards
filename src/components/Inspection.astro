@@ -7,7 +7,7 @@ import small from '../art/impact-small.svg?raw';
 import pop from '../art/pop.svg?raw';
 import '../styles/inspection.css';
 ---
-<dialog class="inspection" aria-labelledby="listing-name" aria-describedby="listing-price">
+<dialog class="inspection" aria-labelledby="listing-name" aria-describedby="listing-price listing-terms">
   <div class="wash"></div>
   <div class="burst-case" aria-hidden="true" set:html={impact + small} />
   <div class="loose" aria-hidden="true">
@@ -25,6 +25,7 @@ import '../styles/inspection.css';
         <svg class="rank" viewBox="-50 -50 100 100" aria-hidden="true"><path /></svg>
         <h2 id="listing-name"></h2>
         <p id="listing-price"></p>
+        <small id="listing-terms"></small>
         <ArrowLink href="#" label={grabs.listing} />
         <svg class="rank inverted" viewBox="-50 -50 100 100" aria-hidden="true"><path /></svg>
       </div>

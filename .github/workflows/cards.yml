@@ -1,0 +1,34 @@
+name: Cards
+
+on:
+  schedule:
+    - cron: '17 15 * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+  issues: write
+
+jobs:
+  coming:
+    if: vars.SITE
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SITE: ${{ vars.SITE }}
+      TITLE: The cards have stopped coming
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - run: node tests/live/cards.ts "$SITE" | tee message.txt
+        shell: bash
+      - if: failure()
+        run: |
+          open=$(gh issue list --search "is:open in:title \"$TITLE\"" --json number --jq length)
+          [ "$open" != 0 ] || gh issue create --title "$TITLE" --body-file message.txt --assignee Averyy
+      - if: always()
+        run: gh workflow enable cards.yml

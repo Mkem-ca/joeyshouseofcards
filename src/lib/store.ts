@@ -1,16 +1,18 @@
 import { inferRemoteSize } from 'astro/assets/utils';
 import { EBAY_APP_ID, EBAY_CERT_ID } from 'astro:env/server';
 import { grabs } from '../data/site.ts';
+import { lowestPrice } from './feed.ts';
 import { fetchListings } from './listings.ts';
 import { withPhotos, type Print } from './photos.ts';
 import { remember } from './remember.ts';
 
 export type { Print };
-export type Display = { prints: Print[]; total?: number; feedback?: string };
+export type Display = { prints: Print[]; total?: number; from?: string; feedback?: string };
 
 const live = remember(14 * 60_000, async (): Promise<Display> => {
   const { listings, total, feedback } = await fetchListings({ id: EBAY_APP_ID, secret: EBAY_CERT_ID });
-  return { prints: await withPhotos(listings, grabs.count, inferRemoteSize), total, feedback };
+  const prints = await withPhotos(listings, grabs.count, inferRemoteSize);
+  return { prints, total, from: lowestPrice(listings, total), feedback };
 });
 
 export async function highestPricedPrints(): Promise<Display> {

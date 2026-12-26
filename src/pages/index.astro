@@ -4,8 +4,8 @@ import Prints from '../components/Prints.astro';
 import Inspection from '../components/Inspection.astro';
 import ArrowLink from '../components/ArrowLink.astro';
 import Lines from '../components/Lines.astro';
-import { about, footer, grabs, hero, menu, site } from '../data/site.ts';
-import { highestPricedPrints, type Print } from '../lib/store.ts';
+import { about, footer, grabs, hero, links, menu, site } from '../data/site.ts';
+import { highestPricedPrints, type Display } from '../lib/store.ts';
 import burst from '../art/burst.svg?raw';
 import smallBurst from '../art/burst-small.svg?raw';
 import rider from '../art/rider.svg?raw';
@@ -15,15 +15,14 @@ import album from '../art/album.svg?raw';
 import wall from '../art/wall.svg?raw';
 import lastPool from '../art/last-pool.svg?raw';
 
-let prints: Print[] = [];
-let total: number | undefined;
-let feedback: string | undefined;
+let shop: Display = { prints: [] };
 try {
-  ({ prints, total, feedback } = await highestPricedPrints());
+  shop = await highestPricedPrints();
 } catch (error) {
   console.error(error);
   Astro.response.status = 503;
 }
+const { prints, total, from, feedback } = shop;
 ---
 <Page>
   <header>
@@ -43,7 +42,7 @@ try {
           <ArrowLink {...hero.store} />
           <ArrowLink {...hero.instagram} />
         </div>
-        {feedback && <p class="feedback">{hero.feedback(feedback)}</p>}
+        {feedback && <p class="feedback"><a href={links.feedback}>{hero.feedback(feedback)}</a></p>}
       </div>
       <div class="illustration" aria-hidden="true" set:html={burst + smallBurst + house} />
     </section>
@@ -51,7 +50,7 @@ try {
     <div class="shop-end">
       {!prints.length && <Fragment set:html={rider} />}
       <Fragment set:html={seam} />
-      <ArrowLink {...grabs.store(total)} />
+      <ArrowLink {...grabs.store(total, from)} />
     </div>
     <section id="about">
       <h2>{about.headline}</h2>
@@ -59,7 +58,10 @@ try {
       <Fragment set:html={album} />
       <div class="details">
         {about.paragraphs.map((words) => <p><Lines {...words} /></p>)}
-        <ArrowLink {...about.instagram} />
+        <div class="contact">
+          <ArrowLink {...about.instagram} />
+          <ArrowLink {...about.email} />
+        </div>
       </div>
       <Fragment set:html={wall} />
     </section>

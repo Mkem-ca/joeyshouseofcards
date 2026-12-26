@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { highestPriced } from '../src/lib/feed.ts';
+import { highestPriced, lowestPrice } from '../src/lib/feed.ts';
 import { fetchListings } from '../src/lib/listings.ts';
 import { withPhotos } from '../src/lib/photos.ts';
 import { remember } from '../src/lib/remember.ts';
@@ -33,8 +33,20 @@ test('eBay gives the listings, how many there are and the rating', async (t) => 
       cents: 850000,
       href: 'https://www.ebay.ca/itm/407131916486',
       photo: 'https://i.ebayimg.com/images/g/XfYAAeSwan9qc1l9',
+      offers: true,
     },
   ]);
+  assert.equal(listings.filter(({ offers }) => offers).length, 88);
+});
+
+test('the lowest price is named only when every listing was read', async (t) => {
+  answer(t, () => new Response(store), refused);
+  const { listings, total } = await fetchListings(key);
+  assert.equal(lowestPrice(listings, total), 'C $10');
+  assert.equal(lowestPrice(listings, 250), undefined);
+  answer(t, refused, () => new Response(feed));
+  const reserve = await fetchListings(key);
+  assert.equal(lowestPrice(reserve.listings, reserve.total), undefined);
 });
 
 test('Auction Nudge steps in when eBay refuses, the key is missing or the listings are not ours', async (t) => {

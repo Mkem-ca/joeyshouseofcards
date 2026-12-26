@@ -5,6 +5,7 @@ export type Listing = {
   cents: number;
   href: string;
   photo: string;
+  offers: boolean;
 };
 
 const entities: Record<string, string> = {
@@ -45,6 +46,7 @@ export function readFeed(source: string): Listing[] {
       cents: Math.round(Number(amount[1].replaceAll(',', '')) * 100),
       href: `https://www.ebay.ca/itm/${link[1]}`,
       photo: photo[1],
+      offers: false,
     };
   });
   if (blocks.length > 0 && listings.length === 0) throw new Error('The store feed could not be read');
@@ -63,4 +65,9 @@ export function tidy(listing: Listing): Listing {
 
 export function highestPriced(listings: Listing[], count: number) {
   return [...listings].sort((a, b) => b.cents - a.cents).slice(0, count);
+}
+
+export function lowestPrice(listings: Listing[], total?: number) {
+  if (!listings.length || listings.length !== total) return undefined;
+  return tidy(listings.reduce((low, next) => (next.cents < low.cents ? next : low))).price;
 }
