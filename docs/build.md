@@ -25,6 +25,7 @@ All drawings are SVG inside the page, so scripts can move their parts. All words
 | --- | --- |
 | `house.svg` | The house with Big and Little. The dot patterns at its top serve the other drawings too |
 | `burst.svg`, `burst-small.svg` | The burst behind the house and the slime below it, on a computer and on a phone |
+| `strip.svg` | The gold strip with the shop's feedback rating. `.hits` in it are the lines and the star that flash when it lands |
 | `drip.svg`, `runlet.svg` | The slime on the fourth and on the ninth card |
 | `rider.svg` | Little on the way down the page |
 | `seam.svg` | The slime below the cards, with its face |
@@ -87,7 +88,9 @@ The letters are the ones after `unicode-range` in `page.css`, without the spaces
 | `inspection.ts` sets the width of `body` while a card is open | The bar for scrolling disappears then, and the page would jump to the right. The width used to hang on a variable on `html`, and changing that made the browser work out the style of every element again |
 | `boxes` at the top of `page.ts` | The two monsters are measured before the script changes any drawing. Afterwards the browser had to lay the drawing out again for each |
 | The step that `inspection.ts` adds to the browser's history | Back closes an open card. Without the step it left the site. The address stays the same, so Vercel Analytics counts no second visit. When the page has to load again after eBay, `pageshow` takes a step that was left over away |
-| `100svh / 655` in `page.css` | On low laptop windows the opening shrinks until both buttons and the feedback line are in view, but never below nine tenths of a pixel per drawing unit. The heading above the cards shrinks with it, because it stands on the same slime |
+| `preserveAspectRatio="none"` and `vector-effect` in `strip.svg` | The paper stretches with its words: flatter on a phone, taller where they wrap, wider when somebody sets more space between letters. Its outline keeps one thickness all the same. The words keep "on eBay" together with a fixed space in `site.ts` |
+| `#sill-bubble-2` to `#sill-bubble-4` move between 800 and 960 pixels in `page.css` | The words on the strip don't get smaller than 13 pixels, so it takes more room there and covered these bubbles |
+| `100svh / 680` in `page.css` | On low laptop windows the opening shrinks until both buttons and the gold strip are in view, but never below nine tenths of a pixel per drawing unit. The heading above the cards shrinks with it, because it stands on the same slime |
 | The last block for windows under 350 pixels in `page.css` | Somebody who enlarges the page on a phone gets a narrower window, and sizes that hang on its width shrink at the same rate: the words stayed as small as before. In this block they have a size of their own, and the parts stand below each other |
 | `min-width: max-content` on `.button`, `min-height` on `.intro` and `flex-wrap` on `.actions` | Some people set wider letter spacing for all pages. The words ran out of the buttons and into the drawing |
 | `forced-colors` in `page.css` | In Windows' high contrast the ground turns black, and the dark upper line of the logo disappeared on it. The logo keeps its blue there |

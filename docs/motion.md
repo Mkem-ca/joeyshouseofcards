@@ -19,6 +19,10 @@ Big is the large monster, Little the small one. A "print" is one card on the lin
 
 The monsters never scroll the page themselves. How the page is laid out, and why some lines look odd, is in [build.md](build.md).
 
+## The gold strip
+
+The strip with the feedback rating slaps onto the page once, 450 ms after the first picture: it grows from 44% to 104%, lands at 141 ms with a few lines and a star, and lies still at 315 ms. That is all CSS (`stick` and `hit` in `page.css`), and the link works the whole time. With reduced motion it simply lies there. On phones the lines at its right tip are left out, because there is no room beside it.
+
 ## Taking a print down
 
 A plain click, tap or Enter tugs the wire, squeezes the peg's eyes shut, snaps the lever open and carries the selected photograph into a clear sleeve. The open mouth brings its own jaw, throat and tongue (`peg-1-open` in `Peg.astro`), and `grip` in `pegs.ts` flattens all three together when it shuts. Pull decreases with price rank, from 34 drawing units and 176 ms for first place to 13 and 92 ms for twelfth. A mouse held for 320 ms borrows the print until release. Letting go within 700 ms of the take counts as a slow click, and the print stays open. Modified clicks, middle and right clicks and a touch long press retain the listing link.

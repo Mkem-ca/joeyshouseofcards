@@ -8,6 +8,7 @@ import { about, footer, grabs, hero, links, menu, site } from '../data/site.ts';
 import { highestPricedPrints, type Display } from '../lib/store.ts';
 import burst from '../art/burst.svg?raw';
 import smallBurst from '../art/burst-small.svg?raw';
+import strip from '../art/strip.svg?raw';
 import rider from '../art/rider.svg?raw';
 import house from '../art/house.svg?raw';
 import seam from '../art/seam.svg?raw';
@@ -42,7 +43,14 @@ const { prints, total, from, feedback } = shop;
           <ArrowLink {...hero.store} />
           <ArrowLink {...hero.instagram} />
         </div>
-        {feedback && <p class="feedback"><a href={links.feedback}>{hero.feedback(feedback)}</a></p>}
+        {feedback && (
+          <p class="feedback">
+            <a href={links.feedback}>
+              <Fragment set:html={strip} />
+              <strong>{Number(feedback)}%</strong> {hero.feedback}
+            </a>
+          </p>
+        )}
       </div>
       <div class="illustration" aria-hidden="true" set:html={burst + smallBurst + house} />
     </section>
