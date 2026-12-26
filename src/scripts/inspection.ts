@@ -110,7 +110,7 @@ export function inspection(line: Line, reduced: MediaQueryList, schedule: () => 
     if (dialog.open) dialog.close();
     if (inPage) for (const element of background) element.inert = false;
     page.classList.remove('inspecting');
-    page.style.removeProperty('--gutter');
+    document.body.style.width = '';
     m.paper.classList.toggle('quiet', dialog.classList.contains('pointer-take'));
     m.paper.focus({ preventScroll: true });
     changed();
@@ -251,7 +251,7 @@ export function inspection(line: Line, reduced: MediaQueryList, schedule: () => 
     release = m.index ? 146 - 5.4 * (m.index - 1) : 176;
     drag = spring = returning = 0;
     stage.load(m.paper);
-    page.style.setProperty('--gutter', innerWidth - document.body.offsetWidth + 'px');
+    document.body.style.width = `min(100%, 100vw - ${innerWidth - document.body.offsetWidth}px)`;
     page.classList.add('inspecting');
     dialog.classList.toggle('pointer-take', !keyboard);
     if (inPage) {
