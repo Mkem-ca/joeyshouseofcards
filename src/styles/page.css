@@ -597,9 +597,14 @@ footer p {
   }
 
   .shop-end .button {
-    padding-inline: calc(21 * var(--t)) calc(48 * var(--t));
+    min-width: 0;
+    max-width: calc(259 * var(--t));
+    padding-inline: 1.13em 2.59em;
     height: calc(52 * var(--t));
-    font-size: calc(19 * var(--t));
+    font-size: calc(17.2 * var(--t));
+    line-height: 1.1;
+    text-align: center;
+    white-space: normal;
     --radius: calc(15 * var(--t));
     left: calc(50% + 34 * var(--u) - 107 * var(--t));
   }
@@ -720,7 +725,7 @@ footer p {
   .shop-end .button {
     justify-self: end;
     left: calc(-12 * var(--t));
-    max-width: calc(100% - 24 * var(--t));
+    max-width: min(100% - 24 * var(--t), max(259 * var(--t), 11.4rem));
     font-size: 1rem;
   }
 

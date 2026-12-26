@@ -39,7 +39,6 @@ export function readFeed(source: string): Listing[] {
     return {
       id: link[1],
       title: decode(link[2]),
-      price,
       cents: Math.round(Number(amount[1].replaceAll(',', '')) * 100),
       href: `https://www.ebay.ca/itm/${link[1]}`,
       photo: photo[1],

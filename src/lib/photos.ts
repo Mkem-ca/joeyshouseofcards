@@ -1,7 +1,7 @@
 import { highestPriced, tidy, type Listing } from './listing.ts';
 
 type Size = { width: number; height: number };
-type Card = Listing & Size;
+type Card = ReturnType<typeof tidy> & Size;
 export type Print = Card & { src: string; srcset?: string };
 
 export const conversion = {
