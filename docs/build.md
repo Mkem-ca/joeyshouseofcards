@@ -19,7 +19,7 @@ One page, made with Astro 7, for Vercel. Unknown addresses get `src/pages/404.as
 
 ## Drawings
 
-All drawings are SVG inside the page, so scripts can move their parts. All words are HTML text.
+All drawings are SVG inside the page, so scripts can move their parts. All words are HTML text. The build takes the blanks and line breaks between the tags out (`withoutBlanks` in `astro.config.mjs`), so the files in `src/art/` can stay readable.
 
 | In `src/art/` | What it is |
 | --- | --- |
