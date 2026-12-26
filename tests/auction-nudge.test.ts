@@ -10,14 +10,14 @@ test('shows the six most expensive listings of the store, dearest first', () => 
   const listings = readFeed(recorded);
   assert.equal(listings.length, 90);
   assert.deepEqual(
-    highestPriced(listings, 6).map(({ id, price }) => [id, price]),
+    highestPriced(listings, 6).map(tidy).map(({ id, price }) => [id, price]),
     [
-      ['407131916486', 'C $8,500.00'],
-      ['407258574358', 'C $4,600.00'],
-      ['407258565377', 'C $4,500.00'],
-      ['406915432670', 'C $2,499.99'],
-      ['406915441314', 'C $1,499.99'],
-      ['407099850359', 'C $1,399.99'],
+      ['407131916486', '$8,500 CAD'],
+      ['407258574358', '$4,600 CAD'],
+      ['407258565377', '$4,500 CAD'],
+      ['406915432670', '$2,499.99 CAD'],
+      ['406915441314', '$1,499.99 CAD'],
+      ['407099850359', '$1,399.99 CAD'],
     ],
   );
 });
@@ -30,7 +30,7 @@ test('a card shows the title without emoji and the price without empty cents, an
   assert.ok(titles.has('RJ Barrett 2019-20 Donruss Optic “The Rookies” Red Prizm /99 – BGS 9'));
   assert.ok(titles.has('2006 SP Authentic Future Watch Auto Evgeni Malkin RC /999 BGS 9 Auto 10 Penguins'));
   assert.equal(listings.filter(({ id, title }) => shown.get(id)!.title !== title).length, 8);
-  assert.deepEqual(['407131916486', '406915432670'].map((id) => shown.get(id)!.price), ['C $8,500', 'C $2,499.99']);
+  assert.deepEqual(['407131916486', '406915432670'].map((id) => shown.get(id)!.price), ['$8,500 CAD', '$2,499.99 CAD']);
 });
 
 test('an answer that is not a list of listings is an error, not an empty store', () => {

@@ -597,7 +597,7 @@ footer p {
   }
 
   .shop-end .button {
-    padding-inline: calc(21 * var(--t)) calc(48 * var(--t));
+    padding-inline: 1.105em 2.526em;
     height: calc(52 * var(--t));
     font-size: calc(19 * var(--t));
     --radius: calc(15 * var(--t));

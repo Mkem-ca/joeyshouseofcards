@@ -114,7 +114,7 @@ function line(i: number, columns: 2 | 3 | 4) {
                 fetchpriority="low"
               />
               <span>{print.title.split(together).map((part, i) => i % 2 ? <i>{part}</i> : part)}</span>
-              <strong class:list={{ long: print.price.length >= 11 }}>{print.price}</strong>
+              <strong class:list={{ long: print.price.length >= 12 }}>{print.price}</strong>
               <svg class="suit" viewBox="-50 -50 100 100" aria-hidden="true"><path d={suit} /></svg>
             </a>
             <Peg number={i + 1} />

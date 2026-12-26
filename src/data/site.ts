@@ -41,7 +41,8 @@ export const grabs = {
   close: 'Close',
   offers: 'or best offer',
   store: (total?: number, from?: string) => ({
-    label: from ? `Shop all ${total} from ${from.replace(' ', '\u00a0')}` : total ? `Shop all ${total} on eBay` : 'Shop all on eBay',
+    label: total ? `Shop all ${total}` : 'Shop all on eBay',
+    more: total ? (from ? `from ${from}` : 'on eBay') : '',
     href: links.store,
   }),
 };

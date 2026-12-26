@@ -31,7 +31,6 @@ function listing(item: Item): Listing[] {
     {
       id: item.legacyItemId,
       title: item.title.replace(/\s+/g, ' ').trim(),
-      price: `C $${amount.toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
       cents: Math.round(amount * 100),
       href: `https://www.ebay.ca/itm/${item.legacyItemId}`,
       photo: `https://i.ebayimg.com/${photo}`,

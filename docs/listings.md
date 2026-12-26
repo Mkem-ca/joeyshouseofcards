@@ -1,8 +1,8 @@
 # Where the cards come from
 
-The page shows the twelve listings with the highest price in the shop's eBay store, dearest first. The number is `count` in `src/data/site.ts`, and twelve is the most that the lines can hold. It fills every row: two cards on a phone, three from 700 pixels, four from 2,080. The same two widths are in `src/styles/prints.css`, `src/scripts/pegs.ts` and `src/scripts/route.ts`, and the 700 also in `src/scripts/ride.ts`. Titles are shown without emoji and prices without ".00" (`tidy` in `src/lib/listing.ts`).
+The page shows the twelve listings with the highest price in the shop's eBay store, dearest first. The number is `count` in `src/data/site.ts`, and twelve is the most that the lines can hold. It fills every row: two cards on a phone, three from 700 pixels, four from 2,080. The same two widths are in `src/styles/prints.css`, `src/scripts/pegs.ts` and `src/scripts/route.ts`, and the 700 also in `src/scripts/ride.ts`. Titles are shown without emoji, and prices as "$8,500 CAD", without ".00" (`tidy` in `src/lib/listing.ts`).
 
-Three more things come with eBay's answer: the number of listings and the lowest price for the button under the cards, "or best offer" in an open card whose listing takes offers, and the shop's feedback rating in the opening. An auction counts with its current bid. The button leaves the lowest price out when eBay didn't send every listing, for example when the store has more than 200.
+Three more things come with eBay's answer: the number of listings and the lowest price for the button under the cards, "or best offer" in an open card whose listing takes offers, and the shop's feedback rating in the opening. An auction counts with its current bid. The button leaves the lowest price out on phones, and when eBay didn't send every listing, for example when the store has more than 200.
 
 ## Which file does what
 

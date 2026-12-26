@@ -29,7 +29,6 @@ test('eBay gives the listings, how many there are and the rating', async (t) => 
     {
       id: '407131916486',
       title: 'Invincible #1 CGC 9.6 White Pages 2003 1st Print 1st Invincible Omni-Man',
-      price: 'C $8,500.00',
       cents: 850000,
       href: 'https://www.ebay.ca/itm/407131916486',
       photo: 'https://i.ebayimg.com/images/g/XfYAAeSwan9qc1l9',
@@ -42,7 +41,7 @@ test('eBay gives the listings, how many there are and the rating', async (t) => 
 test('the lowest price is named only when every listing was read', async (t) => {
   answer(t, () => new Response(store), refused);
   const { listings, total } = await fetchListings(key);
-  assert.equal(lowestPrice(listings, total), 'C $10');
+  assert.equal(lowestPrice(listings, total), '$10 CAD');
   assert.equal(lowestPrice(listings, 250), undefined);
   answer(t, refused, () => new Response(feed));
   const reserve = await fetchListings(key);

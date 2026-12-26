@@ -4,13 +4,14 @@ import Ink from './Ink.astro';
 interface Props {
   href: string;
   label: string;
+  more?: string;
 }
 
-const { href, label } = Astro.props;
+const { href, label, more } = Astro.props;
 ---
 <a class="button" href={href}>
   <Ink />
-  {label}
+  {more ? <span>{label}<span class="wide"> {more}</span></span> : label}
   <svg class="arrow" viewBox="-2 -10 21 20" aria-hidden="true">
     <path d="M0 0h17m-8 -8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.2" />
   </svg>

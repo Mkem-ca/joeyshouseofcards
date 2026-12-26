@@ -1,7 +1,6 @@
 export type Listing = {
   id: string;
   title: string;
-  price: string;
   cents: number;
   href: string;
   photo: string;
@@ -11,12 +10,15 @@ export type Listing = {
 export type Shop = { listings: Listing[]; total?: number; feedback?: string };
 
 const emoji = /\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F|[\u200D\uFE0F\u20E3]/gu;
+const dollars = new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', trailingZeroDisplay: 'stripIfInteger' });
 
-export function tidy(listing: Listing): Listing {
+const price = (cents: number) => `${dollars.format(cents / 100)} CAD`;
+
+export function tidy(listing: Listing) {
   return {
     ...listing,
     title: listing.title.replace(emoji, ' ').replace(/\s+/g, ' ').trim(),
-    price: listing.price.replace(/\.00$/, ''),
+    price: price(listing.cents),
   };
 }
 
@@ -26,5 +28,5 @@ export function highestPriced(listings: Listing[], count: number) {
 
 export function lowestPrice(listings: Listing[], total?: number) {
   if (!listings.length || listings.length !== total) return undefined;
-  return tidy(listings.reduce((low, next) => (next.cents < low.cents ? next : low))).price;
+  return price(Math.min(...listings.map(({ cents }) => cents)));
 }
