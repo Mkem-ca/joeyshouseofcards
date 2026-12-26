@@ -1,39 +1,47 @@
 @font-face {
   font-family: Lilita;
-  src: url('/fonts/lilita-one.woff2') format('woff2');
+  src: url('/fonts/lilita-one-basic.woff2') format('woff2');
   font-display: swap;
+  unicode-range: U+20-7E, U+A0, U+A9, U+AE, U+B0, U+BD, U+C9, U+D7, U+E0, U+E7-E9, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+2122;
+}
+
+@font-face {
+  font-family: Lilita;
+  src: url('/fonts/lilita-one-accents.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+A1-A8, U+AA-AD, U+AF, U+B1-BC, U+BE-C8, U+CA-D6, U+D8-DF, U+E1-E6, U+EA-17F, U+20AC;
 }
 
 @font-face {
   font-family: Barlow;
-  src: url('/fonts/barlow-700-latin.woff2') format('woff2');
+  src: url('/fonts/barlow-700-basic.woff2') format('woff2');
   font-weight: 700;
   font-display: swap;
-  unicode-range: U+0020-00FF, U+0131, U+0152-0153, U+2013-2026, U+20AC, U+2122;
+  unicode-range: U+20-7E, U+A0, U+A9, U+AE, U+B0, U+BD, U+C9, U+D7, U+E0, U+E7-E9, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+2122;
 }
 
 @font-face {
   font-family: Barlow;
-  src: url('/fonts/barlow-700-more.woff2') format('woff2');
+  src: url('/fonts/barlow-700-accents.woff2') format('woff2');
   font-weight: 700;
   font-display: swap;
-  unicode-range: U+0100-0130, U+0132-0151, U+0154-017F;
+  unicode-range: U+A1-A8, U+AA-AD, U+AF, U+B1-BC, U+BE-C8, U+CA-D6, U+D8-DF, U+E1-E6, U+EA-17F, U+20AC;
 }
 
 @font-face {
   font-family: Barlow;
-  src: url('/fonts/barlow-800-latin.woff2') format('woff2');
+  src: url('/fonts/barlow-800-basic.woff2') format('woff2');
   font-weight: 800;
   font-display: swap;
-  unicode-range: U+0020-00FF, U+0131, U+0152-0153, U+2013-2026, U+20AC, U+2122;
+  unicode-range: U+20-7E, U+A0, U+A9, U+AE, U+B0, U+BD, U+C9, U+D7, U+E0, U+E7-E9, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+2122;
 }
 
 @font-face {
   font-family: Barlow;
-  src: url('/fonts/barlow-800-more.woff2') format('woff2');
+  src: url('/fonts/barlow-800-accents.woff2') format('woff2');
   font-weight: 800;
   font-display: swap;
-  unicode-range: U+0100-0130, U+0132-0151, U+0154-017F;
+  unicode-range: U+A1-A8, U+AA-AD, U+AF, U+B1-BC, U+BE-C8, U+CA-D6, U+D8-DF, U+E1-E6, U+EA-17F, U+20AC;
 }
 
 @font-face {

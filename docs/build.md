@@ -45,6 +45,18 @@ The pegs are in `Peg.astro`, the lines and the suits in `Prints.astro`. `Ink.ast
 - The yellow button grows to the right with its number. It stays when there are no cards.
 - A pressed button sinks into its base.
 
+## Fonts
+
+`public/fonts/` is cut from the fonts in `brand/fonts/`. `basic` holds the letters, digits and signs that English and nearly every title need. `accents` holds the rest, for example ä, č and ł, and a browser loads it only when a title has one. To cut a file again, for example with another letter in `basic`:
+
+```sh
+uvx --from 'fonttools[woff]' pyftsubset brand/fonts/Barlow-Bold.ttf \
+  --unicodes='U+20-7E,U+A0,…' --layout-features=kern,liga \
+  --flavor=woff2 --output-file=public/fonts/barlow-700-basic.woff2
+```
+
+The letters are the ones after `unicode-range` in `page.css`, without the spaces. `barlow-800` comes from `Barlow-ExtraBold.ttf`, `lilita-one` from `LilitaOne.ttf`. A changed file needs a new name.
+
 ## Small things that are there for a reason
 
 | What | Why |
@@ -56,7 +68,7 @@ The pegs are in `Peg.astro`, the lines and the suits in `Prints.astro`. `Ink.ast
 | `oldest` in `astro.config.mjs`, and `--full` with the two `@supports` lines in `page.css` | iPhones that stopped at iOS 15. The build used to shorten `max-width` into a form that Safari knows only since 16.4, and those phones got the computer layout. They also don't know the unit `cqw`, on which all sizes hang, nor `overflow: clip` |
 | `together` in `Prints.astro` | Keeps "2007-08", "BGS 9.5" and "/99" on one line |
 | `headers` in `vercel.json` and `tests/files.test.ts` | See "What is kept for how long". A changed file needs a new name, and the test fails without one |
-| Barlow in two files per weight, split by `unicode-range` in `page.css` | The first holds everything English needs, at two thirds of the size. The second, with letters such as č and ł, loads only when a title has one |
+| Each font in two files, split by `unicode-range` in `page.css` | See [Fonts](#fonts) |
 | `Almost Barlow` and `Almost Lilita` in `page.css` | Until the real letters arrive, the browser shows Arial at the same width and height. The text neither wraps differently nor jumps when they take over |
 | `preload` in `Page.astro`, styles inside the page (`inlineStylesheets`) | Letters and styles start to load with the first bytes. On a slow phone the real letters came after 2.6 seconds, now after 0.7 |
 | The last lines of `page.ts` | The photos wait until letters and script have had their turn (`loading="lazy"`), then all twelve load at once, so none is missing after a quick scroll |
