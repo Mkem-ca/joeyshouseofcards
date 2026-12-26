@@ -101,7 +101,7 @@ The letters are the ones after `unicode-range` in `page.css`, without the spaces
 
 | What | In the browser | On Vercel |
 | --- | --- | --- |
-| `/fonts`, `/brand`, `social-card.jpg`, the script | A year, without asking again | Until the next deploy |
+| `/fonts`, `/brand`, `social-card-2.jpg`, the script | A year, without asking again | Until the next deploy |
 | The page with the cards | Asks each time, and gets the finished page from Vercel's cache | 15 minutes, then it is made again in the background, see [listings.md](listings.md#how-fresh-the-cards-are) |
 | The photos of the cards | A year | A year, also after a deploy |
 | `favicon.ico`, `robots.txt`, `sitemap.xml`, `404.html` | Vercel's default, because their names can't change | Until the next deploy |
