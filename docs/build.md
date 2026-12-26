@@ -60,7 +60,7 @@ The pegs are in `Peg.astro`, the lines and the suits in `Prints.astro`. `Ink.ast
 | `Almost Barlow` and `Almost Lilita` in `page.css` | Until the real letters arrive, the browser shows Arial at the same width and height. The text neither wraps differently nor jumps when they take over |
 | `preload` in `Page.astro`, styles inside the page (`inlineStylesheets`) | Letters and styles start to load with the first bytes. On a slow phone the real letters came after 2.6 seconds, now after 0.7 |
 | The last lines of `page.ts` | The photos wait until letters and script have had their turn (`loading="lazy"`), then all twelve load at once, so none is missing after a quick scroll |
-| `passthroughImageService` in `astro.config.mjs` | The page converts no pictures. Without this line Vercel's function carried a 19 MB image converter |
+| `passthroughImageService` in `astro.config.mjs` | The page itself converts no pictures. Vercel does it outside, see [listings.md](listings.md#photos). Without this line the page's function carried a 19 MB image converter |
 | The slashes in `.vercelignore` | `/brand` keeps only the folder at the top away from Vercel. Without the slash the line also takes `public/brand`, and the logo is missing on the site. `tests/files.test.ts` watches this |
 | The shake in `wire.ts` starts from `pointermove`, not from `pointerenter` or `:hover` | Only a mouse that has really moved starts it, once, and not while the page scrolls. At a card's lower edge the shake used to push the card out from under the mouse and back, without end |
 | `at-the-foot` in `page.css`, set by the observer at the end of `page.ts`. It turns `html` and `body` lime, while `main` carries the sky | Safari shows that colour below the end of the page, behind the toolbar of an iPhone. Without it a blue band stood under the slime. On phones the body has to change as well, because its colour lies over the one of `html`. On wider screens it doesn't, or the bar at the top would turn green |
@@ -89,6 +89,7 @@ The pegs are in `Peg.astro`, the lines and the suits in `Prints.astro`. `Ink.ast
 | --- | --- | --- |
 | `/fonts`, `/brand`, `social-card.jpg`, the script | A year, without asking again | Until the next deploy |
 | The page with the cards | Asks each time, and gets the finished page from Vercel's cache | 15 minutes, then it is made again in the background, see [listings.md](listings.md#how-fresh-the-cards-are) |
+| The photos of the cards | A year | A year, also after a deploy |
 | `favicon.ico`, `robots.txt`, `sitemap.xml`, `404.html` | Vercel's default, because their names can't change | Until the next deploy |
 
 The first visit after a deploy waits two to four seconds, because the page doesn't exist yet. Open it once yourself after each one.

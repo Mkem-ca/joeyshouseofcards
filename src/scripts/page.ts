@@ -200,6 +200,14 @@ reduced.addEventListener('change', () => {
 });
 
 const photos = document.querySelectorAll<HTMLImageElement>('.print img');
+photos.forEach((photo) => {
+  const original = () => {
+    const sizes = [400, 640, 960].map((edge) => `${photo.src.replace('960.jpg', `${edge}.webp`)} ${edge * 0.75}w`);
+    photo.srcset = sizes.join(', ');
+  };
+  if (photo.complete && !photo.naturalWidth) original();
+  else photo.addEventListener('error', original, { once: true });
+});
 const fetchAll = () => photos.forEach((photo) => { photo.loading = 'eager'; });
 if (document.readyState === 'complete') fetchAll();
 else window.addEventListener('load', fetchAll, { once: true });

@@ -6,7 +6,7 @@ import { problem } from '../live/cards.ts';
 
 process.env.EBAY_APP_ID = process.env.EBAY_CERT_ID = 'test';
 const file = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url));
-const { routes } = JSON.parse(String(file('.vercel/output/config.json')));
+const { routes, images } = JSON.parse(String(file('.vercel/output/config.json')));
 const home = routes.find(({ dest }: { dest?: string }) => dest?.startsWith('/_isr?')).dest.replace('$1', '/');
 const entry = new URL('../../.vercel/output/functions/_isr.func/.vercel/output/server/entry.mjs', import.meta.url);
 const { default: page } = await import(entry.href);
@@ -33,6 +33,15 @@ test('with an answer it shows the cards, and every file it asks for exists', asy
   assert.equal(html.match(/class="print"/g)?.length, Math.min(grabs.count, 12));
   assert.equal(problem(html), undefined);
   assert.match(problem(html.replace(/data-made="[^"]+/, 'data-made="2026-12-01T00:00:00Z'))!, /old cards/);
+  const photos = html.replaceAll('&amp;', '&').match(/\/_vercel\/image\?[^" ]+/g) ?? [];
+  const [source] = images.remotePatterns;
+  assert.ok(photos.length > 12);
+  for (const photo of photos) {
+    const { searchParams } = new URL(photo, 'https://example.com');
+    const { hostname, pathname, search } = new URL(searchParams.get('url')!);
+    assert.ok(images.sizes.includes(Number(searchParams.get('w'))) && images.qualities.includes(Number(searchParams.get('q'))), photo);
+    assert.ok(new RegExp(source.hostname).test(hostname) && new RegExp(source.pathname).test(pathname) && search === source.search, photo);
+  }
   const asked = [...html.matchAll(/(?:href|src)="(\/[^"]+\.\w+)"|url\(["']?(\/[^"')]+)|https:\/\/joeyshouseofcards\.com(\/[^"]+\.\w+)"/g)];
   const files = asked.map(([, ...found]) => found.find(Boolean)).filter((path) => !path!.startsWith('/_vercel/'));
   assert.ok(files.length > 10);

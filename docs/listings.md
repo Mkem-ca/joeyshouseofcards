@@ -12,7 +12,7 @@ Three more things come with eBay's answer: the number of listings and the lowest
 | `sources.ts` | Asks eBay first, then Auction Nudge |
 | `ebay.ts`, `auction-nudge.ts` | The two sources |
 | `listing.ts` | What a listing is. Sorts listings, and tidies title and price |
-| `photos.ts` | Asks for each photo's size, and leaves out cards whose photo is missing |
+| `photos.ts` | Asks for each photo's size, leaves out cards whose photo is missing, and writes the addresses of the photos |
 | `remember.ts` | Keeps the answer for a while |
 | `recorded.ts` | The recorded cards, instead of live ones |
 
@@ -34,6 +34,12 @@ The second one steps in when eBay refuses, takes longer than 8 seconds, or when 
 ## Photos
 
 A card needs its photo's width and height, so the page asks eBay's photo server for the sixteen dearest and shows the first twelve that answer within 8 seconds. One broken photo costs one card, not the page. If more than half are missing, visitors keep the page from before.
+
+Visitors load the photos from Vercel, not from eBay. Vercel takes eBay's largest version, makes it as wide as the screen needs and sends it as AVIF or WebP, at about a third of the weight. Nothing is cut off. The widths and the quality are in `conversion` in `photos.ts`, and `npm run test:page` fails when the page asks for something that Vercel wouldn't convert.
+
+- A new card costs one conversion for each width and format that somebody asks for, eighteen at most. Vercel's free plan has 5,000 a month. The result is kept for a year, also after a deploy.
+- If Vercel refuses a photo, the page shows eBay's own instead, on the line (`page.ts`) and up close (`sleeve.ts`), at about three times the weight. `npm run dev` always shows eBay's.
+- On a phone a photo is 39% as wide as the page, but `sizes` in `Prints.astro` says 33. Phones have so many pixels that nobody sees the difference, and the photos weigh a quarter to a third less.
 
 ## How fresh the cards are
 

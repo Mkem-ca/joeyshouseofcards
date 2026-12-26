@@ -2,6 +2,7 @@ import { cp } from 'node:fs/promises';
 import { defineConfig, envField, passthroughImageService } from 'astro/config';
 import vercel from '@astrojs/vercel';
 import { loadEnv } from 'vite';
+import { conversion } from './src/lib/photos.ts';
 
 const { DEV_HOST } = loadEnv('development', process.cwd(), 'DEV_');
 const recorded = process.env.STORE === 'recorded';
@@ -11,7 +12,7 @@ const pick = (process.env.PICK ?? '').split(',').filter(Boolean);
 export default defineConfig({
   site: 'https://joeyshouseofcards.com',
   output: 'static',
-  adapter: recorded ? undefined : vercel({ isr: { expiration: 15 * 60 } }),
+  adapter: recorded ? undefined : vercel({ isr: { expiration: 15 * 60 }, imagesConfig: conversion }),
   build: { inlineStylesheets: 'always' },
   devToolbar: { enabled: false },
   image: { service: passthroughImageService() },
