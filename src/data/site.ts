@@ -9,7 +9,7 @@ export const site = {
   address: 'https://joeyshouseofcards.com/',
 };
 
-const email = 'info@mkem.ca';
+const email = 'mikey@mkem.ca';
 
 export const links = {
   store: 'https://www.ebay.ca/usr/joeys_little_house_of_cards',
