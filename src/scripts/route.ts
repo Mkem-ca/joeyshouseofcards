@@ -192,8 +192,9 @@ export function route(wire?: ReturnType<typeof rigging>) {
     add(y - 0.515 * vh, mid - 391 * u, y, 0.72 * u, -22, 'hang', 0.54);
   }
   const diveX = narrow ? mid + 42 * u : mid - 400 * u;
-  add(pocket - 113 * u, diveX, about - (narrow ? 48 : 72) * u, 0.34 * u, 22, 'hang', 0.6, 2, false, 0.4);
-  add(pocket - 84 * u, diveX, about - 45 * u, 0, 10, 'roll', 0.75);
+  const button = document.querySelector('.shop-end .button')!.getBoundingClientRect().bottom + scrollY;
+  add(pocket - 113 * u, diveX, narrow ? button - 22 * u : about - 72 * u, 0.34 * u, 22, 'hang', 0.6, 2, false, 0.4);
+  add(pocket - 84 * u, diveX, narrow ? button - 10 * u : about - 45 * u, 0, 10, 'roll', 0.75);
   const rim = book.width / 664;
   add(pocket - 46 * u, book.left + rim * 566, book.top + scrollY + rim * 10, 0, 5, 'hang', -0.6);
   add(pocket, book.left + rim * 550, book.top + scrollY + rim * 62, rim * 0.78, 18, 'hang', -0.26, 0, false, 0.78);
