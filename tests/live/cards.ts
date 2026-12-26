@@ -10,19 +10,33 @@ export function problem(page: string) {
 
 const wait = (minutes: number) => new Promise((done) => setTimeout(done, minutes * 60_000));
 
-async function open(address: string) {
-  const response = await fetch(address, { signal: AbortSignal.timeout(30_000) });
+const reason = (error: unknown) => (error instanceof Error ? error.message : error);
+
+async function open(address: string | URL, accept = '*/*') {
+  const response = await fetch(address, { headers: { accept }, signal: AbortSignal.timeout(30_000) });
   if (!response.ok) throw new Error(`it answers with status ${response.status}`);
   return response.text();
+}
+
+async function missing(page: string, address: string) {
+  const photos = new Set(page.replaceAll('&amp;', '&').match(/\/_vercel\/image\?[^" ]+/g));
+  for (const photo of photos) {
+    try {
+      await open(new URL(photo, address), 'image/avif,image/webp');
+    } catch (error) {
+      return `Vercel doesn't deliver a photo (${reason(error)}): ${photo}. Visitors get eBay's own photo instead, which weighs about three times as much.`;
+    }
+  }
 }
 
 async function look(address: string) {
   try {
     await open(address);
     await wait(1);
-    return problem(await open(address));
+    const page = await open(address);
+    return problem(page) ?? (await missing(page, address));
   } catch (error) {
-    return `${address} can't be opened: ${error instanceof Error ? error.message : error}.`;
+    return `${address} can't be opened: ${reason(error)}.`;
   }
 }
 

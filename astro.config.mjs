@@ -2,16 +2,21 @@ import { cp } from 'node:fs/promises';
 import { defineConfig, envField, passthroughImageService } from 'astro/config';
 import vercel from '@astrojs/vercel';
 import { loadEnv } from 'vite';
+import { conversion } from './src/lib/photos.ts';
 
 const { DEV_HOST } = loadEnv('development', process.cwd(), 'DEV_');
 const recorded = process.env.STORE === 'recorded';
 const oldest = ['chrome100', 'edge100', 'firefox100', 'safari15'];
+const withoutBlanks = {
+  name: 'drawings-without-blanks',
+  transform: (code, id) => (id.endsWith('.svg?raw') ? code.replace(/>(?:\\n|\s)+</g, '><') : undefined),
+};
 const pick = (process.env.PICK ?? '').split(',').filter(Boolean);
 
 export default defineConfig({
   site: 'https://joeyshouseofcards.com',
   output: 'static',
-  adapter: recorded ? undefined : vercel({ isr: { expiration: 15 * 60 } }),
+  adapter: recorded ? undefined : vercel({ isr: { expiration: 15 * 60 }, imagesConfig: conversion }),
   build: { inlineStylesheets: 'always' },
   devToolbar: { enabled: false },
   image: { service: passthroughImageService() },
@@ -23,6 +28,7 @@ export default defineConfig({
     },
   },
   vite: {
+    plugins: [withoutBlanks],
     build: { target: oldest, cssTarget: oldest },
     define: {
       __RECORDED_STORE__: JSON.stringify(recorded),

@@ -14,12 +14,12 @@ One page, made with Astro 7, for Vercel. Unknown addresses get `src/pages/404.as
 | What moves, and when | `src/scripts/`, see [motion.md](motion.md) |
 | Where the cards come from | `src/lib/`, see [listings.md](listings.md) |
 | The check that builds the site and draws the page | `tests/built/page.test.ts`, started by `npm run test:page` |
-| The daily look at the live site | `.github/workflows/cards.yml`, `tests/live/cards.ts`, see [listings.md](listings.md#when-the-cards-stop-coming) |
+| The look at the live site, daily and after each deploy | `.github/workflows/cards.yml`, `tests/live/cards.ts`, see [listings.md](listings.md#when-the-cards-stop-coming) |
 | Recorded listings and photos, for building and testing without the internet | `tests/recorded/`, read by `src/lib/recorded.ts` |
 
 ## Drawings
 
-All drawings are SVG inside the page, so scripts can move their parts. All words are HTML text.
+All drawings are SVG inside the page, so scripts can move their parts. All words are HTML text. The build takes the blanks and line breaks between the tags out (`withoutBlanks` in `astro.config.mjs`), so the files in `src/art/` can stay readable.
 
 | In `src/art/` | What it is |
 | --- | --- |
@@ -45,6 +45,18 @@ The pegs are in `Peg.astro`, the lines and the suits in `Prints.astro`. `Ink.ast
 - The yellow button grows to the right with its number. It stays when there are no cards.
 - A pressed button sinks into its base.
 
+## Fonts
+
+`public/fonts/` is cut from the fonts in `brand/fonts/`. `basic` holds the letters, digits and signs that English and nearly every title need. `accents` holds the rest, for example ä, č and ł, and a browser loads it only when a title has one. To cut a file again, for example with another letter in `basic`:
+
+```sh
+uvx --from 'fonttools[woff]' pyftsubset brand/fonts/Barlow-Bold.ttf \
+  --unicodes='U+20-7E,U+A0,…' --layout-features=kern,liga \
+  --flavor=woff2 --output-file=public/fonts/barlow-700-basic.woff2
+```
+
+The letters are the ones after `unicode-range` in `page.css`, without the spaces. `barlow-800` comes from `Barlow-ExtraBold.ttf`, `lilita-one` from `LilitaOne.ttf`. A changed file needs a new name.
+
 ## Small things that are there for a reason
 
 | What | Why |
@@ -56,11 +68,11 @@ The pegs are in `Peg.astro`, the lines and the suits in `Prints.astro`. `Ink.ast
 | `oldest` in `astro.config.mjs`, and `--full` with the two `@supports` lines in `page.css` | iPhones that stopped at iOS 15. The build used to shorten `max-width` into a form that Safari knows only since 16.4, and those phones got the computer layout. They also don't know the unit `cqw`, on which all sizes hang, nor `overflow: clip` |
 | `together` in `Prints.astro` | Keeps "2007-08", "BGS 9.5" and "/99" on one line |
 | `headers` in `vercel.json` and `tests/files.test.ts` | See "What is kept for how long". A changed file needs a new name, and the test fails without one |
-| Barlow in two files per weight, split by `unicode-range` in `page.css` | The first holds everything English needs, at two thirds of the size. The second, with letters such as č and ł, loads only when a title has one |
+| Each font in two files, split by `unicode-range` in `page.css` | See [Fonts](#fonts) |
 | `Almost Barlow` and `Almost Lilita` in `page.css` | Until the real letters arrive, the browser shows Arial at the same width and height. The text neither wraps differently nor jumps when they take over |
-| `preload` in `Page.astro`, styles inside the page (`inlineStylesheets`) | Letters and styles start to load with the first bytes. On a slow phone the real letters came after 2.6 seconds, now after 0.7 |
+| `preload` in `Page.astro`, styles inside the page (`inlineStylesheets`) | Letters and styles start to load with the first bytes. On a slow phone the real letters came after 2.6 seconds, now after 0.6 |
 | The last lines of `page.ts` | The photos wait until letters and script have had their turn (`loading="lazy"`), then all twelve load at once, so none is missing after a quick scroll |
-| `passthroughImageService` in `astro.config.mjs` | The page converts no pictures. Without this line Vercel's function carried a 19 MB image converter |
+| `passthroughImageService` in `astro.config.mjs` | The page itself converts no pictures. Vercel does it outside, see [listings.md](listings.md#photos). Without this line the page's function carried a 19 MB image converter |
 | The slashes in `.vercelignore` | `/brand` keeps only the folder at the top away from Vercel. Without the slash the line also takes `public/brand`, and the logo is missing on the site. `tests/files.test.ts` watches this |
 | The shake in `wire.ts` starts from `pointermove`, not from `pointerenter` or `:hover` | Only a mouse that has really moved starts it, once, and not while the page scrolls. At a card's lower edge the shake used to push the card out from under the mouse and back, without end |
 | `at-the-foot` in `page.css`, set by the observer at the end of `page.ts`. It turns `html` and `body` lime, while `main` carries the sky | Safari shows that colour below the end of the page, behind the toolbar of an iPhone. Without it a blue band stood under the slime. On phones the body has to change as well, because its colour lies over the one of `html`. On wider screens it doesn't, or the bar at the top would turn green |
@@ -72,6 +84,8 @@ The pegs are in `Peg.astro`, the lines and the suits in `Prints.astro`. `Ink.ast
 | `viewport-fit=cover` in `Page.astro`, with `--before` and `--after` in `page.css` | On an iPhone held sideways Safari kept a strip free on both sides and filled it with the colour of the page: turquoise beside the navy cards, lime at the foot. Now the drawings run to both edges, and words and cards stay clear of the camera |
 | `follow` in `inspection.ts` | After pinching in on a card and out again, Safari had moved the page, and the card hung too low with its button behind the toolbar |
 | `.caption .button` sets its own line, corners and shadow | The card up close stands outside `main`, where the sizes of the other buttons come from. In low, wide windows the button had square corners |
+| `inspection.ts` sets the width of `body` while a card is open | The bar for scrolling disappears then, and the page would jump to the right. The width used to hang on a variable on `html`, and changing that made the browser work out the style of every element again |
+| `boxes` at the top of `page.ts` | The two monsters are measured before the script changes any drawing. Afterwards the browser had to lay the drawing out again for each |
 | The step that `inspection.ts` adds to the browser's history | Back closes an open card. Without the step it left the site. The address stays the same, so Vercel Analytics counts no second visit. When the page has to load again after eBay, `pageshow` takes a step that was left over away |
 | `100svh / 655` in `page.css` | On low laptop windows the opening shrinks until both buttons and the feedback line are in view, but never below nine tenths of a pixel per drawing unit. The heading above the cards shrinks with it, because it stands on the same slime |
 | The last block for windows under 350 pixels in `page.css` | Somebody who enlarges the page on a phone gets a narrower window, and sizes that hang on its width shrink at the same rate: the words stayed as small as before. In this block they have a size of their own, and the parts stand below each other |
@@ -87,28 +101,29 @@ The pegs are in `Peg.astro`, the lines and the suits in `Prints.astro`. `Ink.ast
 
 | What | In the browser | On Vercel |
 | --- | --- | --- |
-| `/fonts`, `/brand`, `social-card.jpg`, the script | A year, without asking again | Until the next deploy |
+| `/fonts`, `/brand`, `social-card-2.jpg`, the script | A year, without asking again | Until the next deploy |
 | The page with the cards | Asks each time, and gets the finished page from Vercel's cache | 15 minutes, then it is made again in the background, see [listings.md](listings.md#how-fresh-the-cards-are) |
+| The photos of the cards | A year | A year, also after a deploy |
 | `favicon.ico`, `robots.txt`, `sitemap.xml`, `404.html` | Vercel's default, because their names can't change | Until the next deploy |
 
-The first visit after a deploy waits two to four seconds, because the page doesn't exist yet. Open it once yourself after each one.
+The first visit after a deploy waits two to four seconds, because the page doesn't exist yet. GitHub makes that visit, see [listings.md](listings.md#when-the-cards-stop-coming). Until the repository knows the address, open the page once yourself after each deploy.
 
 To check on the live site: `curl -sI https://joeyshouseofcards.com/brand/logo.svg | grep -iE "^(age|cache-control)"` should show `max-age=31536000, immutable`.
 
 ## Speed
 
-Measured on 25 December 2026 with live cards, compressed and over HTTP/2. A change shouldn't make any of these clearly worse.
+Measured on 25 December 2026 over HTTP/2, compressed, with a local stand-in for Vercel that sends the photos as AVIF. A change shouldn't make any of these clearly worse.
 
 | On a slow phone (slow 4G, processor slowed down four times) | Milliseconds after the first byte |
 | --- | --- |
-| First view | 272 |
-| The real letters | 709 |
-| The script: monsters move, cards come up close | 1,553 |
-| First photo | 1,860 |
-| All twelve photos | 3,771 |
+| First view | 251 |
+| The real letters | 550 |
+| First photo | 986 |
+| The script: monsters move, cards come up close | 1,167 |
+| All twelve photos | 2,148 |
 
 Links work from the first view on, because they need no script.
 
-- **Lighthouse:** 100 in every category on a computer. On a phone 100 for access, best practices and search, and 96 for speed.
-- **Weight:** 122 KB for the page with letters, logo and script. The twelve photos come on top, 570 to 840 KB on a phone.
+- **Lighthouse**, before the photos came from Vercel: 100 in every category on a computer. On a phone 100 for access, best practices and search, and 96 for speed.
+- **Weight:** 114 KB for the page with letters, logo and script. The twelve photos come on top, 220 to 290 KB on a phone.
 - **Work per frame:** the goal is under 5 ms. On a computer nine of ten frames need less than 3.

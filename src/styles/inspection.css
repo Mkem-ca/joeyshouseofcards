@@ -3,7 +3,6 @@ html.inspecting {
   overscroll-behavior: none;
 }
 
-html.inspecting body { width: min(100%, 100vw - var(--gutter)); }
 .print, .button, .sleeve, .put-back { -webkit-tap-highlight-color: transparent; }
 
 .inspection {

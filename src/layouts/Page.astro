@@ -3,7 +3,7 @@ import Analytics from '@vercel/analytics/astro';
 import { footer, links, site } from '../data/site.ts';
 import '../styles/page.css';
 
-const fonts = ['lilita-one', 'barlow-700-latin', 'barlow-800-latin'];
+const fonts = ['lilita-one-basic', 'barlow-700-basic', 'barlow-800-basic'];
 const names = { name: site.name, alternateName: site.otherNames, url: site.address };
 const business = {
   '@context': 'https://schema.org',
@@ -15,7 +15,7 @@ const business = {
       description: site.description,
       email: footer.email,
       logo: `${site.address}brand/logo-512.png`,
-      image: `${site.address}social-card.jpg`,
+      image: `${site.address}social-card-2.jpg`,
       sameAs: [links.store, links.instagram],
     },
     {
@@ -47,7 +47,7 @@ const business = {
     <meta property="og:title" content={site.title} />
     <meta property="og:description" content={site.description} />
     <meta property="og:url" content={site.address} />
-    <meta property="og:image" content={`${site.address}social-card.jpg`} />
+    <meta property="og:image" content={`${site.address}social-card-2.jpg`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={site.picture} />

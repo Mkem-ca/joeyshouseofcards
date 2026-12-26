@@ -24,15 +24,16 @@ function schedule() {
   if (!frame && !reduced.matches && !document.hidden) frame = requestAnimationFrame(paint);
 }
 
+const bodies = ['big', 'little'].map((name) => svg.querySelector<SVGGElement>('#' + name + '-body')!);
+const boxes = bodies.map((body) => body.getBBox());
 const upstairsEyes = gaze('big');
 const big = new Monster('big', schedule, upstairsEyes);
 const little = new Monster('little', schedule);
 const pair = [big, little];
-const opening = pair.map((actor) => {
-  const body = svg.querySelector<SVGGElement>('#' + actor.name + '-body')!;
-  const bounds = body.getBBox();
+const opening = pair.map((actor, i) => {
+  const body = bodies[i];
   const view = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-  for (const key of ['x', 'y', 'width', 'height'] as const) view.setAttribute(key, String(bounds[key]));
+  for (const key of ['x', 'y', 'width', 'height'] as const) view.setAttribute(key, String(boxes[i][key]));
   view.setAttribute('fill', 'none');
   house.append(view);
   return {
@@ -200,6 +201,14 @@ reduced.addEventListener('change', () => {
 });
 
 const photos = document.querySelectorAll<HTMLImageElement>('.print img');
+photos.forEach((photo) => {
+  const original = () => {
+    const sizes = [400, 640, 960].map((edge) => `${photo.src.replace('960.jpg', `${edge}.webp`)} ${edge * 0.75}w`);
+    photo.srcset = sizes.join(', ');
+  };
+  if (photo.complete && !photo.naturalWidth) original();
+  else photo.addEventListener('error', original, { once: true });
+});
 const fetchAll = () => photos.forEach((photo) => { photo.loading = 'eager'; });
 if (document.readyState === 'complete') fetchAll();
 else window.addEventListener('load', fetchAll, { once: true });

@@ -2,7 +2,7 @@ import { inferRemoteSize } from 'astro/assets/utils';
 import { EBAY_APP_ID, EBAY_CERT_ID } from 'astro:env/server';
 import { grabs } from '../data/site.ts';
 import { lowestPrice } from './listing.ts';
-import { withPhotos, type Print } from './photos.ts';
+import { fromEbay, fromVercel, withPhotos, type Print } from './photos.ts';
 import { remember } from './remember.ts';
 import { fetchListings } from './sources.ts';
 
@@ -11,7 +11,8 @@ export type Display = { prints: Print[]; total?: number; from?: string; feedback
 
 const live = remember(14 * 60_000, async (): Promise<Display> => {
   const { listings, total, feedback } = await fetchListings({ id: EBAY_APP_ID, secret: EBAY_CERT_ID });
-  const prints = await withPhotos(listings, grabs.count, inferRemoteSize);
+  const cards = await withPhotos(listings, grabs.count, inferRemoteSize);
+  const prints = cards.map(import.meta.env.PROD ? fromVercel : fromEbay);
   return { prints, total, from: lowestPrice(listings, total), feedback };
 });
 

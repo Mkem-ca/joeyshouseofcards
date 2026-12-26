@@ -1,5 +1,19 @@
 import { curve, ease } from './poses.ts';
 
+function picture(address: string) {
+  const image = new Image();
+  image.alt = '';
+  image.draggable = false;
+  image.src = address;
+  return image;
+}
+
+async function decoded(address: string) {
+  const image = picture(address);
+  await image.decode();
+  return image;
+}
+
 export function displayCase(dialog: HTMLDialogElement) {
   const find = <T extends HTMLElement = HTMLElement>(selector: string) => dialog.querySelector<T>(selector)!;
   const caption = find('.caption'),
@@ -41,20 +55,12 @@ export function displayCase(dialog: HTMLDialogElement) {
     }
     action.href = sleeve.href = print.href;
     aspect = Number(image.getAttribute('width')) / Number(image.getAttribute('height'));
-    const small = new Image();
-    small.alt = '';
-    small.draggable = false;
-    small.src = image.currentSrc || image.src;
-    windowBox.replaceChildren(small);
+    windowBox.replaceChildren(picture(image.currentSrc || image.src));
     const id = ++request;
-    if (image.dataset.large && image.dataset.large !== small.src) {
-      const large = new Image();
-      large.alt = '';
-      large.draggable = false;
-      large.src = image.dataset.large;
-      large
-        .decode()
-        .then(() => {
+    if (image.dataset.large) {
+      decoded(image.dataset.large)
+        .catch(() => decoded(image.src.replace('960.jpg', '1600.webp')))
+        .then((large) => {
           if (id === request && dialog.open) windowBox.replaceChildren(large);
         })
         .catch(() => {});

@@ -3,6 +3,8 @@ name: Cards
 on:
   schedule:
     - cron: '17 15 * * *'
+  repository_dispatch:
+    types: [vercel.deployment.promoted]
   workflow_dispatch:
 
 permissions:

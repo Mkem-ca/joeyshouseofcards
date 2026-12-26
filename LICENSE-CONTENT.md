@@ -9,7 +9,7 @@ The following are **not** open source. They remain © Joey's Little House of Car
 - The photographs.
 - The texts of the website.
 
-You find them mainly in `brand/`, `public/brand/`, `public/social-card.jpg`, `public/favicon.ico`, `src/art/`, `src/data/site.ts` and `tests/recorded/`, and as drawings inside `src/components/` and `src/scripts/`.
+You find them mainly in `brand/`, `public/brand/`, `public/social-card-2.jpg`, `public/favicon.ico`, `src/art/`, `src/data/site.ts` and `tests/recorded/`, and as drawings inside `src/components/` and `src/scripts/`.
 
 ## What you may do without asking
 

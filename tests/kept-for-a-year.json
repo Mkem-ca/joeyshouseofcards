@@ -3,10 +3,11 @@
   "brand/favicon.svg": "db8c94285bfbcb7c8a0de27991b5394f357ee099fc8e6d7e7c9edc55346d1802",
   "brand/logo-512.png": "e76aaf7ab03e5de2c8e71c8758f27231dbe16ae6f77b456dcbfa23df36235fe1",
   "brand/logo.svg": "2d8cee79f7df5a5c1528c3a4dff38dade63e87dc93a4c1a1850058fc546c59a2",
-  "fonts/barlow-700-latin.woff2": "dddd2bf4b36a823d28830c138171462eb68cf0c92a1c23c2fb59c0aa28d525f1",
-  "fonts/barlow-700-more.woff2": "5f67a20ea028854fde29c941c915b5bb586a6eec14fddf2af3765a8d991b104c",
-  "fonts/barlow-800-latin.woff2": "975ff8c76a6bb67dbe6e604fa40120aacc6f89f9fdf37d58198e5f5da18e91b5",
-  "fonts/barlow-800-more.woff2": "edab994b868189544f96e9693f5b9b58f08b7d0978f17d20b211fad9097b45db",
-  "fonts/lilita-one.woff2": "4f140e18ecbadf72656483f8503ba0f6e88ad1df1e0e5532e2f779d8b1c0e388",
-  "social-card.jpg": "7a05d1b3f85bdbf58039c17426814fdb7549805678e8f0c7cd0c039638e11c77"
+  "fonts/barlow-700-accents.woff2": "3dbae222f6b92caebc337c3ffcb7866321cef532ff5ab2585c24f41e73d67ee8",
+  "fonts/barlow-700-basic.woff2": "09a3d2b3f684624cd91d42c65e929a5c19b03fe1c36c8dca5d0c5aa96af869d8",
+  "fonts/barlow-800-accents.woff2": "7cd3161b423d554655bc541c3da530903fbf43f9b6c2c32ba57a69c5202c9f5c",
+  "fonts/barlow-800-basic.woff2": "d62dd0017c91669fe9d47a26e48c2516db6a77b227642237d7a995315150e9db",
+  "fonts/lilita-one-accents.woff2": "80a4421b196337ce0623be8eed8659eb37605cffe0368222cbad86d1d627e65d",
+  "fonts/lilita-one-basic.woff2": "27916a3676400332c5843192689a141c895346c7ff23773fdc0bac43c9e6ae08",
+  "social-card-2.jpg": "32dd1b9310f1f59fb7041c1533b75b4df56ef7e86e5040764155fe00e3786760"
 }
