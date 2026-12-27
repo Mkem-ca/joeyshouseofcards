@@ -1,101 +1,70 @@
-# Putting the site online
+# The live site
 
-**It isn't online yet.** On 26 December 2026 joeyshouseofcards.com still shows the previous site, and this one has never run on Vercel. These are the steps, in their order. They also fit a move to another Vercel account.
+https://joeyshouseofcards.com is online since 27 December 2026. It runs on Vercel, straight from this repository:
 
-The commands are for version 69.10 of Vercel's command line tool. Nobody has run them for this site yet, so look at `npx vercel <command> --help` when one of them complains.
+- **Everything that gets into `main` goes live by itself,** usually within a minute. It does so even when its tests fail, so wait for the check `site` before you merge.
+- **Every pull request gets a test version of its own,** with a link in the pull request. Only people with access to the Vercel project can open it.
+- **A pull request from somebody else's copy of the repository** is built only after the maintainer allows it. Read the change first, because a build can read the keys.
 
-## 1. Test it in private
+## How Vercel is set up
 
-```sh
-npx vercel login
-npx vercel project create joeyshouseofcards
-npx vercel project protection enable joeyshouseofcards --vercel-authentication --deployment-type all
-npx vercel project web-analytics enable joeyshouseofcards
-npx vercel env add EBAY_APP_ID --project joeyshouseofcards --environment production,preview --sensitive
-npx vercel env add EBAY_CERT_ID --project joeyshouseofcards --environment production,preview --sensitive
-```
+| Setting | Value |
+| --- | --- |
+| Build | Nothing to set by hand. It comes from `vercel.json`, `astro.config.mjs` and the Node version in `package.json` |
+| Environment variables | `EBAY_APP_ID` and `EBAY_CERT_ID`, for Production and Preview, see [listings.md](listings.md#settings). A changed key counts from the next deploy on |
+| Domains | `joeyshouseofcards.com` is the main one. `www.joeyshouseofcards.com` leads to it with status 308. The other way round, every address that the page gives for itself would be a detour |
+| DNS | An A record for `@` and a CNAME for `www`, with the values that Vercel shows under Domains. If the DNS provider has a proxy, it stays off for both |
+| Analytics | Web Analytics is on |
 
-The protection comes before the first version goes up, because that one gets a public address. With it, only people with access to the Vercel project can open the site. The last two commands ask for the eBay key, see [listings.md](listings.md#settings).
+## After a change
 
-Send the site up from a fresh copy, so that only files from the repository get there:
-
-```sh
-gh repo clone Mkem-ca/joeyshouseofcards fresh-copy
-cd fresh-copy
-npx vercel deploy --prod --project joeyshouseofcards
-```
-
-Open the address that it prints, twice, because the first visit takes a few seconds. Then go through this list. `npx vercel curl` gets past the protection, plain `curl` doesn't.
+Open the site twice, because the first visit after a deploy can take a few seconds. Most changes need only a look at the page. After a change to the cards, the photos, the caching or Vercel's settings, go through this list:
 
 | Look at | It's right when |
 | --- | --- |
-| The yellow button below the cards | It says "Shop all" and a number. Without a number the eBay key doesn't work there, and the cards come from the second source |
+| The yellow button below the cards | It says "Shop all" and a number. Without a number the eBay key doesn't work, and the cards come from the second source |
 | The gold strip | It shows the shop's rating. That needs the eBay key too |
 | The photos | They are sharp on a phone and on a large screen, and their addresses start with `/_vercel/image`. The quality is in `conversion` in `src/lib/photos.ts` |
-| `npx vercel curl /brand/logo.svg --deployment <address> -- -sI` | `cache-control` says `max-age=31536000, immutable` |
-| `npx vercel curl / --deployment <address> -- -sI`, twice | `x-vercel-cache` says `HIT` the second time |
-| `/home`, `/wp-sitemap.xml` and `/wp-login.php` | The first leads to the page, the second to `/sitemap.xml`, and the third answers "not found" |
+| `curl -sI https://joeyshouseofcards.com/brand/logo.svg` | `cache-control` says `max-age=31536000, immutable` |
+| `curl -sI https://joeyshouseofcards.com/`, twice | `x-vercel-cache` says `HIT` the second time |
+| `/home` and `/wp-sitemap.xml`, addresses of the previous site | The first leads to the page, the second to `/sitemap.xml` |
 | An iPhone, an iPad, an Android phone and a Windows computer | Everything under "Check your work" in [`AGENTS.md`](../AGENTS.md) is fine. Also swipe an open card away, leave one with Back, and turn the phone while one is open |
-| Speed | Lighthouse and the times are no worse than in [build.md](build.md#speed). Write the new numbers there |
+| Speed | Lighthouse and the times are no worse than in [build.md](build.md#speed) |
 
-Every version that people open asks eBay for itself. The test can need up to 96 searches a day of its own, beside those of the live site.
+After a change to the domain or its DNS, all four addresses have to end at `https://joeyshouseofcards.com/` with 200 and the word `Vercel`:
 
-## 2. Watch the bots
+```sh
+for a in {http,https}://{,www.}joeyshouseofcards.com; do curl -sLo /dev/null -w '%{http_code} %{url_effective} %header{server}\n' $a; done
+```
 
-On vercel.com, in the project: Firewall, Rules, Bot Management. Set Bot Protection and AI Crawlers to Log and publish the change. A few days after the launch, look at what they have counted. Block only what makes up a large share of the visits, and always let AI Assistants and search engines in. After blocking anything, see whether the daily look from GitHub still gets through.
+Every version that people open asks eBay for itself. A test version can need up to 96 searches a day of its own, beside those of the live site.
 
-## 3. Before the domain changes
+## Back to an earlier version
 
-1. The shop has said yes to every word on the page (`src/data/site.ts`).
-2. There is a backup of the previous site, its files and its database, and a note of the domain's DNS records as they are now. Together they are the way back.
-3. Google Search Console has the domain as a property, so that its numbers start before the change.
-4. Both names belong to the project, and `www` leads to the name without it. Vercel suggests it the other way round. Then every address that the page gives for itself would be a detour.
+In the Vercel project, on the tile of the live version, press Instant Rollback and choose the version. It takes effect at once. **From then on, merges don't go live any more.** When the mistake is repaired, press Manage on the same tile and choose the newest version. That switches it on again.
 
-   ```sh
-   npx vercel domains add joeyshouseofcards.com joeyshouseofcards
-   npx vercel domains add www.joeyshouseofcards.com joeyshouseofcards --redirect joeyshouseofcards.com --redirect-status-code 308
-   ```
+## Not switched on
 
-5. The certificates are ready, so that nobody sees a warning. The first command shows TXT records for the domain's DNS. When they are in, the second one makes the certificates.
+None of these is needed for the site to work.
 
-   ```sh
-   npx vercel certs issue joeyshouseofcards.com www.joeyshouseofcards.com --challenge-only
-   npx vercel certs issue joeyshouseofcards.com www.joeyshouseofcards.com
-   ```
+- **The daily look at the site.** GitHub can open it every day and after each deploy, and report when the cards stop coming, see [listings.md](listings.md#when-the-cards-stop-coming). These two commands start it:
 
-## 4. The change
+  ```sh
+  gh variable set SITE --body https://joeyshouseofcards.com/
+  gh workflow run cards.yml
+  ```
 
-1. Open the site to everybody. Otherwise visitors are asked to log in to Vercel.
+- **A stop for failed tests.** In the project's settings, under Build and Deployment, Deployment Checks, add the check `site` from GitHub. Then a version whose tests fail doesn't go live.
 
-   ```sh
-   npx vercel project protection enable joeyshouseofcards --vercel-authentication --deployment-type standard
-   ```
+## Bots
 
-2. In the domain's DNS, give `@` the A record and `www` the CNAME that Vercel shows under Domains in the project. Take out every old A and AAAA record of the two, or some visitors keep getting the previous site. If the DNS provider has a proxy, it stays off for both.
-3. All four addresses have to end at `https://joeyshouseofcards.com/` with 200 and the word `Vercel`. The previous site answers 200 as well, so the last word counts.
+On vercel.com, in the project: Firewall, Rules, Bot Management. Set Bot Protection and AI Crawlers to Log first, and look at what they have counted after a few days. Block only what makes up a large share of the visits, and always let AI Assistants and search engines in. If the daily look is switched on, see whether it still gets through after blocking anything.
 
-   ```sh
-   for a in {http,https}://{,www.}joeyshouseofcards.com; do curl -sLo /dev/null -w '%{http_code} %{url_effective} %header{server}\n' $a; done
-   ```
+## Moving to another Vercel account
 
-4. If something is wrong, put the old DNS records back.
-
-## 5. Afterwards
-
-1. Start the daily look at the site, and run it once by hand. What it does is in [listings.md](listings.md#when-the-cards-stop-coming).
-
-   ```sh
-   gh variable set SITE --body https://joeyshouseofcards.com/
-   gh workflow run cards.yml
-   ```
-
-2. In Search Console, ask Google to index the page, and give it `sitemap.xml`. Send yourself a link to the site and look at its picture.
-3. Connect the repository. From then on everything that gets into `main` goes live by itself. Vercel's free plan does this only once the repository is public, because it belongs to an organization. Until then a merge changes nothing on the site, and every version goes up by hand, as in step 1.
-
-   ```sh
-   npx vercel git connect https://github.com/Mkem-ca/joeyshouseofcards --project joeyshouseofcards
-   ```
-
-4. In the project's settings, under Build and Deployment, Deployment Checks, add the check `site` from GitHub. Without it a version goes live even when its tests fail.
-5. Vercel asks before it builds a pull request from somebody else's copy of the repository. Read the change first, because a build can read the keys.
-6. Take out the sentences that say the site isn't online yet: at the top of this file, in `README.md`, in `AGENTS.md`, and under "Speed" in `build.md`.
+1. Import the repository in the new account, with both environment variables, and switch Web Analytics on.
+2. Go through the list under "After a change" on the address that ends in `vercel.app`.
+3. Write down the DNS records as they are now. They are the way back.
+4. Add both domains to the new project. Vercel suggests `www` as the main one: choose the one without it. While the old project still has the domains, Vercel asks for a TXT record first.
+5. Put the new values into the DNS and take the old ones out. For a few minutes visitors may see a warning about the certificate, or still get the old version.
+6. Test the four addresses.

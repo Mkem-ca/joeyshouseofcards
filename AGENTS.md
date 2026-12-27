@@ -1,6 +1,6 @@
 # Joey's Little House of Cards
 
-The website of a small Canadian shop for sports cards and comics, https://joeyshouseofcards.com. One page, made with Astro and TypeScript for Vercel. The cards on it come live from the shop's eBay store. It isn't online yet: the address still shows the previous site.
+The website of a small Canadian shop for sports cards and comics, https://joeyshouseofcards.com. One page, made with Astro and TypeScript for Vercel. The cards on it come live from the shop's eBay store. Everything that gets into `main` goes live by itself.
 
 ## Read first
 
@@ -10,7 +10,7 @@ The website of a small Canadian shop for sports cards and comics, https://joeysh
 | The cards and prices, the eBay key, limits | `docs/listings.md` |
 | How the monsters and the cards move | `docs/motion.md` |
 | Styles, caching, speed, or a line that looks odd | `docs/build.md` |
-| Putting the site online, the domain, Vercel's settings | `docs/launch.md` |
+| The live site, Vercel's settings, the domain, going back to an earlier version | `docs/launch.md` |
 | Sending a change | `CONTRIBUTING.md` |
 
 ## Commands
@@ -28,7 +28,7 @@ The website of a small Canadian shop for sports cards and comics, https://joeysh
 - `src/art/`: the drawings of the page. `src/scripts/`: how they move, started by `page.ts`
 - `src/lib/`: where the cards come from
 - `public/`: files that are served as they are
-- `tests/`: `npm test` runs the files at the top. `built/` needs a finished build, `live/` is the look at the real site, daily and after each deploy, and `recorded/` holds the shop's listings and photos of 24 and 25 December 2026
+- `tests/`: `npm test` runs the files at the top. `built/` needs a finished build, `live/` is the look at the real site, daily and after each deploy once it is switched on, and `recorded/` holds the shop's listings and photos of 24 and 25 December 2026
 - `brand/`: logo, artwork, fonts and colours for use outside the page. The site doesn't load anything from it
 
 ## Rules
