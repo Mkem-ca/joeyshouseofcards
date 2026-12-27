@@ -8,6 +8,8 @@ One page, made with Astro 7, for Vercel. Unknown addresses get `src/pages/404.as
 | --- | --- |
 | Words and links | `src/data/site.ts` |
 | Page and its head | `src/pages/index.astro`, `src/layouts/Page.astro` |
+| Styles of the page | `src/styles/page.css` |
+| A button with its arrow, and text whose lines break where `site.ts` says | `src/components/ArrowLink.astro`, `src/components/Lines.astro` |
 | The clothesline with its cards and pegs | `src/components/Prints.astro`, `src/components/Peg.astro`, `src/styles/prints.css` |
 | A card up close | `src/components/Inspection.astro`, `src/styles/inspection.css` |
 | Drawings | `src/art/`, see [Drawings](#drawings) |
@@ -15,6 +17,7 @@ One page, made with Astro 7, for Vercel. Unknown addresses get `src/pages/404.as
 | Where the cards come from | `src/lib/`, see [listings.md](listings.md) |
 | The check that builds the site and draws the page | `tests/built/page.test.ts`, started by `npm run test:page` |
 | The look at the live site, daily and after each deploy | `.github/workflows/cards.yml`, `tests/live/cards.ts`, see [listings.md](listings.md#when-the-cards-stop-coming) |
+| The way online: Vercel, the domain, the firewall | [launch.md](launch.md) |
 | Recorded listings and photos, for building and testing without the internet | `tests/recorded/`, read by `src/lib/recorded.ts` |
 
 ## Drawings
@@ -40,7 +43,7 @@ The pegs are in `Peg.astro`, the lines and the suits in `Prints.astro`. `Ink.ast
 ## Layout
 
 - Below 800 pixels the opening and the binder stand in one column, from there on side by side. The clothesline has its own steps, see [listings.md](listings.md).
-- Everything grows with the width of the page, up to 1,560 pixels.
+- Everything grows with the width of the page, up to 1,560 pixels. Only the words and buttons around the cards, and the binder, keep their size between 523 and 799 pixels.
 - Sizes hang on the width of `body` (`cqw`). On a phone held sideways that leaves out the strips beside the camera, so nothing else has to know about them. 24 pixels of each strip are used all the same, because the page has that much air at its sides.
 - A card keeps its photo's shape free before the photo arrives. It gets as tall as photo and title need, and the next line hangs below the tallest card of the row. A short last row hangs in the middle of the same curve.
 - The yellow button grows to the right with its number. Below 800 pixels it leaves out the price, because a phone only has the room between the monster's eyes and the edge of the screen. It stays when there are no cards.
@@ -64,7 +67,7 @@ The letters are the ones after `unicode-range` in `page.css`, without the spaces
 | --- | --- |
 | `.shop-end` has a 2 pixel shadow upwards in the colour of the ground | Without it a thin blue line shows between the cards and the slime at 125% and 150% scaling |
 | The frame of a photo is an outline that starts 1 pixel inside the photo | A box shadow leaves pale dashes along the edge of a tilted card |
-| `z-index` 3 on `.opening`, 2 on `.prints`, 1 on `.shop-end`, 4 on the header | The tongue of the face in the slime stays clickable, and the shadow of the lowest cards stays visible |
+| `z-index` 3 on `.opening` and on the yellow button, 2 on `.prints`, 1 on `.seam`, 4 on the header | The tongue of the face in the slime stays clickable, and the shadow of the lowest cards stays visible |
 | The hook `live-home` in `astro.config.mjs` | It has the front page made when somebody visits. Without it the page would be made once per deploy, and its cards and prices would stay as they were. `npm run test:page` watches this |
 | `oldest` in `astro.config.mjs`, and `--full` with the two `@supports` lines in `page.css` | iPhones that stopped at iOS 15. The build used to shorten `max-width` into a form that Safari knows only since 16.4, and those phones got the computer layout. They also don't know the unit `cqw`, on which all sizes hang, nor `overflow: clip` |
 | `together` in `Prints.astro` | Keeps "2007-08", "BGS 9.5" and "/99" on one line |
@@ -75,7 +78,7 @@ The letters are the ones after `unicode-range` in `page.css`, without the spaces
 | The last lines of `page.ts` | The photos wait until letters and script have had their turn (`loading="lazy"`), then all twelve load at once, so none is missing after a quick scroll |
 | `passthroughImageService` in `astro.config.mjs` | The page itself converts no pictures. Vercel does it outside, see [listings.md](listings.md#photos). Without this line the page's function carried a 19 MB image converter |
 | The slashes in `.vercelignore` | `/brand` keeps only the folder at the top away from Vercel. Without the slash the line also takes `public/brand`, and the logo is missing on the site. `tests/files.test.ts` watches this |
-| The shake in `wire.ts` starts from `pointermove`, not from `pointerenter` or `:hover` | Only a mouse that has really moved starts it, once, and not while the page scrolls. At a card's lower edge the shake used to push the card out from under the mouse and back, without end |
+| The shake in `wire.ts` starts from `pointermove`, not from `pointerenter` or `:hover` | A mouse starts it only when it has really moved, once, and not while the page scrolls. Keyboard focus starts it too. At a card's lower edge the shake used to push the card out from under the mouse and back, without end |
 | `at-the-foot` in `page.css`, set by the observer at the end of `page.ts`. It turns `html` and `body` lime, while `main` carries the sky | Safari shows that colour below the end of the page, behind the toolbar of an iPhone. Without it a blue band stood under the slime. On phones the body has to change as well, because its colour lies over the one of `html`. On wider screens it doesn't, or the bar at the top would turn green |
 | `body::after` in `page.css`, for windows from 600 pixels | On an iPad the page bounces at its end, and a navy strip flashed up under the slime. This paints 40% of the window's height in lime below the page. A shadow, because it doesn't make the page longer, and a real transform, because Safari cuts it off at the page's edge otherwise |
 | `on-the-line` in `page.css`, set right below it in `page.ts` | Safari tints its own bars with the colour of `body`. Behind the cards that colour is navy, otherwise a turquoise haze lay over them at the bars. Phones go by the middle of the window, wider screens by its top edge, where their bar is |
@@ -91,7 +94,7 @@ The letters are the ones after `unicode-range` in `page.css`, without the spaces
 | `preserveAspectRatio="none"` and `vector-effect` in `strip.svg` | The paper stretches with its words: flatter on a phone, taller where they wrap, wider when somebody sets more space between letters. Its outline keeps one thickness all the same. The words keep "on eBay" together with a fixed space in `site.ts` |
 | `#sill-bubble-2` to `#sill-bubble-4` move between 800 and 960 pixels in `page.css` | The words on the strip don't get smaller than 13 pixels, so it takes more room there and covered these bubbles |
 | `100svh / 680` in `page.css` | On low laptop windows the opening shrinks until both buttons and the gold strip are in view, but never below nine tenths of a pixel per drawing unit. The heading above the cards shrinks with it, because it stands on the same slime |
-| The last block for windows under 350 pixels in `page.css` | Somebody who enlarges the page on a phone gets a narrower window, and sizes that hang on its width shrink at the same rate: the words stayed as small as before. In this block they have a size of their own, and the parts stand below each other |
+| The blocks for windows under 350 and under 260 pixels near the end of `page.css` | Somebody who enlarges the page on a phone gets a narrower window, and sizes that hang on its width shrink at the same rate: the words stayed as small as before. In the first block they have a size of their own, and the parts stand below each other. In the second the number on the gold strip stands above its words |
 | `min-width: max-content` on `.button`, `min-height` on `.intro` and `flex-wrap` on `.actions` | Some people set wider letter spacing for all pages. The words ran out of the buttons and into the drawing |
 | `forced-colors` in `page.css` | In Windows' high contrast the ground turns black, and the dark upper line of the logo disappeared on it. The logo keeps its blue there |
 | `redirects` in `vercel.json` | Addresses of the old WordPress site that search engines may still ask for |
@@ -115,7 +118,7 @@ To check on the live site: `curl -sI https://joeyshouseofcards.com/brand/logo.sv
 
 ## Speed
 
-Measured on 25 December 2026 over HTTP/2, compressed, with a local stand-in for Vercel that sends the photos as AVIF. A change shouldn't make any of these clearly worse.
+Measured on 25 December 2026 over HTTP/2, compressed, with a local stand-in for Vercel that sends the photos as AVIF. On Vercel itself nothing has been measured yet. A change shouldn't make any of these clearly worse.
 
 | On a slow phone (slow 4G, processor slowed down four times) | Milliseconds after the first byte |
 | --- | --- |
@@ -128,5 +131,5 @@ Measured on 25 December 2026 over HTTP/2, compressed, with a local stand-in for 
 Links work from the first view on, because they need no script.
 
 - **Lighthouse**, before the photos came from Vercel: 100 in every category on a computer. On a phone 100 for access, best practices and search, and 96 for speed.
-- **Weight:** 114 KB for the page with letters, logo and script. The twelve photos come on top, 220 to 290 KB on a phone.
+- **Weight:** 116 KB for the page with letters, logo and script. The twelve photos come on top, 220 to 290 KB on a phone.
 - **Work per frame:** the goal is under 5 ms. On a computer nine of ten frames need less than 3.

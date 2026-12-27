@@ -53,7 +53,7 @@ Always **Joey's Little House of Cards**, with the apostrophe. The website is joe
 
 - The logo is final. Make it bigger or smaller in proportion, and nothing else. Never redraw, recolour, stretch, crop, tilt or simplify it, and never rebuild it with a font. Only `logo-one-colour` takes the colour of the one ink it is printed or stamped with.
 - Leave at least a tenth of its width free on every side.
-- Use it at 110 pixels wide or more, on paper at 3 cm (1.2 inches) or more. Below that, take the icon.
+- Use it at 110 pixels wide or more, on paper at 3 cm (1.2 inches) or more. Below that, take the icon. Only the website's own header goes a little lower, on narrow phones.
 - Its dark outline (`#28101B`) and pink tongue (`#FF427A`) belong to the logo only. For everything else use the colours below.
 
 ## Colours
@@ -64,7 +64,7 @@ Always **Joey's Little House of Cards**, with the apostrophe. The website is joe
 | Ink | `#14223B` | 20, 34, 59 | Outlines, text, dark backgrounds |
 | Paper | `#FFF9E6` | 255, 249, 230 | Cards, second buttons, text on ink |
 | Lime | `#70ED28` | 112, 237, 40 | Slime and main buttons |
-| Gold | `#FFCE2C` | 255, 206, 44 | Bursts, and the one button that has to stand out |
+| Gold | `#FFCE2C` | 255, 206, 44 | Bursts, the strip with the feedback rating, and the one button that has to stand out |
 | Red | `#FA3919` | 250, 57, 25 | Hearts, tongues and card edges, in small amounts |
 | Dark green | `#008040` | 0, 128, 64 | Only for the dots and shade in the slime |
 
@@ -74,7 +74,8 @@ Always **Joey's Little House of Cards**, with the apostrophe. The website is joe
 ## Type
 
 - **Headlines:** Lilita One, very big, in normal upper and lower case, one or two short lines (three on a phone), tilted 3 degrees upwards. On ink the letters are paper.
-- **Everything else:** Barlow Bold (700). Barlow ExtraBold (800) for links, buttons and prices. Nothing thinner.
+- **Prices, and the number in the rating:** Lilita One too, about 1.6 times as big as the words beside them.
+- **Everything else:** Barlow Bold (700). Barlow ExtraBold (800) for links, buttons and short lines that should stand out. Nothing thinner.
 
 Both fonts are free, also for print. The files and their licences are in `fonts/`.
 
@@ -82,7 +83,7 @@ Both fonts are free, also for print. The files and their licences are in `fonts/
 
 - **Outline:** ink, thick, with round corners. When you put drawings side by side, size them so that their outlines look equally thick.
 - **Base:** buttons and cards stand on a hard-edged base, a little lower and to the right. It never has a blur.
-- **On ink:** outlines and ink bases disappear there. That is fine for Big and Little. The peg and the house need the burst behind them. Cards get a red or a sky edge on their base, and the website's yellow button stands half on slime, so its base still shows.
+- **On ink:** outlines and ink bases disappear there. That is fine for Big and Little. The house needs the burst behind it, and so does the peg, unless it hangs on its string with a card, as on the website. Cards get a red or a sky edge on their base, and the website's yellow button stands half on slime, so its base still shows.
 - **Shade:** dots, never a gradient. A tile is 8 × 8 with two dots, turned by 18 degrees. The ready patterns are at the top of `art/house-of-cards.svg`.
 - **Order:** sky, ink and sky follow each other down a page, and slime runs over the edges between them.
 - **Tilt:** cards hang slightly crooked, by 1 to 3 degrees.
@@ -107,7 +108,7 @@ For a dark page write `class="joey dark"` and take `logo-sticker.svg`. The theme
 
 | | File | What it is |
 | --- | --- | --- |
-| <img src="art/house-of-cards.svg" width="130" alt=""> | `house-of-cards` | The main picture. Big on the roof, Little at the door |
+| <img src="art/house-of-cards.svg" width="130" alt=""> | `house-of-cards` | The main picture. Big on the roof, Little at the right-hand corner |
 | <img src="art/house-empty.svg" width="130" alt=""> | `house-empty` | The house without the monsters |
 | <img src="art/big.svg" width="130" alt=""> | `big` | Big, the one with the tongue |
 | <img src="art/little.svg" width="130" alt=""> | `little` | Little, the one with the one tooth |
@@ -132,7 +133,7 @@ For a dark page write `class="joey dark"` and take `logo-sticker.svg`. The theme
 - Every drawing and every logo has a PDF, sharp at every size.
 - Add 3 mm (1/8 inch) of background on every side that gets cut, and keep words and the logo 6 mm (1/4 inch) away from the edge. For a sticker in the shape of the logo, ask the printer to add 3 mm of paper colour around `logo-sticker`.
 - No text smaller than 9 points.
-- If you have to use a PNG, it is sharp up to 17 cm (6.7 inches) wide, at 300 dots per inch. The icon and the profile picture reach 8.5 cm (3.3 inches), the share picture 10 cm (4 inches).
+- If you have to use a PNG, it is sharp up to 17 cm (6.7 inches) on its longest side, at 300 dots per inch. The icon and the profile picture reach 8.5 cm (3.3 inches), the share picture 10 cm (4 inches).
 - Screens show lime and sky brighter than a printer can. Ask for a proof before you print a lot.
 
 ## Words and pictures
