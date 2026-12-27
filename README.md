@@ -15,7 +15,7 @@ npm ci
 npm run dev
 ```
 
-Then open http://localhost:4330. You need Node 24 or newer, and no key.
+Then open http://localhost:4330. You need Node 26 or newer, and no key.
 
 ## Find your way
 

@@ -25,7 +25,7 @@ For something small, such as a typo, open the pull request straight away. You ne
 
 ## Setup
 
-Node 24 or newer.
+Node 26 or newer.
 
 ```sh
 npm ci
