@@ -37,7 +37,7 @@ A card needs its photo's width and height, so the page asks eBay's photo server 
 
 Visitors load the photos from Vercel, not from eBay. Vercel takes eBay's largest version, makes it as wide as the screen needs and sends it as AVIF or WebP, at about a third of the weight. Nothing is cut off. The widths and the quality are in `conversion` in `photos.ts`, and `npm run test:page` fails when the page asks for something that Vercel wouldn't convert.
 
-- A new card costs one conversion for each width and format that somebody asks for, eighteen at most. Vercel's free plan has 5,000 a month. The result is kept for a year, also after a deploy.
+- A new card costs one conversion for each width and format that somebody asks for, eighteen at most. Vercel's free plan has 5,000 a month, on a paid plan they are billed by use. The result is kept for a year, also after a deploy.
 - If Vercel refuses a photo, the page shows eBay's own instead, on the line (`page.ts`) and up close (`sleeve.ts`), at about three times the weight. `npm run dev` always shows eBay's.
 - On a phone a photo is 39% as wide as the page, but `sizes` in `Prints.astro` says 33. Phones have so many pixels that nobody sees the difference, and the photos weigh a quarter to a third less.
 
@@ -50,17 +50,17 @@ Visitors load the photos from Vercel, not from eBay. Vercel takes eBay's largest
 
 ## When the cards stop coming
 
-Visitors don't notice a failure: they get the reserve's cards, or the last good page, sold cards included. So GitHub opens the site every day, and each time a new version goes live (`.github/workflows/cards.yml`, `tests/live/cards.ts`). It also asks for every photo in every width, so Vercel has them ready before a visitor comes. When something is wrong three times within 45 minutes, it opens an issue called "The cards have stopped coming" and assigns it to the maintainer. GitHub emails them about it, unless they have switched that off in their notification settings.
+Visitors don't notice a failure: they get the reserve's cards, or the last good page, sold cards included. So GitHub can open the site every day, and each time a new version goes live (`.github/workflows/cards.yml`, `tests/live/cards.ts`). **This isn't switched on yet,** see below. It also asks for every photo in every width, so Vercel has them ready before a visitor comes. When something is wrong three times within 45 minutes, it opens an issue called "The cards have stopped coming" and assigns it to the maintainer. GitHub emails them about it, unless they have switched that off in their notification settings.
 
 | The issue says | Do this |
 | --- | --- |
 | eBay refuses | Sign in at developer.ebay.com with the account the key belongs to, and see whether the Production keyset is still active. Put a new Cert ID into Vercel's settings and deploy again |
 | Neither source has answered | Look at Vercel's log for the reason. If only the reserve works again, the rest is as above |
 | No cards | Nothing, if the shop is closed for a holiday |
-| Vercel doesn't deliver a photo | Visitors see eBay's own meanwhile. Status 402: the free plan's 5,000 conversions are used up, see Image Optimization in Vercel. Status 400: Vercel's settings don't allow the address, see `conversion` in `photos.ts`. Status 502: Vercel didn't get the photo from eBay, so see whether it still exists |
+| Vercel doesn't deliver a photo | Visitors see eBay's own meanwhile. Status 402: the plan's conversions are used up, see Image Optimization in Vercel. Status 400: Vercel's settings don't allow the address, see `conversion` in `photos.ts`. Status 502: Vercel didn't get the photo from eBay, so see whether it still exists |
 | It can't be opened | With status 503, neither source has answered since this version went live, and there is no older page to show instead: do the same as for "Neither source has answered". Otherwise open the site yourself. If it works for you, Vercel's bot protection may have stopped the check |
 
-The time the page was made stands in `data-made` on `<html>`. The check starts once the repository knows the address: `gh variable set SITE --body https://joeyshouseofcards.com/`. Do that after the domain shows this site, see [launch.md](launch.md#5-afterwards). Without it, nothing runs. The visit after a deploy also needs the Vercel project to be connected to this repository, because Vercel then tells GitHub that a new version is live. In a public repository GitHub switches a schedule off after 60 days without a change, so the check switches itself on again each time.
+The time the page was made stands in `data-made` on `<html>`. The check starts once the repository knows the address: `gh variable set SITE --body https://joeyshouseofcards.com/`. Without it, nothing runs, see [launch.md](launch.md#not-switched-on). Vercel tells GitHub when a new version is live. In a public repository GitHub switches a schedule off after 60 days without a change, so the check switches itself on again each time.
 
 ## Settings
 

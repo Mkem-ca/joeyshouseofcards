@@ -16,8 +16,8 @@ One page, made with Astro 7, for Vercel. Unknown addresses get `src/pages/404.as
 | What moves, and when | `src/scripts/`, see [motion.md](motion.md) |
 | Where the cards come from | `src/lib/`, see [listings.md](listings.md) |
 | The check that builds the site and draws the page | `tests/built/page.test.ts`, started by `npm run test:page` |
-| The look at the live site, daily and after each deploy | `.github/workflows/cards.yml`, `tests/live/cards.ts`, see [listings.md](listings.md#when-the-cards-stop-coming) |
-| The way online: Vercel, the domain, the firewall | [launch.md](launch.md) |
+| The look at the live site, daily and after each deploy, not switched on yet | `.github/workflows/cards.yml`, `tests/live/cards.ts`, see [listings.md](listings.md#when-the-cards-stop-coming) |
+| The live site: Vercel, the domain, the firewall | [launch.md](launch.md) |
 | Recorded listings and photos, for building and testing without the internet | `tests/recorded/`, read by `src/lib/recorded.ts` |
 
 ## Drawings
@@ -112,13 +112,24 @@ The letters are the ones after `unicode-range` in `page.css`, without the spaces
 | The photos of the cards | A year | A year, also after a deploy |
 | `favicon.ico`, `robots.txt`, `sitemap.xml`, `404.html` | Vercel's default, because their names can't change | Until the next deploy |
 
-The first visit after a deploy waits two to four seconds, because the page doesn't exist yet. GitHub makes that visit, see [listings.md](listings.md#when-the-cards-stop-coming). Until the repository knows the address, open the page once yourself after each deploy.
+The first visit after a deploy waits two to four seconds, because the page doesn't exist yet. Open the page once yourself after each deploy. GitHub can make that visit, once it is switched on, see [listings.md](listings.md#when-the-cards-stop-coming).
 
 To check on the live site: `curl -sI https://joeyshouseofcards.com/brand/logo.svg | grep -iE "^(age|cache-control)"` should show `max-age=31536000, immutable`.
 
 ## Speed
 
-Measured on 25 December 2026 over HTTP/2, compressed, with a local stand-in for Vercel that sends the photos as AVIF. On Vercel itself nothing has been measured yet. A change shouldn't make any of these clearly worse.
+A change shouldn't make any of these clearly worse.
+
+**On Vercel,** on 27 December 2026, Lighthouse 13.9.1 gave 100 in every category, on a phone and on a computer:
+
+| | Phone, slow 4G | Computer |
+| --- | --- | --- |
+| First view and largest part | 0.9 s | 0.3 s |
+| Time that the page is blocked | 30 ms | 0 ms |
+| Shifts while loading | 0 | 0 |
+| Weight | 255 KB | 309 KB |
+
+**In detail,** on 25 December 2026 over HTTP/2, compressed, with a local stand-in for Vercel that sends the photos as AVIF:
 
 | On a slow phone (slow 4G, processor slowed down four times) | Milliseconds after the first byte |
 | --- | --- |
@@ -130,6 +141,5 @@ Measured on 25 December 2026 over HTTP/2, compressed, with a local stand-in for 
 
 Links work from the first view on, because they need no script.
 
-- **Lighthouse**, before the photos came from Vercel: 100 in every category on a computer. On a phone 100 for access, best practices and search, and 96 for speed.
 - **Weight:** 116 KB for the page with letters, logo and script. The twelve photos come on top, 220 to 290 KB on a phone.
 - **Work per frame:** the goal is under 5 ms. On a computer nine of ten frames need less than 3.
