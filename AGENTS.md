@@ -15,7 +15,7 @@ The website of a small Canadian shop for sports cards and comics, https://joeysh
 
 ## Commands
 
-- `npm ci` installs everything. Node 24 or newer. Don't run the `npm audit fix --force` that it suggests: it puts Astro back to version 5, for tools that never reach the site.
+- `npm ci` installs everything. Node 26 or newer. Don't run the `npm audit fix --force` that it suggests: it puts Astro back to version 5, for tools that never reach the site.
 - `npm run dev` starts the site at http://localhost:4330. It works without a key, but not without the internet. When an agent starts it, Astro moves it into the background: `npx astro dev stop` ends it.
 - `npm test`, `npm run check` and `npm run test:page` have to pass before every pull request. Only the last one draws the page: it builds the site for Vercel and opens it with recorded cards.
 - `npm run build` makes the version for Vercel. `npm run build:recorded` makes a plain folder, `dist`, with recorded cards and without the internet. `STORE=recorded npx astro preview` shows it, and `npx astro preview stop` ends it.
